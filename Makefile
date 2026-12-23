@@ -57,3 +57,15 @@ check-local: tmp/certificates tmp/measure tmp/covercheck
 	diff -u measure.txt tmp/measure.txt
 	$(PYTHON) smallcheck.py > tmp/smallcheck.txt
 	diff -u smallcheck.txt tmp/smallcheck.txt
+
+.PHONY: third check-third
+third: output/pdf/third.pdf
+output/pdf/third.pdf: third.tex tuples.tex polynomial.tex obstruction.tex dynamic.tex rigidity.tex dense.tex
+	mkdir -p tmp/pdfs output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs third.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs third.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs third.tex
+	cp tmp/pdfs/third.pdf $@
+check-third: | tmp
+	$(PYTHON) lifetimes.py > tmp/lifetimes.txt
+	diff -u lifetimes.txt tmp/lifetimes.txt

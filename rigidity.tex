@@ -1,0 +1,337 @@
+\section{Local restrictions on the chosen indices}
+\label{sec:localentropy}
+
+Consider any $W$ consecutive successful steps, starting at an
+arbitrarily late row. Let $J_1,\ldots,J_W$ be the chosen partner
+indices, in their original numbering, and let $G$ be the mean
+gap over these steps. Read this finite word cyclically from a
+uniform random position. Write $H_r$ for the Shannon entropy of
+the first $r$ symbols, $H_0=0$, and $h_d=H_{d+1}-H_d$ for $d\ge0$.
+All randomness here comes from the starting position. In particular
+$h_0=-\sum_j p_j\log p_j$ for the empirical index frequencies $p_j$.
+
+\begin{theorem}\label{thm:localentropy}
+For $W\ge3$ and every integer $d\ge0$,
+\begin{equation}\label{eq:localentropy}
+  e^{h_d}(d+1)\log(eG)\log\big(e(d+1)\log(eG)\big)
+  \gg \log W
+\end{equation}
+with an absolute constant. More precisely, putting $X=WG$, for
+$0\le d<k\le W$ one has
+\begin{equation}\label{eq:entropyraw}
+ (k-d)h_d \ \ge\
+ (k+1)\log\frac{\log X}{C k\log(e k\log(e kG))}
+       -\log G-d\log(eG)
+\end{equation}
+for an absolute $C$. These bounds apply to the gaps of any strictly
+increasing sequence of primes.
+\end{theorem}
+
+\begin{proof}
+The symbol $j$ and gap $q_j-1$ determine each other. Thus it
+suffices to work with gaps. Fix a word of $k$ gaps, of total
+length $s$. Its $k+1$ partial sums including zero are distinct.
+The number of occurrences in the cyclic sample, before division
+by $W$, is at most
+\begin{equation}\label{eq:entropyword}
+ X\left(\frac{C k\log(e k\log(e s))}{\log X}\right)^{k+1}.
+\end{equation}
+Indeed the starting primes lie in an interval of $X$ consecutive
+integers. Except for at most $k$ starts where the word wraps
+around, the translates by all partial sums must be prime. Apply
+the elementary sieve of \cite[Lemma~5]{Previous} to the translates,
+changing the origin to the left end of this interval. With
+$z=100(k+1)^2\log(e s)$ the primes above $z$ dividing the product
+of pairwise differences have reciprocal sum at most
+$\binom{k+1}{2}\log(e s)/(z\log z)<1$. All other primes above
+$z$ give $k+1$ distinct roots. The sieve applies after omitting
+at most $X^{1/(20(k+1))}$ small starts. To absorb both omissions,
+the bound is trivial if the parenthesis in~\eqref{eq:entropyword}
+is at least one. Otherwise $k\le\log X$, and for large absolute
+$C$ the right side is at least $X^{3/4}$, by
+$u\log(1/u)\le 1/e$ applied to $u=C k/\log X$.
+Increasing $C$ accounts for the sum of the three bounds.
+
+Let $S_k$ be the random total length of a cyclic word of $k$ gaps.
+We have $\mathbb E S_k=kG$. Taking the expectation of the negative
+logarithm of the word probability, using~\eqref{eq:entropyword}
+divided by $W$ and concavity of the successive logarithms, gives
+\[
+ H_k\ge (k+1)\log\frac{\log X}{C k\log(e k\log(e kG))}
+       -\log G .
+\]
+The entropy of a positive integer of mean $G$ is at most
+$\log(eG)$, by comparison with the geometric distribution of that
+mean, with the case $G=1$ immediate. Stationarity and conditioning
+give $h_{r+1}\le h_r$, so
+$H_k\le d\log(eG)+(k-d)h_d$. This proves~\eqref{eq:entropyraw}.
+Take $k=d+\lceil(d+1)\log(eG)\rceil$. If $k>W$,
+\eqref{eq:localentropy} is immediate. Otherwise the two subtracted
+terms divided by $k-d$ cost at most one, and
+$\log(e k\log(e kG))\ll\log(e(d+1)\log(eG))$.
+Using $h_d\ge0$ when the logarithm on the right
+of~\eqref{eq:entropyraw} is negative gives~\eqref{eq:localentropy}.
+\end{proof}
+
+\begin{corollary}\label{cor:localindices}
+For a fixed seed, every sufficiently long block of $W$ successful
+steps uses a partner index at least
+\[
+ c\sqrt{\frac{\log W}{\log\log W}}
+\]
+for an absolute $c>0$, independently of the starting row.
+\end{corollary}
+
+\begin{proof}
+For the maximum index $I$ in the block, $e^{h_0}\le I$ and
+$G\le q_I\le 2^I q_m$, since a step at most doubles the current
+term. Thus~\eqref{eq:localentropy} first forces $I$ to tend to
+infinity for fixed seed, then gives $\log W\ll I^2\log(e I)$.
+\end{proof}
+
+\begin{corollary}\label{cor:locallists}
+Assign to each word of $d$ preceding partner indices a list of at
+most $s\ge1$ possible next indices. The lists may be chosen after
+seeing the entire block. Along any family of blocks with
+$W\to\infty$, $G\le(\log W)^{1+o(1)}$, $d+1\le(\log W)^{o(1)}$
+and $s\le(\log W)^{1-\epsilon}$ for a fixed $\epsilon>0$,
+the fraction of correct predictions tends to zero, uniformly in
+the lists. For instance, choosing the list of the preceding $d$
+indices shows that almost every choice differs from all of these.
+\end{corollary}
+
+\begin{proof}
+Let $p$ be the success fraction for cyclic sampling. Exposing the
+success indicator costs at most $\log 2$ in conditional entropy.
+On success the list costs at most $\log s$ after the context is
+known. On failure the gap has conditional mean, averaged over
+contexts, at most $G/(1-p)$. Ignoring the context then using the
+geometric bound gives
+\[
+ h_d\le\log 2+p\log s+(1-p)\log\frac{eG}{1-p},
+\]
+with the final term zero if $p=1$. The upper bound is at most
+$(1-p\epsilon+o(1))\log\log W$, whereas
+\eqref{eq:localentropy} gives $h_d\ge(1-o(1))\log\log W$.
+The cyclic convention changes at most $d=o(W)$ tests.
+\end{proof}
+
+The entropy inequalities impose no upper bound on the mean gap.
+In particular the hypothesis on $G$ in Corollary~\ref{cor:locallists}
+is not known for a putative infinite greedy path.
+
+\subsection{Counting words that avoid small prime divisors}
+
+Write $L_1(x)=\log x$, $L_{j+1}(x)=\log L_j(x)$ for sufficiently
+large $x$. We next give a stronger lower bound for the number of
+distinct partners when the mean gap is small. This also improves
+the bound for individual paths in \cite[Theorem~7]{Previous}
+and makes it local to each block of steps.
+
+\begin{theorem}\label{thm:localgrowth}
+Put $L_j=L_j(W)$. For every sufficiently long block of $W$
+successful steps with $G\le L_1 L_2 L_3^3$, let $\mathcal A$ be
+the set of its distinct gaps and put $T=\max(G,L_1)$. Then
+\begin{equation}\label{eq:localalphabet}
+ \sum_{h\in\mathcal A} e^{-h/T}\gg \frac{L_1}{L_3 L_5}.
+\end{equation}
+The constant is absolute. For fixed seed length $m$, every
+sufficiently long block, with no restriction on $G$, satisfies
+\begin{equation}\label{eq:localgrowth}
+ G\gg \frac{L_1 L_2}{L_4 L_5 L_6}.
+\end{equation}
+On any infinite path, with $i_n$ the chosen partner index at step
+$n$, one has
+\begin{equation}\label{eq:localrecord}
+ \limsup_{n\to\infty}\frac{i_n L_3(n)L_5(n)}{\log n}>0.
+\end{equation}
+\end{theorem}
+
+We use the following estimate for addition of independent increments
+on a finite product of residue fields. This independence enters only
+in a weighted sum over all words.
+
+\begin{lemma}\label{lem:localfourier}
+Let $k$ be a large integer,
+$R=(\log k)^{10}$, $z=k^5$, $M=\prod_{R<p\le z}p$, and
+$B=(\mathbb Z/M\mathbb Z)^\times$, of density $\alpha=|B|/M$.
+Let $P$ be the averaging operator $Pf(x)=\sum_h\mu(h)f(x+h)$
+for a probability distribution $\mu$ on $\mathbb Z/M\mathbb Z$
+with $\max_h\mu(h)\le k^{10}/M$. With $1_B$ denoting
+multiplication by the indicator, one has
+\[
+ \|1_B P 1_B\|_{2\to2}\le 3\alpha
+ \qquad\text{for all sufficiently large }k .
+\]
+\end{lemma}
+
+\begin{proof}
+Use the uniform probability measure for the inner product.
+Mertens' estimate gives $\alpha\asymp\log\log k/\log k$.
+The characters $\chi$ are an orthonormal eigenbasis for $P$.
+Let $\Lambda$ consist of those with
+$|\sum_h\mu(h)\chi(h)|>\alpha$. We first show that projection
+onto $O((\log k)^4)$ prime coordinates separates the characters
+of $\Lambda$.
+
+Choose a maximal subset of $t$ characters $\chi_j$ of $\Lambda$
+with no nontrivial product $\prod_j\chi_j^{e_j}=1$ for
+$e_j\in\{-1,0,1\}$. Every character of $\Lambda$ is such a product
+of the chosen characters, by maximality. Choose unit complex
+numbers $b_j$ so that $u_j=\operatorname{Re}(b_j\chi_j)$ has
+$\mu$-mean at least $\alpha$. The product
+$F=\prod_j(1+\alpha u_j/2)$ has uniform mean one by expansion.
+Jensen's inequality and $\log(1+x)\ge x-x^2$ for $|x|\le1/2$
+give
+\[
+ 10\log k\ \ge\ \log\sum_h\mu(h)F(h)
+ \ \ge\ \sum_h\mu(h)\log F(h)\ \ge\ t\alpha^2/4 .
+\]
+Thus $t\ll(\log k)^3$.
+
+View each character as a tuple of characters by the Chinese
+remainder theorem. Take an inclusion-minimal set $D$ of coordinates
+on which projection is injective on $\Lambda$. For each $p\in D$
+some two characters of $\Lambda$ coincide on $D\setminus\{p\}$
+and differ at $p$. Their quotient $\psi_p$ is therefore nontrivial
+at $p$ and trivial on all other coordinates of $D$. Writing
+$a=|D|$, the $2^a$ subset products of these quotients are distinct.
+Each is a product of the $t$ generators with exponents between
+$-2a$ and $2a$, so $2^a\le(4a+1)^t$ and
+$a\ll t\log(2+t)\ll(\log k)^4$.
+
+Let $B'$ omit the coprimality conditions at $D$.
+Its density $\alpha'=\alpha\prod_{p\in D}(1-1/p)^{-1}$
+is at most $2\alpha$ since $a/R=o(1)$.
+The characters in $\Lambda$ restricted to $B'$ are orthogonal,
+by averaging over the unrestricted coordinates. Hence any sum $f$
+of these characters satisfies
+$\|1_B f\|_2^2\le\|1_{B'}f\|_2^2=\alpha'\|f\|_2^2$.
+For the orthogonal projection $Q$ onto their span, both $1_BQ$
+and its adjoint $Q1_B$ have norm at most $\sqrt{\alpha'}$.
+Using $P=QPQ+(I-Q)P(I-Q)$, the first part after restriction
+has norm at most $\alpha'$ and the second at most $\alpha$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:localgrowth}]
+First assume $G\le L_1 L_2 L_3^3$. Take $k=\lceil L_3\rceil$
+and use $R,z,M,B,\alpha$ of Lemma~\ref{lem:localfourier}.
+In particular $\log M\ll k^5\log k=o(L_2)$.
+At least $W/2-O(k)$ noncyclic windows of $k$ successive gaps
+have total length at most $2kT$, since their total lengths sum
+to at most $kWG$. Discard starts at primes at most $\sqrt W$.
+Put $X=WG$, so that $\log X\sim L_1$.
+
+For a window with partial sums $0=s_0<s_1<\cdots<s_k\le 2kT$ put
+$\Delta=\prod_{i<j}(s_j-s_i)$. As in the proof of
+\cite[Theorem~7]{Previous}, call a word exceptional if $\Delta$
+has at least $k^3$ distinct prime divisors in $(z,(\log T)^2]$.
+For completeness, any $k^3$ primes in this range have product
+$b\le\exp(O(k^4))\le T$. For each such prime $p$, the condition
+$p\mid\Delta$ is covered by $\binom{k+1}{2}$ hyperplanes modulo
+$p$ in the $k$ gap variables. In the box $[1,2kT]^k$ each residue
+vector modulo $b$ occurs at most $(4kT/b)^k$ times. The Chinese
+remainder theorem and the reciprocal prime sum bound the number
+of exceptional words by
+\[
+ \frac{(4kT)^k}{(k^3)!}
+ \left(\binom{k+1}{2}\sum_{p\le(\log T)^2}\frac1p\right)^{k^3}
+ \le (4kT)^k\exp(-c k^3\log k).
+\]
+Here the prime sum is $O(\log k)$. By~\eqref{eq:entropyword}
+each such word has at most $X(C k^2/L_1)^{k+1}$ starts, since
+$\log\log(2kT)=O(k)$. Their combined contribution is $o(W)$
+because $\log(T/L_1)=O(k)$.
+
+For any remaining word the primes above $z$ dividing $\Delta$
+have reciprocal sum at most
+\[
+ k^3/z+
+ \binom{k+1}{2}\frac{\log(2kT)}{(\log T)^2\log((\log T)^2)}
+ =o(1).
+\]
+In a fixed starting class $a\bmod M$ apply
+\cite[Lemma~5]{Previous} to the $k+1$ translates in the
+progression of difference $M$. Its parameter can be
+$\lceil X/M\rceil+1$ since all starts lie in an interval of
+length $X$. All values exceed the sieve cutoff, and $M$ is
+invertible at every prime above $z$. This gives at most
+\[
+ \frac{X}{M}\left(\frac{C k\log k}{L_1}\right)^{k+1}
+\]
+starts per class. Moreover $a+s_j\in B$ for every $0\le j\le k$
+since $\sqrt W>z$.
+
+Put $w_h=e^{-h/T}$ on gaps $h\in\mathcal A$ with $h\le 2kT$,
+and zero otherwise. To obtain a probability distribution even
+when the sum is small, put
+\[
+ A=\sum_h w_h+L_1/k^2,\qquad
+ \mu(r)=A^{-1}\left(\sum_{h\equiv r\bmod M}w_h+
+                  \frac{L_1}{k^2 M}\right).
+\]
+For any $r$, all counted $h$ have $h+1$ prime. A one-form sieve
+in that progression, omitting primes up to $z$, bounds their
+number by
+\[
+ \ll \frac{kT\log k}{M L_2}.
+\]
+Indeed $\log(kT/M)\sim L_2$. The proof of
+\cite[Lemma~5]{Previous} works unchanged for one form, with
+the at most $(\lceil2kT/M\rceil+1)^{1/20}$ small values absorbed.
+As $T\le L_1 L_2 k^3$ this gives
+$M\max_r\mu(r)\ll 1+k^6\log k\le k^{10}$ for large $k$.
+
+Each retained word has product of weights at least $e^{-2k}$.
+Summing first over all gap words with product weights and the
+conditions $a+s_j\in B$, then inserting the additional uniform
+mass, bounds the number of admissible pairs of words and starting
+classes by
+\[
+ M e^{2k} A^k
+ \big\langle \mathbf 1_B,(1_B P 1_B)^k\mathbf 1_B\big\rangle
+ \ \le\ M e^{2k} A^k\alpha(3\alpha)^k .
+\]
+Combining with the bound per starting class and
+$\alpha\ll\log\log k/\log k$ gives
+\[
+ W\ll X\frac{C k\log\log k}{L_1}
+      \left(\frac{C k\log\log k}{L_1}A\right)^k .
+\]
+Since $G/L_1\le L_2 k^3=\exp(O(k))$, taking $k$th roots gives
+$A\gg L_1/(k\log\log k)$. The added $L_1/k^2$ is smaller in
+order. This proves~\eqref{eq:localalphabet}.
+
+The prime counting bound and partial summation give
+$\sum_{h\in\mathcal A}e^{-h/T}\ll T/\log T$.
+Hence $G\gg L_1 L_2/(L_3 L_5)$, since $\log T\sim L_2$
+and this forces $T>L_1$. This weaker bound is automatic for
+larger $G$. Apply it to the path through $u$ to obtain
+\[
+ \#\{j:q_j\le u\}
+ \le m+O\left(\frac{uL_3(u)L_5(u)}{L_1(u)L_2(u)}\right).
+\]
+Indeed if the number of steps exceeds $\sqrt u$, its iterated
+logarithms are comparable to those of $u$. Applying this estimate
+at $\sqrt T\le u\le T^2$ and the trivial bound outside by partial
+summation gives
+\[
+ \sum_{h\in\mathcal A} e^{-h/T}
+ \le O\left(m+\frac{T L_4 L_6}{L_2 L_3}\right).
+\]
+For fixed $m$, substitution in~\eqref{eq:localalphabet} gives
+\eqref{eq:localgrowth}. Again the result is automatic for larger $G$.
+
+Finally we may suppose $i_n\le\log n$ eventually.
+Then $q_n\le O(1)+nq_{\lceil\log n\rceil}$, so the doubling bound
+first gives $q_n\ll n^2$. Substituting this estimate three times
+gives successively $q_n\ll n(\log n)^2$,
+$q_n\ll nL_1(n)L_2(n)^2$, and
+$q_n\ll nL_1(n)L_2(n)L_3(n)^2$. For the entire block of
+$W=n-m$ steps, the hypothesis on $G$ in~\eqref{eq:localalphabet}
+now holds for large $n$. Thus
+$\max_{m\le j<n}i_j\ge|\mathcal A|\gg L_1(n)/(L_3(n)L_5(n))$.
+The maximizing indices $j$ tend to infinity, and
+$L_1/(L_3 L_5)$ is eventually increasing.
+This proves~\eqref{eq:localrecord}.
+\end{proof}

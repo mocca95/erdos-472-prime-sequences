@@ -1,0 +1,270 @@
+\section{An alternative using only polynomial translations}
+\label{sec:polynomial}
+
+There is a tradeoff in the preceding argument. Keeping the sizes of
+all prime arguments within a fixed power of the summation length
+is possible if we allow longer tuples. We give a second conditional
+answer to isolate this issue. We continue to write $T(Y)$ for the
+short window in Theorem~\ref{thm:conditional}.
+
+\paragraph{Hypothesis P.}
+Assume the following two uniform estimates on $I_Y$.
+\begin{enumerate}
+\item[(i)] Use Hypothesis U with the upper bound on the values of the
+forms reduced to $Y^{10^{12}}$, retaining $k\le L^{0.06}$ and the
+error in~\eqref{eq:UH}.
+\item[(ii)] For $q=\pm t+b_0$ with integral $b_0$ and
+$Y/5\le q\le 4Y/5$ on $I_Y$, take distinct forms
+\[
+  6(q+h_i)+1,\qquad 1\le h_i\le\exp(L^{0.003}),\quad h_i\in\mathbb Z.
+\]
+Use the main term in~\eqref{eq:UH} for these forms with
+$1\le k\le 10^{-5}L/\log L$, $m\le Y^{0.08}$ squarefree and
+coprime to $6$, and error $O(Y^{1-0.01}/m)$.
+\end{enumerate}
+Both parts are unproved. The restriction on the longer tuples is
+important. Section~\ref{sec:obstruction} gives an obstruction to
+extending the second estimate to arbitrary polynomial translations.
+
+\begin{theorem}\label{thm:poly}
+Assume P. For every sufficiently large $M\in S$, the same complete
+seed as in Theorem~\ref{thm:conditional} continues forever, with
+each normalized step from $x\ge M$ at most
+$J(x)=\lfloor x^\tau\rfloor$, where $\tau=10^{-11}$.
+\end{theorem}
+
+Only the anchor window is enlarged. The table for the short window
+still uses shifts through $2K(Y)$. For more distant points we will
+use a second set of shifts from a much smaller scale. A union bound
+for $J(Y)$ distances requires a power saving in the failure count.
+We obtain it by centering a high moment at a function of the row
+that accounts for small divisors.
+
+\subsection{Data carried from smaller scales}
+
+For $D$ large, set $l=\log D$ and $w_D=\exp(l^{0.04})$. Given a
+finite history $H$, let $A_D=H\cap[1,2K(D)]$. Define
+\[
+  C_D=\{s\in S\cap I_D:s-d\notin S\ \text{for all }
+                  1\le d\le K(D),\ d\notin A_D\},\qquad
+ I_D=[D/4,D/3].
+\]
+This definition only enforces the holes. For any partial prescription
+$\mathcal E$ of one forbidden class per prime $5\le p\le w_D$,
+write $C_D(\mathcal E)$ for the members avoiding the classes.
+A property we will propagate is
+\begin{equation}\label{eq:retain}
+ |C_D(\mathcal E)\setminus H|\le e^{-l^{0.009}} |C_D(\mathcal E)|
+ \qquad\text{for all such }\mathcal E .
+\end{equation}
+
+The previous small-window estimates apply under P whenever the forms
+satisfy its size bounds. In particular with one mandatory form
+$6s+1$, holes as above, and just the prescriptions $\mathcal E$,
+the argument of~\eqref{eq:class-transfer} with $m=1$ gives
+\begin{equation}\label{eq:precise}
+ |C_D(\mathcal E)|=|I_D|Q_D(\mathcal E)+O(D e^{-l^{0.04}}),
+ \qquad Q_D(\mathcal E)\ge e^{-l^{0.022}},
+\end{equation}
+where $Q_D$ is the corresponding small-residue model probability
+at scale $D$. Indeed $w_D<\exp(l^{0.12})$, so there are no large
+sieve primes, and the proof of~\eqref{eq:baseprob} applies unchanged
+with one target. No eligibility is needed for~\eqref{eq:precise}.
+For an eligible table the fraction of $C_D(\mathcal E)$ failing the
+short anchor condition is at most $e^{-l^{0.011}}$, by the same
+failure estimate and union bound as in
+Proposition~\ref{prop:anchorsnew}.
+
+For the next two lemmas take
+\[
+  D=\lfloor\exp(L^{0.003})\rfloor,\quad w=w_D,\quad v=L/100,
+  \qquad A=H\cap C_D .
+\]
+Thus $v<w$ eventually. For a residue vector $b=(b_p)$ at the primes
+let $A_u(b)$ count the $h\in A$ with $6(b_p+h)+1\not\equiv0\bmod p$
+at all $p\le u$, and set
+\[
+ R_u(b)=\frac{A_u(b)}{|A|}\prod_{p\le u}(1-1/p)^{-1}.
+\]
+
+\begin{lemma}\label{lem:ratio}
+Assume P and~\eqref{eq:retain} at $D$. Uniformly for every vector $b$,
+\[
+ A_w(b)\ge D e^{-2l^{0.022}},\qquad
+ R_w(b)=(1+O(L^{-0.002}))R_v(b)\,C_0\,D_0(b),
+\]
+where
+\[
+ C_0=\prod_{v<p\le w}\frac{1-1/(p-1)}{1-1/p},
+ \qquad
+ D_0(b)=\prod_{\substack{v<p\le w\\b_p=0}}\left(1+\frac1{p-2}\right).
+\]
+\end{lemma}
+\begin{proof}
+Both counts $A_v(b), A_w(b)$ are given by~\eqref{eq:precise} and~\eqref{eq:retain}
+with relative errors smaller than any fixed negative power of $L$.
+This also gives the first assertion. In the model add one prescription
+at a time above $v$. The mandatory root is already excluded.
+If $b_p=0$ the prescription has no effect. Otherwise its nominal
+survival factor is $1-1/(p-1)$. To bound the correction, fix the
+real variable and all other residues, integrating out the final
+tests. Among allowed residues at $p$ the resulting weights, if
+nonzero, differ by a factor at most $1+O(l^{-0.88})$.
+Indeed $p>v>K(D)$ so at most one hole site can vanish at any
+residue. Removing its absence factor changes the weight by at most
+$1/(1-O(l^{-0.88}))$. Therefore the absolute error in the survival
+factor is $O(l^{-0.88}/p)$. Its cumulative relative cost is
+$O(l^{-0.88}\log L)=O(L^{-0.002})$. Multiplying the factors and
+restoring the normalizations gives the formula.
+\end{proof}
+
+\subsection{A power saving for the distant rows}
+
+\begin{lemma}\label{lem:far}
+Assume P and~\eqref{eq:retain} at $D$. Take $q=q(t)=\pm t+b_0$
+with integer $b_0$ so that $Y/5\le q\le 4Y/5$ on $I_Y$.
+For all but $O(Y^{1-10^{-9}})$ integers $t\in I_Y$,
+there exists $h\in A$ with $q+h\in S$.
+\end{lemma}
+\begin{proof}
+Use $r=2\lfloor10^{-6}L/\log L\rfloor$, $z'=Y^{0.005}$.
+First consider a model with $t$ uniform real in $I_Y$, and
+independent uniform residues $b_p$ for $q$ up through $z'$.
+For each $h\in A$ test $6(q+h)+1$ by the model of
+Lemma~\ref{lem:transfer} using $z'$ instead of $z$. The final
+test probabilities are less than one by Mertens' estimate.
+Fix the residues through $v$. Let $A'$ be the surviving subset of
+$A$ at this stage, and $a=|A'|=A_v(b)$. It is important to normalize
+by $a$ separately in each small residue class, since the total
+number in the history need not be comparable to $a$.
+Let $V$ be the number of successes times $L/a$, and put
+\[
+  \mu(b)=\left(\prod_{p\le v}(1-1/p)^{-1}\right) C_0D_0(b).
+\]
+Thus $1\le\mu(b)\ll\log w$ eventually, and
+$R_w(b)|A|/a=(1+O(L^{-0.002}))\mu(b)$.
+
+We claim that in this model
+\begin{equation}\label{eq:farmodel}
+ \Ex |V-\mu|^r\le Y^{-2.5\cdot10^{-9}}
+\end{equation}
+for sufficiently large $Y$. Expose further residues from $w$ to
+$z'$, having fixed all residues through $w$. The number of survivors
+normalized by $a$ and multiplied by $\prod_{p\le u}(1-1/p)^{-1}$
+at each cutoff $u$ is now a martingale. As in the proof of
+Proposition~\ref{prop:anchorsnew}, its maximum increment and
+summed conditional variances are bounded respectively by
+\[
+  O\left(\frac{L}{a}(D/w+1)\right),\qquad
+  O\left(\frac{L^2}{a}(D/w+L)\right).
+\]
+Indeed each removal count is at most $D/p+1$ and has mean at most
+$a/p$. Both bounds are smaller than every fixed negative power
+of $L$, by $a\ge D\exp(-2l^{0.022})$ and $w=\exp(l^{0.04})$.
+By the same exponential moment argument the change exceeds $L^{-2}$
+in absolute value with probability at most $\exp(-L^2)$.
+The conditional mean after the final tests is the final martingale
+value times $1+O(1/L)$ since $\log(6(q+h)+1)=L+O(1)$.
+The independent tests have increments bounded by $L/a$ and total
+variance at most $L^2/a$, so the same probability estimate applies
+to a deviation $L^{-2}$ from this mean. Outside the exceptional
+events $|V-\mu|\le L^{-0.0015}$ for large $Y$ because
+$\log w=l^{0.04}\le L^{0.00012}$. Everywhere $|V-\mu|\ll L$.
+Raising to the power $r$ proves~\eqref{eq:farmodel}.
+
+We next show that the model moment differs from
+\[
+  \frac1{|I_Y|}\sum_{t\in I_Y\cap\mathbb Z}
+       (V(t)-\mu(t))^r
+\]
+by $O(Y^{-0.001})$, where $V(t)$ uses actual primes and the
+residues for $a,\mu$ are those of $q(t)$. Partition both averages
+by the residue of $q$ modulo $B=\prod_{5\le p\le v}p\le Y^{0.02}$.
+The model mass of a class is $1/B$. In one such class, expand
+the power and the sums over $A'$. The coefficient sums from
+$V^i$ are $L^i$, since there are $a^i$ tuples including repetitions.
+Collapse repeated prime indicators. The fixed part of $\mu$
+is $O(\log v)$, and for $j\le r$ the remaining part expands as
+\[
+ D_0(b)^j=\sum_d u_j(d)\ind_{b_p=0\text{ for every }p\mid d},
+ \qquad
+ u_j(p)=(1+1/(p-2))^j-1\ll r/p ,
+\]
+where $u_j$ is multiplicative on squarefree products of primes
+$v<p\le w$. The total absolute coefficient cost before this last
+expansion is at most $(C L)^r\le Y^{0.000003}$, uniformly in
+the class. Also
+\[
+ \sum_d\frac{u_j(d)}{d^{1/2}}
+ \le\exp\left(O\left(r\sum_{p>v}p^{-3/2}\right)\right)=Y^{o(1)} .
+\]
+Thus terms $d>Y^{0.06}$ cost $O(Y^{-0.03+o(1)})$ before the
+coefficient cost, after averaging over classes. In the model use
+probability $1/d$. For integers, at any fixed $t$ the absolute coefficient sum
+for $d$ is at most $(CL)^r u_r(d)$ after dropping the prime
+indicators. This bound is independent of the class, so we count
+over the full interval just once, using $1\le q(t)\le Y$ and
+at most $Y/d$ multiples of $d$.
+
+For $d\le Y^{0.06}$ there is one prescribed class modulo $Bd$.
+With $k\le r$ distinct prime tests the model main term is precisely
+the integral in P divided by $Bd|I_Y|$ with local factors through
+$z'$ only, by the independent residue construction.
+All forms are $6(q+h)+1$ with $h\in A'$, of the allowed size.
+Primes above $z'$ cannot divide $Bd$ or any nonzero difference
+of shifts, since $w,D<z'$ eventually. Their factor product is
+$1+O(r^2/z')$. The model main term is at most $1/(Bd)$.
+Hence the absolute error per term is
+$O((Y^{-0.01}+r^2/z')/(Bd))$ by P, also valid for $k=0$ by
+ordinary interval counting. Summing with the coefficient bounds
+and $\sum_d u_j(d)/d\le Y^{o(1)}$ proves the comparison.
+Since $r$ is even and $\mu(t)\ge1$, each row with zero successes
+contributes at least one to the unnormalized moment. This proves
+the lemma.
+\end{proof}
+
+\subsection{Long windows from the smaller histories}
+
+\begin{proof}[Proof of Theorem~\ref{thm:poly}]
+Use the induction on a finite path through $x$ from the proof of
+Theorem~\ref{thm:conditional}, now with all preceding steps from
+$q$ bounded by $J(q)$. The same crossing argument applies if an
+anchor has witnesses from $H$ throughout its window of length
+$J(Y)$, even if they come from different tables.
+
+For all sufficiently large $Y$ through $x$ prove simultaneously
+$\mathcal R_Y(H)$ and~\eqref{eq:retain} at $Y$.
+More precisely, choose a fixed lower threshold $Y_0$ for all the
+estimates above and take $M$ so large that for $Y>M$ both
+$K(Y)$ and $D=\lfloor\exp((\log Y)^{0.003})\rfloor$ are at least
+$Y_0$ and $2K(Y),D<Y$. Require the same inequalities for $Y=J(x)$
+when $x\ge M$. Through $M$ the retention is exact and
+$\mathcal R_Y(S)$ follows from the two mandatory targets without
+holes. Above $M$ the previous scales give eligibility of $A_Y$
+and retention at $D$.
+
+For retention at $Y$ start with $C_Y(\mathcal E)$. The fraction
+failing a short anchor test is at most $\exp(-L^{0.011})$.
+For every $T(Y)<d\le J(Y)$ use Lemma~\ref{lem:far} with $q=t-d$.
+The shifts in $A=H\cap C_D$ are at most $D<T(Y)$.
+Thus the total additional loss is $O(Y^{1-10^{-9}+\tau})$,
+regardless of the prescriptions. By~\eqref{eq:precise} this is
+negligible even at the relative precision in~\eqref{eq:retain}.
+Every remaining point has all required witnesses and belongs to
+$H$ by the crossing argument.
+
+For $\mathcal R_Y(H)$ use part 1 of
+Proposition~\ref{prop:anchorsnew}, keeping the lower count
+$\gg YP_*Q_0=Y^{1-o(1)}$ from its proof. Extend both anchor
+windows by Lemma~\ref{lem:far} with $q=t-d$ and $q=Y-t-d$.
+The same power saving leaves more than $Y^{0.995}$ pairs in $H$.
+This closes the induction over scales.
+
+Finally take $Y=J(x)$. Part 2 of the short-window argument
+still gives $Y^{1-o(1)}$ pairs $t,x+t$ with $t$ a short anchor:
+the only use there of $Y=T(x)$ was to bound the translated form,
+and now $6(x+t)+1\le Y^{10^{12}}$ for large $Y$.
+Extend the window at $t$ using Lemma~\ref{lem:far} as before.
+A remaining $t$ belongs to $H$ and $t<x$. Hence a next step exists
+of size at most $J(x)$, proving the theorem.
+\end{proof}

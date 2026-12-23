@@ -1,0 +1,501 @@
+\section{A common history of logarithmic size}
+\label{sec:dynamic}
+
+We give a quantitative survival result for the actual primes.
+Put $L=\log X$ and $\ell=\log L$.
+
+\begin{theorem}\label{thm:dynamic}
+Fix $A,B>0$ and let $K=\lfloor L^A\rfloor$.
+For all sufficiently large $X$ there exists a set $H$ of
+$O_{A,B}(L)$ primes in $[X/10,X/2)$, all $1\bmod6$, with the
+following property. Apart from a proportion $O_{A,B}(L^{-B})$
+of the primes $p\in[X,2X]$, the seed
+\[
+ F\ \cup\ (H\setminus E)\ \cup\ G\ \cup\ \{p\}
+\]
+in increasing order takes at least $K$ successful strict steps, simultaneously for
+\begin{itemize}
+\item every set $F$ of primes through $K$,
+\item every $E\subseteq H$ of size at most $\lfloor\ell\rfloor$,
+\item every set $G$ of primes in $[X/2,p)$.
+\end{itemize}
+Only partners from $F\cup(H\setminus E)$ win during these steps.
+If $F$ is empty then the last of the steps reaches at least
+$p+KX/10$. For $p\equiv5\bmod6$ and $3\notin F$ the lifetime is finite.
+For $p\equiv1\bmod6$ one can take the entire seed in this progression.
+\end{theorem}
+
+\begin{theorem}\label{thm:dynamic-exact}
+Fix $A,B>0$ and any finite set $F_0$ of primes. Write $K=\lfloor L^A\rfloor$.
+For every sufficiently large $X$ and every prime $T$ with $K+2\le T\le 2K+4$
+there is a common list of $O_{A,B}(L)$ primes $1\bmod6$ in $[X/10,X/2)$
+such that for every $0\le k\le T-2$ the following holds.
+There is a reduced class of last primes $p$ modulo $bT$, with
+$b$ fixed in terms of $F_0$ and $30\mid b$, such that the seed
+formed by the list followed by $p$ has lifetime exactly $k$ for
+all but an $O_{A,B,F_0}(L^{-B})$ proportion of the primes
+in the class in $[X,2X]$. This holds simultaneously after
+prepending any subset of $F_0$ and deleting up to
+$\lfloor\ell\rfloor$ members of the common list.
+The classes can all be taken $13\bmod30$ and the same list also
+works for classes $5\bmod6$. Each class contains
+$\gg_{A,F_0} X/(TL)$ primes in the interval.
+
+Moreover, if $p$ is uniform over \emph{all} primes of $[X,2X]$,
+the lifetime has total variation distance $O_{A,B,F_0}(1/\ell)$
+from the uniform law on $\{0,\ldots,T-2\}$. The same bound holds
+on restricting to either reduced class modulo $6$. The coupling
+with the uniform variable works simultaneously for the allowed
+deletions and prefixes.
+\end{theorem}
+
+\begin{corollary}\label{cor:dynamic-exact}
+Fix $a>0$ and any finite increasing prefix of primes. For every
+sufficiently large integer $m$ one can extend the prefix to
+a common list of $m-1$ primes, with all additional primes
+$1\bmod6$, such that varying just the final seed prime realizes
+every integer lifetime in $[0,m^a]$. The whole seed can be taken
+below $\exp(O_{a,F_0}(m))$, where $F_0$ is the prefix, with
+the final seed prime also $1\bmod6$.
+\end{corollary}
+
+The history depends on $X$ and the requested exponent.
+These conclusions do not give a single seed for unbounded horizons.
+The thresholds are ineffective because of the use of Siegel's theorem.
+
+\paragraph{Optimal size with deletions.}
+Even one successful strict step on a positive proportion of the primes
+$p\in[X,2X]$, after arbitrary deletions of at most $\lfloor\ell\rfloor$
+members of the common list $H$ of primes below $X$ and with no other partners, requires
+$|H|\gg L$. Indeed each such $p$ must have more than $\ell$ successful
+partners. For each fixed prime $q\in H$ write $h=q-1<X$. The
+upper-bound sieve for prime pairs gives
+\[
+ \#\{p\in[X,2X]:p,p+h\text{ prime}\}
+ \ll \frac X{L^2}\prod_{\substack{r\mid h\\r>2\ {\rm prime}}}
+             \frac{r-1}{r-2}
+ \ll \frac{X\ell}{L^2}.
+\]
+For the first bound, the Selberg sieve uses one forbidden residue
+at odd primes dividing $h$ and two at all other odd primes.
+Equivalently, take the elementary second-moment sieve with primes
+$5\le r\le X^{1/40}$ and local densities $\rho_r=1/r$ or $2/r$,
+respectively. To obtain the bound $O(X\prod_r(1-\rho_r))$,
+on squarefree products $d$ of these primes use the multiplicative
+weights $g_r=\rho_r/(1-\rho_r)$ and
+$f_r(n)=(\rho_r-\mathbf 1_{r\mid n(n+h)})/(1-\rho_r)$.
+Then $\sum_{d\le X^{1/5}}f_d(n)$ equals
+$U=\sum_{d\le X^{1/5}}g_d$ on surviving points. Its sum of squares is
+$XU+O(X^{4/5})$ by orthogonality over complete periods and a boundary
+cost $O(de)$ for each pair $d,e$. Also $U\ge\frac12\prod_r(1+g_r)$
+by Markov's inequality since the mean of $\log d$ under unrestricted
+weights proportional to $g_d$ is $\sum_r\rho_r\log r\le L/10$.
+Mertens' estimates now give the first bound and control the last
+product through $r\le L$ by $O(\ell)$, while the larger factors
+cost $O(1)$ since $h<X$. Summing over $q\in H$ proves the claim.
+This applies to both theorems, since the classes for distinct
+positive lifetimes must be distinct and together give a positive
+proportion in Theorem~\ref{thm:dynamic-exact}.
+
+\subsection{The states to be covered}
+
+Take $D=\lceil L^6\rceil$. Use $T=1$ for Theorem~\ref{thm:dynamic}
+and the indicated prime $T$ for Theorem~\ref{thm:dynamic-exact}.
+We will choose a multiple $W$ of $30$ coprime to $T$, divisible by
+each fixed prime eventually, with
+$W=X^{o(1)}$ and $\lambda=W/\varphi(W)\asymp_{A,B}\ell$.
+Independently sample integers $a,d,x$ uniformly in
+\[
+ \frac X{10W}\le a\le\frac X{5W},\qquad
+ \frac X{10WTD}\le d\le\frac X{5WTD},\qquad X\le x\le2X .
+\]
+Thus $h_j=W(a+jTd)$ lies in $[X/10,2X/5]$ for $1\le j\le D$.
+Use the affine forms
+\[
+ f_j=1+h_j,\qquad
+ g_j=x+w+W((u+1)a+(v+j)Td)
+\]
+for integer parameters in the ranges
+\begin{equation}\label{eq:dynamic-rows}
+ 0\le u\le 3K,\qquad 0\le v\le 3KD,\qquad 0\le w\le K^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:dynamic-rows}
+For any fixed $C>0$ we can choose $W$ as above (allowing dependence
+on $C$) so that uniformly for each triple in~\eqref{eq:dynamic-rows},
+the probability of the event
+\[
+ d\text{ prime},\quad (x+w,W)=1,\quad(f_1g_1,T)=1,\quad
+ \#\{j\le D:f_j,g_j\text{ both prime}\}<c D\lambda^2/L^2
+\]
+is $O_{A,C}(L^{-C})$, with an absolute $c>0$.
+\end{lemma}
+
+\begin{proof}[Proofs using Lemma~\ref{lem:dynamic-rows}]
+There are $O(K^4D)$ rows. Choose $C>B+5A+15$.
+Condition on $d$ and $x$ both prime, at a cost $O(L^2)$
+by the prime number theorem. A union bound gives the lemma's
+lower bound on every row with $(x+w,W)=(f_1g_1,T)=1$,
+except on a fraction $O(L^{-B-A-3})$ of these triples $(a,d,x)$.
+
+For fixed $d$ the reservoir $R=\{f_j:1\le j\le D,\ f_j\text{ prime}\}$
+has expected size $\ll D\lambda/L$ over $a$.
+Indeed each $f_j$ runs through part of a progression $1\bmod W$
+up to $X$, where Brun--Titchmarsh gives $O(X/(\varphi(W)L))$
+primes since $\log(X/W)\sim L$. By Markov's inequality we can
+fix $a$ and prime $d$ with $|R|\ll D\lambda/L$ and
+$(a f_1,T)=1$ for which the
+exceptional fraction among prime $x$ is $O(L^{-B-A-3})$.
+Indeed the added condition on $a$ removes at most two classes
+modulo $T$ when $T>1$, hence a fraction $o(1)$.
+
+Retain each prime of $R$ independently with probability
+$\rho=M L^2/(D\lambda)$ for a sufficiently large constant $M=M(A,B)$.
+The expected size of the retained set $H$ is $O(ML)$.
+For each nonexceptional prime $x$ and each required row the
+expected number of retained successes is at least $cM\lambda$.
+Since $\lambda\gg_{A,B}\ell$, the Chernoff bound and a union
+bound over the rows make the probability that any such row
+for this $x$ has at most $\ell$ successes $O(L^{-B-A-3})$.
+Averaging over prime $x$ and using Markov's inequality for both
+the bad fraction and the size gives a single $H$ of the asserted size
+and exceptional fraction.
+
+For Theorem~\ref{thm:dynamic} take $T=1$ and set $p=x$
+outside the exceptional set. Starting there,
+after $i<K$ steps using only the two stated sets of partners,
+the current prime has the form
+\[
+ y=p+w+W(ua+vd)
+\]
+with $u$ the number of partners used from $H\setminus E$,
+$v$ the sum of their labels $j$ counted with multiplicity,
+and $w$ the total shift from $F$. Thus~\eqref{eq:dynamic-rows}
+holds and $(p+w,W)=1$, since $y$ is a prime larger than $W$.
+At least one available $f_j$ gives the prime $g_j=y+f_j-1$,
+even after the deletions. This partner is strictly earlier than $y$.
+All partners from $G$ or from $p$ onwards are larger, so the minimum
+uses one of the stated sets. This closes the induction. With $F$
+empty each step adds at least $X/10$. If $p\equiv5\bmod6$ and $3$
+is absent, every subsequent partner must be $1\bmod3$ and every
+new prime stays $2\bmod3$. Only finitely many partners can ever
+be used, so unbounded prime gaps force termination.
+
+For Theorem~\ref{thm:dynamic-exact} use the prime $T$. Choose
+distinct fixed primes $r_q>\max(5,q)$ for $q\in F_0$.
+Set $b=30\prod_{q\in F_0}r_q$, so $b\mid W$ eventually.
+All available shifts from $H$ equal $\eta=Wa\bmod T$, with
+$\eta\ne0,-1\bmod T$. For lifetime $k$ impose
+\[
+ p\equiv-(k+1)\eta\pmod T,\qquad
+ p\equiv 1-q\pmod{r_q}\quad(q\in F_0),\qquad p\equiv13\pmod{30}.
+\]
+One may instead impose $p\equiv11\bmod30$. The moduli are coprime
+in pairs for large $X$ and the classes reduced. The Siegel--Walfisz
+theorem applies to $bT\ll_{F_0} L^A$ and gives
+$\asymp_{F_0} X/(TL)$ primes in each class in $[X,2X]$.
+Even assigning all exceptional primes to one such class costs a
+fraction $O_{A,B,F_0}(TL^{-B-A-3})$ there.
+
+For any other prime in the class, every step using $H\setminus E$
+keeps the current term $y$ equal to $p\bmod b$. Thus every
+partner $q\in F_0$ fails by divisibility by $r_q$. Any earlier
+term from $p$ onwards also fails, by divisibility by $5$ in
+the first class and by $3$ in the second. After $i$ such steps,
+$y=p+W(ia+vTd)$ for some $v\le iD$.
+Each candidate from the list satisfies
+\[
+ y+h_j\equiv(i-k)\eta\pmod T.
+\]
+For $i<k$ this is nonzero and the row $(u,v,w)=(i,v,0)$ is
+covered since $k\le T-2\le 3K$ for large $X$.
+At $i=k$ every candidate using the list is divisible by $T$
+and larger than $T$. This proves the exact lifetime, including
+$k=0$.
+
+For the distributional statement, every prime $p\in[X,2X]$
+determines a unique $k(p)\in\{0,\ldots,T-2\}$ by
+$p\equiv-(k(p)+1)\eta\bmod T$. By Siegel--Walfisz this variable
+has the uniform law up to a total variation error $O_{A,B}(L^{-B})$,
+also on restricting to either fixed reduced class modulo $6$.
+The preceding argument gives lifetime $k(p)$ simultaneously for all
+the allowed perturbations whenever $p$ is nonexceptional and
+\[
+ (2p-1,W)>1,\qquad (p+q-1,W)>1\qquad(q\in F_0).
+\]
+Indeed all current terms remain equal to $p\bmod W$ until the stop.
+For each individual condition its failure excludes one reduced
+class of $p$ modulo every prime $r\mid W$ except possibly
+those dividing $2$ or a fixed $q-1$. Brun--Titchmarsh applied
+in the remaining classes modulo $W=X^{o(1)}$ bounds the
+proportion failing that condition by
+\[
+ O_{F_0}\!\left(\prod_{\substack{r\mid W,\ r>2\\r\ {\rm prime}}}
+             \left(1-\frac1{r-1}\right)\right)
+ \ll_{F_0}\lambda^{-1}.
+\]
+The restriction modulo $6$ costs at most a constant factor.
+A union bound and a coupling of $k(p)$ with the uniform law
+give the claimed simultaneous estimate.
+
+For Corollary~\ref{cor:dynamic-exact} take $A=a+1$, $B=1$,
+$X=\exp(c_0m)$ with $c_0>0$ sufficiently small that
+$|F_0|+|H|\le m-1$, and a prime $T$ in the indicated interval
+by Bertrand's postulate. Then $K\ge m^a$ eventually.
+Pad the common list to length $m-1$ after the prefix by primes
+in $[X/2,X)$ congruent to $1\bmod6$ and $1+\eta\bmod T$.
+There are enough by Siegel--Walfisz. They are too large to win
+before the last row, and fail there by the same divisibility by
+$T$. Take the class $13\bmod30$ for the final prime.
+\end{proof}
+
+\subsection{Prime weights and the choice of modulus}
+
+We prove Lemma~\ref{lem:dynamic-rows}. In the rest of the section
+all constants may depend on $A,C$. Let $r$ be an integer greater
+than $C+10$. Take
+\[
+ N=\lceil X L^{2A+10}\rceil,\qquad
+ Q=\exp((\log N)^{1/10}),\qquad
+ P_Q=\prod_{p<Q}p,\qquad b_Q=P_Q/\varphi(P_Q).
+\]
+Here and below $p$ in products denotes a prime. All the $f_j,g_j$
+lie in $[X/10,N]$. Consider the weights
+\[
+ C_Q(n)=b_Q\mathbf 1_{(n,P_Q)=1},\qquad
+ S_Q(n)=C_Q(n)(1-\chi(n)n^{\beta-1}).
+\]
+The correction is omitted if there is no exceptional zero at level
+$Q$. Otherwise $\chi$ is the exceptional primitive real character
+of conductor $q\le Q$ and $\beta$ its exceptional zero, in the
+notation of J.~Leng,
+\href{https://arxiv.org/pdf/2312.10772\#page=32}{\emph{Efficient
+equidistribution of nilsequences}}, version 5, Section~5.
+In particular $1-\beta\ll1/\log Q$ as in T.~Tao and J.~Ter\"av\"ainen,
+\href{https://arxiv.org/pdf/2107.02158\#page=7}{\emph{Quantitative bounds
+for Gowers uniformity of the M\"obius and von Mangoldt functions}},
+Definition~2.1. We use Leng's Theorem~7, which for each fixed $s\ge2$ gives
+\begin{equation}\label{eq:dynamic-leng}
+ \|\Lambda-S_Q\|_{U^s[N]}\ll_s\exp(-(\log N)^{c_s})
+\end{equation}
+for some $c_s>0$, with $\Lambda$ the von Mangoldt function.
+Choose $0<\theta<\min(1/20,A/2)$ with $2\theta<c_s$ for $2\le s\le4r+5$,
+and put $z=L^\theta$.
+
+Fix $J=1000(r+C+A+10)^2$. When $\chi$ exists choose a set
+$\mathcal R$ of odd prime factors of $q$ exceeding $\ell$ and coprime to $T$ with
+\[
+ \prod_{p\in\mathcal R}p\ge L^J,\qquad
+ \sum_{p\in\mathcal R}\frac1p=o(1).
+\]
+Indeed Siegel's theorem $1-\beta\gg_\epsilon q^{-\epsilon}$,
+together with $1-\beta\ll1/\log Q$, gives $q>L^{J+A+10}$ eventually.
+Its odd part is squarefree and its $2$-part at most $8$.
+The primes through $\ell$ have product $L^{1+o(1)}$, and
+omitting the possible factor $T$ costs at most $O(L^A)$.
+If any factor exceeds $L^J$ take that one. Otherwise stop as
+soon as the product reaches $L^J$, leaving it at most $L^{2J}$
+with at most $2J\ell/\log\ell$ factors. This proves both estimates.
+In the absence of a correction set $\mathcal R=\varnothing$. Now put
+\[
+ W=\prod_{\substack{p<z\\p\notin\mathcal R}}p .
+\]
+Thus every fixed prime divides $W$ eventually, $(W,T)=1$, $\log W=O(L^\theta)$ and Mertens'
+product theorem gives $\lambda\asymp\log z=\theta\ell$.
+
+For a weight $V$ put
+\[
+ M(V)=D^{-1}\sum_{j=1}^D V(f_j)V(g_j).
+\]
+We first replace prime weights by $S_Q$ on almost every row,
+then remove the exceptional character, and finally bound $M(C_Q)$
+from below.
+
+\subsection{Transferring the high moments}
+
+Uniformly for each row in~\eqref{eq:dynamic-rows},
+\begin{equation}\label{eq:dynamic-first}
+ \mathbb E|M(\Lambda)-M(S_Q)|^{2r}\ll L^{-C-2}.
+\end{equation}
+Expand the power as a sum over $2r$ labels. Tuples without a
+singleton label number $O_r(D^r)$. The weights are all $O(L)$,
+so these tuples contribute $O_r(D^{-r}L^{4r})=O_r(L^{-2r})$.
+For the others, split the difference on a singleton label by
+telescoping so one of its forms carries $\Lambda-S_Q$.
+Expand the other differences and combine weights at any repeated form.
+All the remaining factors together are bounded by $O_r(L^{4r})$.
+The distinct linear parts
+\[
+ W(1,jT,0),\qquad (W(u+1),W(v+j)T,1)
+\]
+are pairwise nonproportional, including for different labels within
+one family. This is the reason for using both $a$ and $d$.
+
+For clarity we give details of the uniformity when $W$ grows.
+Take a prime $P$ between $2^{4r+8}N$ and $2^{4r+9}N$.
+Extend all the one-variable functions by zero from $[N]$ to
+$\mathbb F_P$. The displayed parts remain pairwise nonproportional
+since all nonzero minors needed here have absolute value $X^{o(1)}$.
+Insert the three interval indicators of the sampling box and expand
+them into additive characters. Their Fourier $\ell^1$ norms are
+$O(\log P)$ each by the geometric series bound. A linear phase on
+the variables can be written as a product of phases on the distinguished
+form and at most two further independent linear forms, by extending
+the distinguished linear part to a basis. For a product of $t$ forms
+with all other linear parts nonproportional to the distinguished one,
+the normalized average is bounded by the distinguished $U^{t-1}$
+norm times the supremum norms of the other factors. Indeed for each
+other form average a shift along a vector annihilating it and taking
+value $1$ on the distinguished linear part, then apply
+Cauchy--Schwarz to eliminate that form. Iteration leaves the
+Gowers cube on the distinguished form. One may pad the product by
+constant functions on further directions to have order at least two.
+A linear phase does not change this norm. For orders at most $4r+5$
+cubes supported on $[N]$ do not wrap, so the zero-extended norm is
+bounded by the interval norm in~\eqref{eq:dynamic-leng}.
+The box normalization costs at most $O(P^3W^2TD/X^3)$.
+This and all logarithmic losses are absorbed by~\eqref{eq:dynamic-leng}
+by the choice of $\theta$. Each singleton contribution therefore
+saves any fixed power of $L$, proving~\eqref{eq:dynamic-first}.
+
+We record the elementary residue comparison used twice below.
+For a fixed number of the displayed forms and possibly $d$, impose
+coprimality tests using any subsets of primes $p<Q$.
+One may also include a bounded product of character values modulo
+$q$ at these forms and factors $n^{\beta-1}$ at their positive values.
+The box average equals, up to $O_U(L^{-U})$ for any fixed $U$, the
+product of the box average of the real power factors and the average
+of the residue factors on independent uniform triples modulo each
+prime power in $\operatorname{lcm}(P_Q,q)$, with $q=1$ if absent.
+Here each form has forbidden density at most $1/p$ at each $p$.
+For $f_j$ a prime dividing $W$ gives no root, $g_j$ has coefficient
+$1$ on $x$, and $d$ is a coordinate.
+
+To see this, group the forbidden events by prime and truncate
+inclusion--exclusion at $m=\lceil C_U\log L\rceil$ primes.
+Every intersection so used, including the next order, together
+with the character values is periodic with modulus at most
+$qQ^{m+1}=X^{o(1)}$. Its box average separates from the real
+power factors with error $X^{-1+o(1)}$. Average successively
+in the three coordinates in complete periods, using partial
+summation since the real product lies in $[0,1]$ and is monotone
+in each coordinate. There are only $X^{o(1)}$ such intersections.
+The absolute truncation error, also with the bounded character
+weights, is at most the next intersection sum. In the independent
+residue space that sum is bounded by
+$(O(\log\log Q))^{m+1}/(m+1)!$, where the implicit constant depends
+on the number of forms. This is $O_U(L^{-U})$ for large enough
+$C_U$. The same bound in the box follows by the intersection
+comparison. This proves the assertion, allowing extra fixed powers
+of $L$ by increasing $U$.
+
+Next,
+\begin{equation}\label{eq:dynamic-second}
+ \mathbb E|M(S_Q)-M(C_Q)|^{2r}\ll L^{-C-2}.
+\end{equation}
+If there is no correction this is immediate. Otherwise tuples with
+no singleton are handled as before. First cancel the constant term
+in each difference. In every remaining term for a tuple with a
+singleton label, at least one of the two forms on this label
+carries a single character factor. In particular, after combining
+repetitions some form carries an odd power of the character.
+Use the residue comparison just proved. From $\mathcal R$
+discard the primes dividing a nonzero difference
+of two distinct labels in the tuple. The discarded product is at
+most $D^{\binom{2r}{2}}$. At each remaining $p$, the distinct forms have
+pairwise nonproportional linear parts modulo $p$ and the local
+character is quadratic. The absolute local average with the
+coprimality indicators is $O_r(p^{-1/2})$. Indeed the indicators
+and the zeros of even character powers affect at most $O_r(1/p)$
+of the inputs. Choose a direction on which all the odd-power forms
+are nonconstant, possible since $p>\ell$. On all but $O_r(1/p)$
+of the parallel lines their roots are distinct by nonproportionality.
+The Weil bound for the quadratic character of a squarefree polynomial
+of degree $b\ge1$ bounds the line sum by $(b-1)\sqrt p$.
+All other local averages are at most one in absolute value before
+normalization. Since $p>\ell$, each saving is at least a factor
+$p^{1/3}$ for large $X$. The resulting bound is
+\[
+ O_r\!\left(L^{4r}
+       (L^J/D^{\binom{2r}{2}})^{-1/3}\right)+O(L^{-C-3})
+ \ll L^{-C-2}.
+\]
+This proves~\eqref{eq:dynamic-second}.
+
+\subsection{A lower bound for the sifted rows}
+
+For $z\le t\le Q$ put
+\[
+ B_t=\prod_{\substack{p<t\\p\nmid WT}}(1-1/p)^{-1},\qquad
+ Z_t=\frac{B_t^2}{D}\sum_{j\le D}
+       \prod_{\substack{p<t\\p\nmid WT}}\mathbf 1_{p\nmid f_jg_j}.
+\]
+When $(x+w,W)=(f_1g_1,T)=1$, every $f_jg_j$ is coprime to $WT$.
+Thus
+\[
+ M(C_Q)=\left(\frac{WT}{\varphi(WT)}\right)^2 Z_Q\ge\lambda^2 Z_Q .
+\]
+It remains to show that
+$\mathbb P_{\rm box}(d\text{ prime},\, Z_Q<1/2)\ll L^{-C-2}$.
+
+Work first with independent uniform residues at each prime $p<Q$,
+conditioning at each on $d\not\equiv0\bmod p$. Then $Z_z\ge1-o(1)$
+deterministically. The only tests below $z$ come from $\mathcal R$,
+and each such prime forbids at most two classes of $j$, losing in
+total at most $2\sum_{p\in\mathcal R}1/p+2z/D=o(1)$ of the labels.
+As the remaining primes are exposed, $Z_t$ is a martingale.
+At $p\ge z$ with $p\nmid T$ and fixed nonzero $d\bmod p$, the pair $(f_j,g_j)$
+is uniform modulo $p$ because the transformation from $(a,x)$
+has determinant $W$.
+
+Write $\Delta_p$ for the change upon exposing $p$, taking zero if $p\mid T$.
+The number of newly lost labels is at most $2(D/p+1)$, and
+its conditional expectation is at most $2D/p$. Using
+$B_t\ll\log(2t)$ from Mertens' theorem gives
+\[
+ |\Delta_p|\ll(\log p)^2(1/p+1/D),\qquad
+ \mathbb E(|\Delta_p|\mid\text{past})\ll(\log p)^2/p .
+\]
+Consequently the maximum increment is $O(L^{-\theta/2})$ and
+the sum of conditional variances is
+\[
+ \ll \sum_{z\le p<Q}(\log p)^4\left(\frac1{p^2}+\frac1{Dp}\right)
+ \ll \frac{(\log z)^4}{z}+\frac{(\log Q)^4\log\log Q}{D}
+ \ll L^{-\theta/2}.
+\]
+For any fixed positive integer $s$ this implies
+$\mathbb E|Z_Q-Z_z|^{2s}\ll_s L^{-s\theta/2}$.
+Indeed if $b=O(L^{-\theta/2})$ bounds both the maximum increment
+and the sum of the deterministic variance bounds, then for
+$|t|\le1/b$, $e^{t\Delta_p}\le1+t\Delta_p+2t^2\Delta_p^2$.
+Iterating conditional expectations gives
+$\mathbb E e^{t(Z_Q-Z_z)}\le e^{2t^2 b}$. Taking $t=\pm b^{-1/2}$
+and expanding the hyperbolic cosine proves the moment bound.
+
+Now fix $s$ with $s\theta/2>C+4$. In the actual box the residue
+comparison, applied after expanding the moment, gives
+\[
+ \mathbb E_{\rm box}\!\left[C_Q(d)|Z_Q-Z_z|^{2s}\right]
+ \ll_s L^{-s\theta/2}+O(L^{-C-4}).
+\]
+Indeed the factor $C_Q(d)$ realizes exactly the conditioning
+in the residue space, and the normalization factors cost only
+fixed powers of $L$. This argument uses no further Gowers bound,
+so $s$ may be chosen after $\theta$. For prime $d$ in the box
+we have $d>Q$ and $C_Q(d)\ge1$, and the deterministic lower
+bound on $Z_z$ still holds. Markov's inequality proves the claim.
+
+By Markov's inequality,~\eqref{eq:dynamic-first}
+and~\eqref{eq:dynamic-second} allow both replacements with absolute errors
+at most $\lambda^2/8$ each, apart from probability $O(L^{-C-2})$.
+Consequently
+\[
+ \mathbb P_{\rm box}(d\text{ prime},\, (x+w,W)=(f_1g_1,T)=1,\,
+               M(\Lambda)<\lambda^2/4)\ll L^{-C-2}.
+\]
+The probability that any $f_j$ or $g_j$ is a
+proper prime power is $X^{-1/2+o(1)}$, by fixing all variables
+but $a$ or $x$, respectively, and counting such powers through $N$.
+Since each surviving summand is at most $(\log N)^2\le4L^2$,
+Lemma~\ref{lem:dynamic-rows} follows with $c=1/16$.
+\hfill$\square$

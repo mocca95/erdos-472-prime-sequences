@@ -1,0 +1,450 @@
+\section{A conditional affirmative answer}
+\label{sec:tuples}
+
+Here $S=\{h\ge1:6h+1\text{ is prime}\}$. We give a sufficient
+hypothesis about ordinary simultaneous primality counts. It contains
+no reference to paths, histories or their avoidance properties.
+The uniformity required is very strong. Even its two-form cases
+include open problems.
+
+\subsection{The assumption}
+
+Let $Y$ be a large integer, $L=\log Y$, $I=[Y/4,Y/3]$ and
+\[
+  P_i(t)=6(\sigma_i t+b_i)+1,\qquad
+  \sigma_i\in\{-1,1\},\quad b_i\in\mathbb Z .
+\]
+Take $1\le k\le L^{0.06}$ distinct forms with values between
+$Y$ and $\exp(L^{202})$ throughout $I$. Let $m\le Y^{0.4}$ be
+squarefree and coprime to $6$, and let $c$ be any class modulo $m$.
+Define $D_p$ as the probability that none of the forms vanishes
+modulo $p$, evaluating at $c$ if $p\mid m$ and at a uniform residue
+otherwise. Set
+\[
+ \mathfrak S_{m,c}=\prod_p D_p(1-1/p)^{-k}.
+\]
+Distinct forms have distinct roots for all sufficiently large primes:
+opposite slopes cannot give proportional forms by reduction of the
+constants modulo $6$. Thus the product converges, allowing zero.
+
+\paragraph{Hypothesis U.}
+Uniformly over the above choices, suppose that
+\begin{equation}\label{eq:UH}
+ \#\{t\in I\cap\mathbb Z:t\equiv c\bmod m,\ P_i(t)
+      \text{ prime for all }i\}
+ =\frac{\mathfrak S_{m,c}}m
+       \int_I\frac{dt}{\prod_i\log P_i(t)}
+   +O\left(\frac Ym\exp(-L^{0.3})\right).
+\end{equation}
+This is a quantitative Hardy--Littlewood type hypothesis including
+signed slopes, growing patterns, progressions and very long translations.
+The usual assertion for each fixed pattern supplies no such uniformity.
+For example, even taking the two translated forms $6t+1$ and $6t+7$
+would already require infinitely many such prime pairs.
+When the singular series is positive it is at least $\exp(-O(k))$:
+use $D_p\ge1/p$ through $2k$ and the prime number theorem, then
+$\log((1-k/p)(1-1/p)^{-k})\ge -C k^2/p^2$ as a lower
+bound at larger primes. Thus the main term dominates the error.
+The main construction uses only specific short windows of forms. The idea of transferring
+absence events from tuple estimates to random residue models has
+precedents in the study of prime gaps, e.g.\ \cite{BFT}.
+
+\begin{theorem}\label{thm:conditional}
+Assume U. For every sufficiently large $M\in S$, the seed consisting
+of all $6h+1$ with $h\in S$, $h\le M$, continues forever under the
+strict rule. From a current $6x+1$, $x\ge M$, its next prime is at
+most $6T(x)$ larger, where
+\[
+ T(Y)=\left\lfloor\exp\big((\log Y)^{0.005}\big)\right\rfloor .
+\]
+\end{theorem}
+
+We prove the theorem in three steps. We transfer counts with missing
+primes and forbidden residue classes. We then find many points that
+cannot be skipped by short steps. Finally we close the induction
+that makes all steps short. All estimates below are uniform for
+sufficiently large scales.
+
+\subsection{Large primes in an avoidance condition}
+
+Put $z=\exp(L^{0.12})$, $Z=Y^{0.04}$. At any subset $\mathcal P$
+of the primes in $(z,Z]$, prescribe one forbidden residue per prime.
+Let $B_p$ be its hit indicator. We recall the block sieve of
+\cite[Lemma 10]{Continuation} and record a perturbation estimate.
+For $j\ge0$ use the blocks
+$\mathcal P_j=\mathcal P\cap(Z^{2^{-j-1}},Z^{2^{-j}}]$, ignoring
+empty blocks. There are $O(\log L)$ blocks with $j=O(\log L)$.
+Writing $X_j=\sum_{p\in\mathcal P_j} B_p$, put
+\[
+ U_j=\sum_{i=0}^{2j+2}(-1)^i\binom{X_j}{i},\qquad
+ E_j=\binom{X_j}{2j+3},\qquad
+ F^+=\prod_j U_j,\qquad F^-=F^+-\sum_j E_j\prod_{l\ne j}U_l .
+\]
+Bonferroni gives $0\le U_j-\ind_{X_j=0}\le E_j$. Telescoping
+bounds the avoidance indicator between $F^-$ and $F^+$.
+Expand either polynomial in squarefree monomials with coefficients
+$\lambda_m$, where $m$ is the product of the selected primes.
+We have $|\lambda_m|\le1$ since only one block can exceed its
+even cutoff, and
+\[
+ m\le Z^{1+\sum_{j\ge0}(2j+2)2^{-j}}=Y^{0.36}.
+\]
+Write $P=\prod_{p\in\mathcal P}(1-1/p)$. The independent means with
+hit probabilities $1/p$ satisfy
+\begin{equation}\label{eq:blockmeans}
+  \tfrac12 P\le\sum_m\lambda_m/m\le\tfrac32 P
+\end{equation}
+for either polynomial and any subset of the primes. Indeed
+$h_j=\sum_{p\in\mathcal P_j}1/p\le0.8$ by Mertens' estimate.
+The true block probability $P_j$ is at least $1/3$, and
+$\Ex E_j\le0.8^{2j+3}/(2j+3)!$. Hence $\sum_j\Ex E_j/P_j<0.3$,
+giving the lower estimate by telescoping and the upper by $e^{0.3}$.
+
+\begin{lemma}\label{lem:perturb}
+Partition some of $\mathcal P$ into disjoint groups $\mathcal P_i'$
+and take $0\le\Delta_i\le(1+o(1))e^\gamma L^{-0.88}$, where
+$\gamma$ is Euler's constant. For either polynomial,
+\[
+ \tfrac14 P\ \le\
+ \sum_m\frac{\lambda_m}{m}
+ \prod_{i:\,\exists p\in\mathcal P_i',\,p\mid m}(1+\Delta_i)
+ \ \le\ 2P.
+\]
+\end{lemma}
+\begin{proof}
+For a squarefree product $D$ of $r\ge1$ selected primes we have
+\begin{equation}\label{eq:forced-blocks}
+ \left|\sum_{D\mid m}\lambda_m/m\right|\le 2P\,30^r/D .
+\end{equation}
+Indeed, in each touched block sum the absolute values over the
+remaining choices to get at most $e^{0.8}$ after removing the
+forced reciprocals. Relative to $P_j$ the cost is at most $7$.
+In untouched blocks the product of the upper means costs at most
+$e^{0.3}$ relative to their true product. The subtractions with an
+untouched exceptional block cost at most another $0.3e^{0.3}$,
+and those with a touched exceptional block at most $r e^{0.3}$.
+This proves~\eqref{eq:forced-blocks}, also on deleting any other
+primes from $\mathcal P$.
+
+Put $\Lambda_i=\sum_{p\in\mathcal P_i'}1/p$ and
+$R_i=\prod_{p\in\mathcal P_i'}(1-1/p)^{-1}$. Call a group light
+if $\Lambda_i\le0.01\log L$. Expand the factors for light groups.
+For a nonempty collection of chosen groups expand each condition
+of meeting a group by inclusion and exclusion over its primes.
+By~\eqref{eq:forced-blocks} the total change from all nonconstant
+terms is at most
+\[
+ 2P\left(\prod_{i\ {\rm light}}
+      (1+\Delta_i(e^{30\Lambda_i}-1))-1\right)=o(P).
+\]
+Indeed $\sum_i\Lambda_i=O(\log L)$ and
+$e^{30\Lambda_i}-1\le30 L^{0.3}\Lambda_i$ for light groups.
+
+For the other groups write the factor as
+$1+\Delta_i-\Delta_i\ind_{m\text{ misses group }i}$.
+Requiring misses simply omits those primes, multiplying the true
+product by their $R_i$'s. The light-group estimate applies to each
+such restriction. There are $O(1)$ nonlight groups. Also
+\[
+ \prod_i R_i\le(1+o(1))\frac{\log Z}{\log z}
+      =(0.04+o(1))L^{0.88}.
+\]
+Consequently $\sum_{i\ {\rm nonlight}}\Delta_i(1+R_i)<0.08$
+for large $Y$, using $\sum(R_i-1)\le\prod R_i-1$ on these groups.
+The absolute change due to all nonlight factors is at most
+$(1.5+o(1))(e^{0.08}-1)P$ by~\eqref{eq:blockmeans}. Together
+with the light error this proves the claim.
+\end{proof}
+
+\subsection{Transferring a count with absent sites}
+
+Use one or two mandatory forms and at most $5K$ further forms, where
+$K=\lfloor L^{1.02}\rfloor$. All are distinct of the type above,
+with the same value bounds. The further forms, called sites, are
+required to be nonprime. At an arbitrary subset of primes
+$5\le p\le Z$ forbid one residue for $t$ at each. Let $N$ count
+the integers in $I$ meeting all these conditions.
+
+For comparison choose $t$ uniformly in the real interval $I$,
+and independently choose uniform residues $r_p\bmod p$ for $p\le z$,
+independent across primes. Impose avoidance up to $z$ on these
+residues. A form is declared prime in the model if it is nonzero
+at all these residues and passes an independent test with probability
+\[
+  \rho_i(t)=\frac{\prod_{p\le z}(1-1/p)^{-1}}{\log P_i(t)}
+       \le (e^\gamma+o(1))L^{-0.88}.
+\]
+Denote by $Q$ the probability of small-prime avoidance, the
+mandatory successes and all site absences. Let $P_*$ be the product
+of $1-1/p$ over prescribed $p>z$ whose forbidden class is not a root
+of a mandatory form. In particular $P_*\gg L^{-0.88}$.
+
+\begin{lemma}\label{lem:transfer}
+Under U, writing $R=Y\exp(-L^{0.04})$, one has
+\[
+  \tfrac15 |I|P_* Q-O(R)\ \le\ N\ \le\ 3|I|P_* Q+O(R).
+\]
+Here $|I|=Y/12$. The product $P_*$ is independent of the sites.
+\end{lemma}
+\begin{proof}
+A forbidden class at a mandatory root is automatically avoided
+for $p>z$ in the prescribed range. Also omit from the large-prime
+sieve the primes at which any two roots coincide. Each such prime
+divides a nonzero determinant of two forms. Each such determinant has
+absolute value $O(\exp(L^{202}))$, so the number
+of exceptional primes is $O(K^2 L^{202})$. Omitting their conditions
+costs $O(K^2 L^{202}(Y/z+1))=o(R)$ by counting integers, and changes
+$P_*$ by a factor $1+o(1)$. Write $\mathcal P$ for the remaining
+large sieve primes. Apply $F^\pm$ to the exact event of the mandatory
+primes, small avoidance and site absences. Each resulting $m$ fixes
+$t$ in one class modulo $m$ and has no mandatory root there.
+A site is called deleted for this $m$ if it has a root in the
+specified class at any $p\mid m$.
+
+We justify the following approximation for the count in this class,
+before multiplication by $\lambda_m$:
+\begin{equation}\label{eq:class-transfer}
+ \frac{|I|}{m}Q_m+O\left(\frac Ym\exp(-L^{0.043})\right),
+\end{equation}
+where $Q_m$ is $Q$ with the deleted sites ignored.
+First request success on the mandatory forms and any subset of
+at most $L^{0.05}+3$ sites, retaining small avoidance and dropping
+the other tests. Denote the number of requested forms by $k$.
+If a requested site is deleted both the count and the corresponding
+model success probability (with that site forced to fail) are zero.
+Otherwise expand small avoidance by Bonferroni to consecutive even
+and odd orders near $L^{0.15}$. Each additional product $d$ of
+small primes fixes one further class and satisfies
+$d\le\exp(O(L^{0.27}))$. Thus $md\le Y^{0.4}$, and U applies.
+For either expansion the total error in U is at most
+\[
+ \ll\frac Ym e^{-L^{0.3}}\prod_{p\le z}(1+1/p)
+ \ll \frac Ym L^{0.12}e^{-L^{0.3}} .
+\]
+
+In the main term the factors above $z$ do not depend on $d$.
+Their product equals $1+O(\exp(-L^{0.11}))$.
+Indeed the logarithms for primes dividing $m$ cost $O(k\log m/z)$,
+the collision primes cost $O(k K^2 L^{202}/z)$, and all remaining
+primes cost $O(k^2/z)$ by the second-order expansion. Below or at
+$z$, the $1/d$ and the local factors give exactly the independent
+residue average with the selected forbidden hits imposed, multiplied
+by the independent test probabilities. To see the accuracy of
+Bonferroni here, condition on all requested forms surviving the
+residue tests, omitting a zero main term if impossible. The hits
+are independent across primes with total expected count
+$O(k+\log L)$, since each costs at most $2/p$ for $p>2k$.
+The error at order $s\sim L^{0.15}$ is therefore bounded by
+$(O(k+\log L))^s/s!\le\exp(-L^{0.14})$. The unconditioned
+success probability is at most one. This proves the success-count
+approximation with error $O((Y/m)\exp(-L^{0.10}))$.
+
+Now use Bonferroni for zero successful sites to consecutive orders
+near $L^{0.05}$. The number of terms is $\exp(O(L^{0.05}\log L))$.
+In the model, for any $r\sim L^{0.05}$ specified sites their joint
+success probability, even dropping avoidance and the mandatory
+requirements, is at most $(C\log L/L)^r$. Indeed up through
+$L^{210}$ simply bound the normalization by Mertens' estimate and
+the residue survival by one. Above that cutoff the collision
+contribution to the logarithm is $O(rK^2 L^{202-210})=o(1)$,
+and the other local factors are at most one by Bernoulli's
+inequality. Hence the gap between the model bounds is at most
+\[
+ \binom{5K}{r}(C\log L/L)^r\le\exp(-L^{0.045}).
+\]
+This proves~\eqref{eq:class-transfer}.
+
+Summing the errors in~\eqref{eq:class-transfer} costs $O(R)$ by
+the harmonic sum. For the main terms fix $t$ and the small residues
+in the model. Conditional on these, all success tests are
+independent. Omitting the absence of a surviving site multiplies
+the integrand by $1+\Delta_i=1/(1-\rho_i(t))$, and otherwise
+$\Delta_i=0$. Group the primes of $\mathcal P$ by the site whose
+root is their forbidden class, leaving unmatched primes ungrouped.
+The groups are disjoint by the collision exclusion.
+Lemma~\ref{lem:perturb} applies pointwise, since the $\Delta_i$
+meet its bound. Averaging proves the stated inequalities.
+\end{proof}
+
+\subsection{Forcing points in a short window}
+
+For an integer $d\ge 3$ and a set $A$ of positive integers write $\mathcal R_d(A)$ if,
+for any prescription of one class modulo each prime
+$5\le p\le d^{0.04}$, there are at least $d^{0.995}$ pairs
+\[
+  u+v=d,\qquad u,v\in A,\qquad u<v
+\]
+with $u$ avoiding all prescribed classes. A table $A\subseteq[1,2K]$
+is eligible at scale $Y$ if $\mathcal R_d(A)$ holds for every
+$K<d\le2K$. Call $s\in S$ an anchor at scale $Y$ for this table
+if for every $q\in S$ with $s-T(Y)\le q<s$ there exists $h\in A$
+such that $q+h\in S$ and $q+h\le s$. Write $B_Y(A)$ for the anchors
+in $[Y/4,3Y/4]$.
+
+\begin{proposition}\label{prop:anchorsnew}
+Under U, for sufficiently large $Y$ one has $\mathcal R_Y(S)$
+and for every eligible table at this scale:
+\begin{enumerate}
+\item $\mathcal R_Y(B_Y(A))$ holds.
+\item If $Y=T(x)$ for a positive integer $x$, there are at least
+$Y^{0.995}$ points $t\in B_Y(A)$ such that $x+t\in S$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part 1 use targets $t,Y-t$ and arbitrary prescribed classes
+for $t$ as in $\mathcal R_Y$. For part 2 use targets $t,x+t$ and
+no prescriptions. Target membership in $S$ gives two mandatory
+forms. We require both targets to be anchors in part 1 and only
+$t$ in part 2. Denote the required anchor arguments by $s$.
+In part 2, $\log x<(\log(Y+1))^{200}$, so all forms tested here
+satisfy the upper bound in U. All the sites used below are within
+$T(Y)$ to the left of an anchor argument, with form values between
+$Y$ and $6Y+1$. The two windows in part 1 are disjoint.
+
+First impose the absences
+\begin{equation}\label{eq:holes}
+ s-d\notin S\qquad (1\le d\le K,\ d\notin A)
+\end{equation}
+in each required window. Call the resulting model probability,
+including mandatory successes and small avoidance, $Q_0$.
+We claim that
+\begin{equation}\label{eq:baseprob}
+ Q_0\ge \exp(-L^{0.022}).
+\end{equation}
+The small residues satisfying mandatory nonvanishing and avoidance
+have probability $\gg (\log z)^{-3}$, since at most three classes
+are removed at any prime $p\ge5$. Neither $2$ nor $3$ removes any.
+The mandatory test probabilities are bounded below by a fixed
+negative power of $L$. Condition on these requirements and fix
+the real variable. Let $V$ count sites in~\eqref{eq:holes} surviving
+the small residues. At primes $L^{210}<p\le z$ an individual site
+loses conditional probability at least $1/p$ of its current mass
+unless its root coincides with a mandatory root or a forbidden class.
+The latter possibility needs care, since prescriptions are arbitrary.
+
+For each site $i$ let $a_i$ be the sum of $1/p$ over this range
+where its root coincides with a forbidden class, excluding primes
+where two forms have the same root. Then $\sum_i a_i=O(\log L)$.
+The collision primes have reciprocal sum $o(1)$ as in
+Lemma~\ref{lem:transfer}. Thus all but $O(\log L)$ sites have
+$a_i\le1$ and survival probability $O(\log L/L^{0.12})$ by
+Mertens' estimate. Consequently
+\[
+ \Ex V\ll K\log L/L^{0.12}+\log L .
+\]
+By independence of the final tests and Jensen's inequality, the
+conditional probability of~\eqref{eq:holes} is at least
+$\Ex\exp(-C L^{-0.88}V)\ge\exp(-C L^{-0.88}\Ex V)$.
+This gives~\eqref{eq:baseprob}. The same estimate with no sites,
+followed by Lemma~\ref{lem:transfer}, already gives $\mathcal R_Y(S)$.
+
+The holes give the anchor condition for distances at most $K$,
+using $h=d$ whenever necessary. Fix one window and a distance
+$K<d\le T(Y)$, and put $q=s-d$. We will bound the probability
+that all the following candidate sites fail.
+\begin{itemize}
+\item For $d\le2K$, use $s-u=q+v$ for each representation
+$d=u+v$ from $A$ with $u<v$. Here $u<K$ and $u\in A$, so the site
+was not tested in~\eqref{eq:holes}.
+\item For $d>2K$, use $q+u$ for the smaller summands in the
+representations of $2K$ in $A$. Here $q+u<s-K$.
+\end{itemize}
+In either case there are at most $K$ sites. They are distinct,
+disjoint from the holes, and a single success suffices regardless
+of whether $q$ is in $S$. The candidate list is deterministic.
+
+Condition on mandatory residue survival and small avoidance.
+The residues remain independent and uniform among at least $p-3$
+choices at each $p\ge5$. Put $w=K^{0.04}$. For any realization
+through $w$ at least $N_0=\lceil K^{0.995}\rceil$ candidates survive
+those tests. Indeed the condition on $u$ excludes one class for
+each such prime, and the relevant $\mathcal R_d$ or $\mathcal R_{2K}$
+allows even more primes. Select exactly $N_0$ survivors using just
+these residues. Expose successive primes $w<p\le z$. If $N_p$ is
+the remaining number, write
+\[
+  D_p'=\prod_{w<l\le p,\ l\ {\rm prime}}\left(1-\frac1{l-3}\right),
+  \qquad M_p=N_p/D_p'.
+\]
+This is a submartingale starting at $N_0$, since each candidate
+is removed with conditional probability at most $1/(p-3)$.
+The number removed at one step is at most $K/p+1$, since the
+parameters $u$ lie in an interval of length $K$ and are distinct.
+Its conditional mean is at most $N_0/(p-3)$. Since
+$1/D_p'\ll\log p$ by Mertens' estimate, the centered increments
+are bounded absolutely by
+\[
+ B\ll K\log w/w+\log z,
+\]
+and their summed conditional variances by
+\[
+ V_*\ll N_0\sum_{w<p\le z}
+   \frac{(K/p+1)(\log p)^2}{p}
+ \ll N_0\left(K(\log w)^2/w+(\log z)^3\right).
+\]
+Here one can use sums over all integers in the last bound.
+The probability that the final normalized number is below $N_0/2$
+is at most
+\[
+ \exp\big(-c\min(N_0/B,N_0^2/V_*)\big)\le\exp(-L^{0.03}).
+\]
+Indeed for a centered increment $U$ and $0\le\theta\le1/B$,
+the conditional exponential moment of $-\theta U$ is at most
+$\exp(2\theta^2\Ex(U^2\mid\text{past}))$ by Taylor's inequality.
+Iterate with the deterministic variance bounds and take
+$\theta=\min(1/B,N_0/(8V_*))$. The exponent estimate uses
+$K^{0.995}w/K=K^{0.035}$.
+
+Outside this exceptional event at least $cN_0/L^{0.12}$ candidates
+survive. Each has final success probability $\gg L^{-0.88}$.
+Their final tests are independent even with all the holes imposed
+once the residues and real variable are fixed. Hence the model
+probability of both the base event and total failure at this
+distance is at most
+\[
+ Q_0\exp(-L^{0.013})+\exp(-L^{0.03}),
+\]
+since $N_0/L\ge L^{0.014}$ eventually. The second term is
+an absolute bound taken before conditioning on the holes.
+
+Use the lower bound of Lemma~\ref{lem:transfer} for the base
+event, and its upper bound separately for each failure added
+to this event. There are at most $2T(Y)$ failures to subtract,
+always with the same $P_*$. By~\eqref{eq:baseprob} their total
+cost including the errors is $o(YP_* Q_0)$. Thus $\gg YP_*Q_0$
+integers remain, more than $Y^{0.995}$ for large $Y$. In part 1
+the smaller summand is $t$ and obeys the prescribed restrictions.
+\end{proof}
+
+\subsection{Closing the induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conditional}]
+Use normalized coordinates. Take $Y_0$ large enough for
+Proposition~\ref{prop:anchorsnew} and $2K(Y)<T(Y)<Y$ at every
+$Y\ge Y_0$. Choose $M$ so large that for $x\ge M$,
+\[
+ Y_0\le T(x)<x,\qquad K(T(x)),K(x)\ge Y_0 .
+\]
+Consider a path through $x\ge M$, all steps after the initial
+seed so far being at most $T(q)$ from their respective origins $q$.
+Write $H$ for the set visited, including the seed.
+For any integer $Y_0\le D\le x$ and any table $A\subseteq H$ at scale
+$D$, all anchors in $B_D(A)$ are in $H$. Indeed an omitted one
+$s$ would exceed $M$ and be strictly crossed from $q$ by a step
+of size $h$ with $s-q<h\le T(q)\le T(D)$ and $h<q$.
+The anchor condition supplies a shift in $H$ at most $s-q$,
+hence strictly earlier than $q$, contradicting minimality.
+
+Induct on $Y_0\le D\le x$ to prove $\mathcal R_D(H)$.
+Through $M$ this follows from $\mathcal R_D(S)$ and the complete
+seed. For $D>M$ the table $H\cap[1,2K(D)]$ is eligible by the
+induction hypothesis, since $Y_0\le K(D)<2K(D)<D$ and both
+summands for each relevant $d$ are at most $2K(D)$.
+Apply part 1 of the proposition and the anchor inclusion.
+Finally use $Y=T(x)$ and the table $H\cap[1,2K(Y)]$, now
+eligible by the same reasoning. Part 2 gives $t\in H$ with
+$x+t\in S$ and $t\le T(x)<x$. Thus a next step exists and its
+size is at most $T(x)$. Induction from the complete seed proves
+the result.
+\end{proof}

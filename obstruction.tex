@@ -1,0 +1,264 @@
+\subsection{An obstruction to unrestricted translations for long tuples}
+\label{sec:obstruction}
+
+It is tempting to allow the full range of translations from
+Hypothesis P(i) in P(ii). We show that this fails even if the
+only modulus tested is one. The argument extracts a bias from
+prime pairs by averaging along progressions and compares it with
+a consequence of uniformity for longer tuples.
+
+\begin{theorem}\label{prop:obstruction}
+Fix $\delta,\epsilon>0$ and $0<\alpha\le\min(\epsilon,1/2)/8$.
+Set $\kappa=\min(\delta,\alpha)$ and $k=\lfloor L^{1-\kappa/20}\rfloor$.
+For every sufficiently large integer $Y$ there is a tuple of exactly $k$
+distinct forms
+\[
+  P_i(t)=6(t+b_i)+1,\qquad Y\le P_i(t)\le Y^{1+\epsilon}
+                      \quad(t\in I_Y)
+\]
+for which the absolute error from the main term of~\eqref{eq:UH}
+with $m=1$ exceeds $Y^{1-\delta}$. In particular no uniform
+power saving with arbitrary such translations is possible for all
+tuple lengths up to $L/(\log L)^2$. More precisely, for any fixed
+$1+6\alpha\le\beta<1+\epsilon$ we may take all shifts in
+$[\lfloor Y^\beta\rfloor,\lfloor Y^\beta\rfloor+Y^{1+4\alpha})$.
+\end{theorem}
+
+\begin{proof}
+Put
+\[
+ d=\prod_{L<p\le(2+\alpha)L}p=Y^{1+\alpha+o(1)},\quad
+ J=\lfloor Y^\alpha\rfloor,\quad X=\lfloor Y^{1+4\alpha}\rfloor,\quad
+ B=\lfloor Y^\beta\rfloor .
+\]
+Here the estimate for $d$ follows from the prime number theorem.
+We prove the assertion with all shifts in $\mathcal B=[B,B+X)\cap
+\mathbb Z$. Suppose to the contrary that every such $k$-tuple
+has absolute error at most $Y^{1-\delta}$. First we deduce usable
+one- and two-form estimates at the same scale.
+
+\paragraph{Averaging a shift.}
+For a related average over adjoining a shift see
+\href{https://arxiv.org/abs/1004.1084}{J.~Pintz, \emph{On the singular
+series in the prime $k$-tuple conjecture}}. We give the error
+estimate needed here.
+Write $\mathfrak S(H)$ for the modulus-one series of a list of
+shifts, with value one on the empty list and by convention zero
+for any repetition. Uniformly for $|H|< k$ and $H$ drawn from
+$\mathcal B$, a uniform additional shift $h\in\mathcal B$ gives
+\begin{equation}\label{eq:append}
+ \Ex_h\mathfrak S(H,h)=
+        (3+O(X^{-1/3+o(1)}))\mathfrak S(H).
+\end{equation}
+It suffices to treat a positive initial series. The local ratios
+at $2,3$ have product three. At $p\ge5$ let $\nu_p$ be the
+number of occupied classes of shifts. For $h\notin H$ the ratio is
+\[
+ R_p(h)=\frac{1-(\nu_p+1-\ind_{h\bmod p\in H\bmod p})/p}
+              {(1-\nu_p/p)(1-1/p)} .
+\]
+Its uniform mean modulo $p$ is one. The product at $5\le p\le2k$
+has period $M\le e^{O(k)}=X^{o(1)}$, is nonnegative, and has
+mean one over a period. For $p>2k$ write
+\[
+ R_p(h)=\frac{p(p-\nu_p-1)}{(p-1)(p-\nu_p)}
+         (1+a_p\ind_{h\bmod p\in H\bmod p}),\qquad
+ a_p=\frac1{p-\nu_p-1}.
+\]
+The product of the prefactors is positive and at most one.
+Expand the last factors over squarefree products $b$ of these
+primes, using multiplicative $a_b,\nu(b)$ with $\nu(p)=\nu_p$.
+
+For $b\le X$ the mean of the collision test modulo $b$, weighted
+by the small-prime product and excluding $h\in H$, is
+$\nu(b)/b+O((1+k)M\nu(b)/X)$ by the Chinese remainder theorem.
+Indeed the weighted sum on a full period is $M\nu(b)$ and a single
+small-prime weight is at most $M$. The total error, together with
+the independent tail $b>X$, is $O(X^{-1/3+o(1)})$ since
+\[
+ \sum_b a_b\nu(b)b^{-2/3}\le
+ \exp\left(O\left(k\sum_{n>2k} n^{-5/3}\right)\right)=X^{o(1)} .
+\]
+For each actual $h\notin H$ all selected primes divide
+$\Delta=\prod_{u\in H}|h-u|\le X^k$. Its tail even with the
+small-prime weight is bounded by
+\[
+ M X^{-1/3}\prod_{\substack{p\mid\Delta\\p>2k}}(1+a_p p^{1/3})
+ \le M X^{-1/3}\exp(O((k\log X)^{1/3}))=X^{-1/3+o(1)} .
+\]
+Here there are $O(k\log X)$ distinct divisors that are prime,
+and $a_p\ll1/p$. The independent product restores mean one at each
+$p\ge5$, proving~\eqref{eq:append}.
+
+\paragraph{Reduction to pairs.}
+For a distinct fixed list $H$ of $s=0,1,2$ shifts let $N(H)$ be
+its actual success probability over uniform integers $t\in I_Y$.
+Write $\lambda=1/\log(6B)$ and
+$\gamma=\Prb_{h\in\mathcal B}(6h+1\text{ is prime})$.
+Append $k-s$ independent shifts. For fixed $t$ each appended
+success has probability $\gamma+O(Y/X)$ by interval translation.
+Repetitions cost $O(k^2/X)$. On the other hand every logarithm
+in the integral is $\log(6B)+O(Y^{-2\alpha})$. Iterating
+\eqref{eq:append} and using the hypothesized error for $k$ gives
+\[
+ \gamma^{k-s}N(H)
+ =\lambda^s\mathfrak S(H)(3\lambda)^{k-s}
+       (1+O(Y^{-\kappa+o(1)}))+O(Y^{-\kappa+o(1)}).
+\]
+Here the interval length differs from its integer count by $O(1)$.
+For $s=0$, since $(3\lambda)^k=Y^{-o(1)}$, this gives
+$(\gamma/(3\lambda))^k=1+O(Y^{-\kappa+o(1)})$. Raising to
+$(k-s)/k$ preserves this precision and dividing by $\gamma^{k-s}$
+costs $Y^{o(1)}$. Hence for $s=1,2$,
+\begin{equation}\label{eq:smallcase}
+ N(H)=\lambda^s\mathfrak S(H)+O(Y^{-\kappa+o(1)}).
+\end{equation}
+The series for one or two forms is $Y^{o(1)}$ by the formulas
+below and Mertens' estimate.
+
+\paragraph{A progression average.}
+Write $\Ex_n$ for the uniform average over the integers in $I_X$.
+For integers $n$ put
+\[
+ G(n)=\frac1J\sum_{j=1}^J\ind_{6(n+B+jd)+1\ {\rm prime}},\qquad
+ A(n)=\rho\,\ind_{(6(n+B)+1,d)=1},\qquad
+ \rho=\frac{3d}{\varphi(d)\log(6B)} .
+\]
+We first claim that
+\begin{equation}\label{eq:approxG}
+ \Ex_n|G(n)-A(n)|^2=O(Y^{-\kappa/2}).
+\end{equation}
+Apply~\eqref{eq:smallcase} with shifts $B+n+jd$ for one or two
+labels, averaging in $n$. These belong to $\mathcal B$ since
+$Jd=o(X)$, and their series is independent of $n$. Removing the
+additional average over $t\in I_Y$ in the actual count costs
+$O(Y/X)$ by shifting the $n$ interval. The single-form estimate
+gives $\Ex_n G(n)=3/\log(6B)+O(Y^{-\kappa+o(1)})$. Moreover
+$GA=\rho G$ on this interval, and
+$\Ex_n A(n)^2=\rho^2(\varphi(d)/d+O(d/X))$ by periodicity.
+
+For two distinct labels with difference $h>0$, the singular
+series is
+\[
+ 9 C\prod_{\substack{p\mid dh\\p\ge5}}
+ \left(1+\frac1{p-2}\right),
+ \qquad
+ C=\prod_{p\ge5}\left(1-\frac1{(p-1)^2}\right).
+\]
+Its average over all ordered pairs, assigning zero to the diagonal,
+equals $9d/\varphi(d)+O(Y^{-\kappa/2})$. Indeed factor out the product
+over $p\mid d$, which is bounded by Mertens' estimate. For the
+remaining product expand over squarefree $b\mid h$ coprime to $6d$
+with weights $a_b=\prod_{p\mid b}1/(p-2)$. The proportion of
+ordered pairs with nonzero difference divisible by $b$ is
+$1/b+O(1/J)$ for $b\le J$, and zero otherwise. The total error
+on using $1/b$ everywhere is $O(J^{-1/2})$, since
+$\sum a_b/\sqrt b$ is bounded absolutely. The resulting product
+has factors $1+1/(p(p-2))$ cancelling those of $C$ outside $d$.
+The two-form estimate, counting the diagonal trivially at cost
+$1/J$, now gives
+\[
+ \Ex_n G(n)^2=\frac{9d}{\varphi(d)(\log(6B))^2}+O(Y^{-\kappa/2}).
+\]
+Combining the three averages proves~\eqref{eq:approxG}.
+
+\paragraph{Detecting the bias.}
+For $1\le i\le k$, choose
+$0\le c_i<d$ by the Chinese remainder theorem with
+\[
+ c_i\equiv -B-6^{-1}-i(d/p)\pmod p\qquad(p\mid d).
+\]
+At every prime of $d$ these residues are distinct. With $e(u)=e^{2\pi
+\mathrm i u}$, consider the average
+\[
+ W=\Ex_n e(n/d)\,\Ex_{t\in I_Y\cap\mathbb Z}
+                      \prod_{i=1}^k G(n+t+c_i).
+\]
+For each $t,c_i$, shifting the interval of~\eqref{eq:approxG}
+costs $O((Y+d)/X)$, a power saving. Both $G$ and $A$ lie in
+$[0,1]$ for large $Y$. By telescoping, Cauchy--Schwarz and
+$k\le L$, replacing every $G$ by $A$ costs
+$O(kY^{-\kappa/4})=O(Y^{-\kappa/6})$.
+The new inner function of $n$ has period $d$, so we may take
+the $n$ average over a period at further cost $O(d/X)$.
+The local character for $n$ at $p\mid d$ is $e(n a_p/p)$ with
+$a_p(d/p)\equiv1\bmod p$. For $n+t$ the forbidden roots are
+$i(d/p)$ modulo $p$. Their character values are $e(i/p)$.
+It follows that
+\[
+ W=\rho^k\left(\Ex_{t\in I_Y\cap\mathbb Z} e(-t/d)\right)
+     \prod_{p\mid d}\frac{-\sum_{i=1}^k e(i/p)}p+O(Y^{-\kappa/6}).
+\]
+The average has modulus $1-o(1)$ as $Y/d=o(1)$, and
+$\rho^k=Y^{-o(1)}$. Each local factor has modulus at least $k/(2p)$
+because $k=o(L)$. There are $(1+\alpha+o(1))L/\log L$ factors with
+$p/k\ll L^{\kappa/20}$. Thus the main term has modulus at least
+$Y^{-(1+\alpha)\kappa/20+o(1)}$, larger than the error.
+In particular $|W|\ge Y^{-\kappa/10}$ for large $Y$.
+
+Finally expand the $G$'s into the average over the $k$ labels
+$j_i$. For fixed labels, apply the hypothesized estimate in $t$
+at scale $Y$ to
+\[
+  6(t+n+c_i+B+j_i d)+1,\qquad 1\le i\le k .
+\]
+They are distinct even for repeated labels, by reduction modulo
+$d$, and $n+c_i+B+j_i d\in\mathcal B$ since $d+Jd=o(X)$.
+The singular series is invariant under the common translation $n$.
+The integral changes by a relative $O(kX/B)$ over $I_X$, since
+the arguments are all $\asymp B$. After division by the number
+of integers of $I_Y$ the main term is bounded, by the assumed
+estimate itself. This also covers a vanishing singular series.
+Hence the inner average defining $W$ is constant in $n$ up to
+$O(Y^{-\delta}+kX/B)=O(Y^{-\kappa})$, uniformly even after
+averaging the labels. But $\Ex_n e(n/d)=O(d/X)$, so
+$W=O(Y^{-\kappa})$. This contradicts the preceding lower bound.
+\end{proof}
+
+We can also restrict the diameter of the shifts by taking a
+difference of two intervals.
+
+\begin{corollary}\label{cor:diameter}
+Let $0<\theta<\delta<1$. The modulus-one main term of~\eqref{eq:UH}
+cannot hold with uniform error $O(Z^{1-\delta})$ on $I_Z$ for
+all distinct forms $6(t+b_i)+1$ with
+\[
+ 1\le b_i\le Z^{1-\delta+\theta},\qquad
+ 1\le k\le(\log Z)^{1-\theta/400}.
+\]
+\end{corollary}
+\begin{proof}
+Assume the estimate. Apply Theorem~\ref{prop:obstruction} to large
+multiples $Y$ of $12$ with the theorem's error parameter and
+$\alpha$ both equal to $\theta/20$, with
+$\beta=1/(1-\delta+\theta/2)$ and $\epsilon=\beta$.
+Then $\beta>1+6\alpha$ and $\kappa=\theta/20$.
+Use $B=\lfloor Y^\beta\rfloor$ and put $U=B-1$.
+Write the theorem's shifts as $U+h_i$, so
+$1\le h_i\le 1+Y^{1+4\alpha}$. Set $Z_1=4U+Y$, $Z_2=4U$.
+Subtract the count on $I_{Z_2}$ with shifts $h_i+Y/3$ from the
+count on $I_{Z_1}$ with shifts $h_i$. In the common variable
+the two intervals have the same right endpoint and left endpoints
+$U+Y/4$ and $U+Y/3$, respectively. The difference is the required
+count on $I_Y$ up to at most one endpoint. The singular series
+is invariant under common shifts and the integrals subtract exactly.
+The estimates apply since the lengths are allowed and
+\[
+ (1+4\alpha)/\beta<1-\delta+\theta .
+\]
+They give error $O(1+Y^{\beta(1-\delta)})=o(Y^{1-\theta/20})$,
+a contradiction.
+\end{proof}
+
+The $k$ used in the contradiction eventually lies between
+$L^{0.06}$ and $10^{-5}L/\log L$, and even lies below
+$L/(\log L)^2$ for all sufficiently large $Y$. The construction needs the freedom
+to prescribe residues at every prime in $d$. Even the corollary
+uses a much larger range of shifts than P(ii) at a given power
+saving. This obstruction does not settle the restricted
+estimates in P or U. For context on uniformity in the number of
+forms see \cite[Section 2.1]{BFT}. The much shorter tuples and
+shifts in \href{https://arxiv.org/pdf/2210.09775\#page=3}{V.~Kuperberg,
+\emph{Sums of singular series with large sets and the tail of the
+distribution of primes}, Conjecture 1.3} also lie
+outside the scope of this contradiction.

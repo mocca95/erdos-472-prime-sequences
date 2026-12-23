@@ -1,0 +1,251 @@
+\section{Local counts on almost all rows and failures in dense histories}
+\label{sec:dense}
+
+In this section all primality tests use the genuine primes. As before
+$S=\{h\ge1:6h+1\text{ is prime}\}$. We first estimate the number of
+partners in any given history, allowing that history to depend on the
+primes. We then construct a single list of primes whose prefixes
+give arbitrarily long finite paths ending on exceptional rows.
+
+\subsection{An approximation uniform over prefixes}
+
+Let $X$ be a large integer, $L=\log X$, and
+$W=\prod_{5\le p\le z}p$, with products indexed by primes. For
+$H\subseteq[1,2X]\cap\mathbb Z$ put
+\begin{align*}
+ N_H(x,y)&=\#\{h\in H:h\le y,\ x+h\in S\},\\
+ M_H(x,y)&=\frac{3W}{\varphi(W)}
+ \sum_{\substack{h\in H,\ h\le y\\(6(x+h)+1,W)=1}}
+ \frac{1}{\log(6(x+h)+1)}.
+\end{align*}
+If $H$ records the terms of a path through $2X$, the strict rule
+counts $N_H(x,x-1)$ partners at each visited $x$.
+
+\begin{theorem}\label{thm:dense}
+For any $A,B>0$, take $z=L^C$ with $C$ sufficiently large in terms
+of $A,B$. For each $H$, outside a set of $O_{A,B,C}(X/L^A)$ integers
+$x\in[X,2X]$, simultaneously for all $1\le y\le2X$,
+\[
+ |N_H(x,y)-M_H(x,y)|\le X/L^{A+B+2}.
+\]
+In particular if at least $X/L^B$ members of the prefix survive the
+divisibility tests in $M_H$, then outside this exceptional set
+\[
+ N_H(x,y)=(1+o(1))M_H(x,y)\gg X\log z/L^{B+1}.
+\]
+The exceptional set can depend on $H$. For one path it suffices to
+take a single $H$ for all its visited rows in the interval.
+\end{theorem}
+
+\begin{proof}
+Write $e(t)=\exp(2\pi i t)$, $V=6W$, and
+$G(n)=(V/\varphi(V))\ind_{(n,V)=1}$. We detail the circle method
+estimate used here. For any fixed $D>0$, if $C$ is sufficiently large,
+uniformly over intervals $I\subseteq[1,25X]$ and real $\theta$,
+\begin{equation}\label{eq:dense-fourier}
+ \sum_{n\in I}(\Lambda(n)-G(n))e(n\theta)\ll_{D,C} X/L^D .
+\end{equation}
+Indeed take $Q=L^E$ with $E$ large in terms of $D$, and $C\ge E$.
+By the classical estimates in \cite[Propositions 18 and 24]{TaoNotes},
+the sum for the von Mangoldt function alone is $O_D(X/L^D)$
+unless $\theta=a/q+\beta$, $(a,q)=1$, $q\le Q$, $|\beta|\le Q/X$.
+On these arcs it is
+\[
+ \frac{\mu(q)}{\varphi(q)}\int_I e(t\beta)\,dt+O_D(X/L^D),
+\]
+using a sufficiently large logarithmic saving in the major arc estimate.
+
+For $G$ expand the coprimality test by M\"obius inversion, retaining
+only $d\mid V$ with at most $r=\lceil\log L\rceil$ prime factors.
+The omitted reciprocal sum is bounded by
+$\sum_{j>r}(\sum_{p\le z}1/p)^j/j!\ll_{C,K}L^{-K}$ for every fixed
+$K$, since the inner sum is $O_C(\log\log L)$. Thus the total error
+is negligible, by $V/\varphi(V)\ll\log z$ and
+$\#\{n\le25X:d\mid n\}\le25X/d$. Retained divisors are at most
+$R=z^r=X^{o(1)}$.
+
+If there is no reduced $a/q$ with $q\le R$ and
+$|\theta-a/q|\le X^{-1/2}$, every sum over multiples of a retained
+$d$ is $O(\sqrt X)$ by geometric summation. Otherwise fix such a
+rational and write $\beta=\theta-a/q$. For $q\nmid d$ we have
+$\|d\theta\|_{\mathbb R/\mathbb Z}\ge1/q-R/\sqrt X\ge1/(2R)$.
+For $q\mid d$ the sum over multiples of $d$ is
+$d^{-1}\int_I e(t\beta)\,dt+O(1+X|\beta|)$ by partial summation.
+Restoring the omitted terms in the coefficient of the integral gives
+\[
+ \frac{V}{\varphi(V)}\sum_{\substack{d\mid V\\q\mid d}}
+ \frac{\mu(d)}d
+ =\ind_{q\mid V}\frac{\mu(q)}{\varphi(q)} .
+\]
+The combined geometric and summation errors are $X^{1/2+o(1)}$.
+On the major arcs the rational is unique at this accuracy and every
+squarefree $q\le Q$ divides $V$. Elsewhere the main term is
+$O(X/\sqrt Q)$ by $\varphi(q)\gg\sqrt q$ or the integral bound
+$O(1/|\beta|)$. This proves~\eqref{eq:dense-fourier}.
+
+Apply partial summation with $1/\log n$ on $[6X+1,24X+1]$,
+discard higher prime powers at cost $O(\sqrt X\log X)$, and
+restrict to $n=6t+1$ by the six additive characters modulo $6$.
+Thus
+\[
+ f(t)=\ind_{X\le t\le4X}
+ \left(\ind_S(t)-\frac{G(6t+1)}{\log(6t+1)}\right)
+\]
+(extended by zero outside the interval) has Fourier supremum
+$O_{D,C}(X/L^D)$. For any $J\subseteq H$, Parseval gives
+\[
+ \sum_{x\in\mathbb Z}\left|\sum_{h\in J}f(x+h)\right|^2
+ \ll_{D,C} |J| X^2/L^{2D}.
+\]
+Pad $[1,2X]$ to the next power of two and use its dyadic partitions.
+Every prefix is a union of $O(L)$ dyadic intervals. By Cauchy--Schwarz,
+the squared maximum over prefixes is bounded by $O(L)$ times the sum
+of the squares over all dyadic intervals, each intersected with $H$.
+Summing over $x$ costs $O_{D,C}(|H|X^2 L^{2-2D})$, since each $h$
+occurs once per level. Taking $D>2A+B+4$ and applying Chebyshev's
+inequality proves the error bound. For the lower bound use
+$W/\varphi(W)\asymp\log z$ by Mertens' estimate.
+\end{proof}
+
+Even a positive relative density in $S$ does not ensure the local
+condition. Taking only $h$ with $6h+1\equiv3\bmod5$ eliminates all
+partners at every large $x$ with $6x+1\equiv3\bmod5$.
+
+\subsection{A single dense list with exceptional terminal rows}
+
+\begin{theorem}\label{thm:dense-failures}
+There is an absolute $\delta>0$ such that every finite initial segment
+of $S$ is contained in some $H\subseteq S$ with the following properties.
+\begin{enumerate}
+\item Every interval of length $Y\ge3$ contains $O(Y/(\log Y)^2)$
+members of $S\setminus H$. For every fixed $D>0$, $H$ retains
+a proportion $1-o(1)$ of $S\cap[1,Y]$ in each class
+$h\equiv b\bmod q$ with $q\le(\log Y)^D$ and $(6b+1,q)=1$,
+uniformly as $Y\to\infty$.
+\item For all large $Y$, every $5\le z\le Y^\delta$ and every choice of one
+residue $c_p$ modulo each prime $5\le p\le z$,
+\[
+ \#\{h\in H\cap[Y/2,Y]:h\not\equiv c_p\bmod p\ (5\le p\le z)\}
+ \gg \frac{Y}{\log Y\log z}.
+\]
+\item For each $m\ge1$ there are arbitrarily late blocks
+$x_0<\cdots<x_m$ of consecutive members of $S$, all belonging to $H$,
+such that the seed $H\cap[1,x_j]$ appends precisely
+$x_{j+1},\ldots,x_m$ and stops for every $0\le j\le m$.
+\end{enumerate}
+In particular the terminal histories meet the local lower bound
+even when the forbidden classes are the roots of $6(x_m+h)+1$.
+\end{theorem}
+
+\begin{proof}
+We first obtain blocks with control of the prime divisors of $x_m$.
+Fix $m$ and a cutoff $U\ge2$ through which the list is frozen. Take
+$k$ as in \cite[Theorem 3.4]{Maynard} for $\max(5,m+1)$ primes and
+$\epsilon=1/100$. As in \cite[Theorem 1]{Continuation}, choose fixed
+$0=d_1<\cdots<d_k$, multiples of $6\prod_{p\le2k}p$, with all
+$1+d_j-d_i$ prime and $(d_j-d_i)/6>U$ for $i<j$.
+Fix an integer $M>U^2+d_k$.
+
+For a large integer $N$, put $u=\log\log N$, $a=\prod_{p\le u}p$,
+so $a\le(\log N)^2$ eventually. We choose $1\le b\le a$ with
+$b\equiv13\bmod30$ and
+\[
+ p\nmid(b+d_i)(b+d_i-1)\qquad(5\le p\le u,\ 1\le i\le k).
+\]
+We also require $b+j$ to be divisible by a chosen prime $p_j\le u$
+for each multiple $j$ of $6$ in $[0,d_k+6M]$ outside the offsets.
+Choose these primes distinct, fixed and larger than $d_k+6M+2k+2$.
+The prescriptions are compatible because $j$ differs from both
+$d_i$ and $d_i-1$. At the remaining primes through $2k$ there are
+only two forbidden residues for $p\ge5$, and at larger primes at
+most $2k$. This gives $b$ by the Chinese remainder theorem.
+
+The forms $an+b+d_i$ are admissible, since primes beyond $u$ exceed
+$k$. Their slopes are at most $(\log N)^2$ and their constant terms
+at most $N$. The cited theorem with interval $[N,2N]$ gives
+$\gg_m N/(\log N)^k$ values of $n$ making at least $m+1$ forms
+prime. Take the last $m+1$ such values of the forms and write them
+$6x_0+1,\ldots,6x_m+1$. The conditions on the $p_j$ give
+consecutiveness in $S$ and $S\cap(x_m,x_m+M]=\varnothing$.
+
+We may insist as well that
+\begin{equation}\label{eq:dense-divisors}
+ \sum_{\substack{p\mid x_m\\p\ge5}}\frac1p\le1 .
+\end{equation}
+Indeed no prime of this sum is at most $u$. Put $T=(k+5)u$.
+For $Z=4aN$, expansion over squarefree divisors gives
+\[
+ \sum_{v\le Z}\exp\left(T\sum_{\substack{p\mid v\\p>u}}\frac1p\right)
+ \le Z\prod_{u<p\le Z}\left(1+\frac{\exp(T/p)-1}p\right)
+ \ll_k Z ,
+\]
+since $\exp(T/p)-1\ll_k T/p$ and $\sum_{p>u}p^{-2}\ll1/u$.
+There are $O_k(Ze^{-T})=o(N/(\log N)^k)$ bad values, and each
+possible $x_m$ determines $n$ up to $k$ choices.
+
+Start with $S$ and carry out these stages for $m=1,2,\ldots$,
+taking $N$ so large that $x_0>M$ and freezing through $x_m$
+after each stage. The only deletions at a stage are
+\[
+ \{h\in S:h<x_m,\ x_m+h\in S\}.
+\]
+They all exceed $M$. No block member is deleted since
+$(6x_i+1)+(6x_m+1)-1$ is a multiple of $5$ greater than $5$.
+All the differences $x_{i+1}-x_i$ lie in $S\cap(U,M]$, so they
+are in the history and strictly smaller than $x_0$. Consecutiveness
+forces the indicated steps. The terminal row has no partner, with
+primality still tested in $S$. Suffixes of these blocks give the
+assertion for each $m$ arbitrarily late.
+
+In any interval of length $Y$, consider the last stage contributing a
+deletion, if any. If earlier stages also contribute, the interval meets
+both $[1,U]$ and $(U^2,\infty)$, so all earlier deletions together
+cost at most $U\ll\sqrt Y$. For the last stage apply the sieve proof
+of \cite[equation (13)]{Continuation} to $6h+1$ and $6(h+x_m)+1$ on the interval,
+using all primes from $5$ to $Y^{1/40}$
+except divisors of $x_m$. The two forbidden residues are distinct
+at each retained prime. By~\eqref{eq:dense-divisors} the omitted
+factors cost an absolute constant, so the bound is
+$O(Y/(\log Y)^2)$ by Mertens' estimate. The size of $x_m$ does
+not enter the periodic means or boundary errors, and small prime
+values cost $O(Y^{1/40})$. For a class modulo $q$ as in part 1,
+substitute $h=b+qj$, use length $Y/q$ and omit primes dividing $q$.
+Their extra cost is at most
+$\prod_{5\le p\le q}(1-2/p)^{-1}\ll(\log(2q))^2$.
+Thus even with the earlier deletions the loss is
+$o_D(Y/(q\log Y))$, whereas Siegel--Walfisz gives
+$\gg_D Y/(q\log Y)$ members of $S$ in the class through $Y$,
+by counting primes in the reduced class $6b+1\bmod 6q$.
+
+Finally the count in part 2 with $S$ in place of $H$ is
+$\gg Y/(\log Y\log z)$ uniformly for $5\le z\le Y^{1/40}$.
+Here are details. Ignore prescriptions with $6c_p+1\equiv0\bmod p$,
+which cannot affect this interval. At each other prime the excluded
+proportion among admissible classes is $1/(p-1)$. Use exact inclusion
+and exclusion up to a large absolute constant $v$, and the lower
+polynomial $F$ of \cite[Lemma 10]{Continuation} on the remaining
+blocks $(z^{2^{-j-1}},z^{2^{-j}}]\cap(v,z]$. The same estimates
+hold with $1/(p-1)$ in place of $1/p$, by taking $v$ large.
+In particular the independent mean of $F$ is at least half the
+product of the block means of $U_j$, hence at least half the true
+independent survival probability on those blocks. Including the
+small primes gives a lower bound $\gg1/\log z$ by Mertens' estimate.
+
+Each expanded monomial imposes one reduced class for $6h+1$
+modulo $6d$, with $d\le(\prod_{p\le v}p)z^9<Y^{1/3}$ and
+multiplicity $O(1+\log\log Y)$. Bombieri--Vinogradov replaces the
+prime counts in all these classes by the logarithmic integral over
+$[3Y+1,6Y+1]$ divided by $\varphi(6d)$, at total error
+$O(Y/(\log Y)^3)$. Since $\varphi(6d)=2\varphi(d)$ this gives
+exactly the independent densities above. Subtract the losses of
+part 1 and take $\delta>0$ sufficiently small to absorb them
+uniformly up to $Y^\delta$.
+\end{proof}
+
+Taking $X=x_m$ and $Y=x_m-1$ shows that even many candidates free of factors
+through a fixed power of the endpoint can all be composite. For the
+polylogarithmic cutoffs in Theorem~\ref{thm:dense}, the survivor
+count exceeds $X/(\log X)^B$ for every fixed $B>1$ eventually.
+The model count at these terminal rows is $\gg x_m/(\log x_m)^2$ while the true count
+is zero. The seeds here increase in length. This leaves open whether
+the exceptional rows can obstruct continuation from a fixed seed.

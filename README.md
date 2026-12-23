@@ -9,6 +9,29 @@ $q_n+q_i-1$ with $1\le i<n$, stopping if none exists.
 [Ulam's question](https://erdosproblemaday.com/problem/472) asks whether
 any seed continues forever. This question remains open.
 
+## Third paper · Conditional survival and exact finite lifetimes
+
+[Third paper (PDF)](output/pdf/third.pdf) · [LaTeX source](third.tex) · [Research log](RESEARCH.md)
+
+Theorems 1 and 5 give two **conditional** affirmative answers. Each would
+make every sufficiently long complete seed in the progression $1\bmod 6$
+continue forever. They assume different uniform estimates for prime
+tuples. Neither estimate has been proved. Theorem 8 rules out extending
+the second estimate to long tuples with unrestricted polynomial shifts.
+It leaves the usual conjecture for each fixed tuple untouched.
+
+* [Small windows and residue restrictions](tuples.tex), [polynomial
+  translations](polynomial.tex) and [the obstruction](obstruction.tex).
+* [Exact lifetimes](dynamic.tex). For each fixed $a>0$ and all large
+  $m$, one list of $m-1$ primes realizes all lifetimes up to $m^a$
+  by varying only the last seed prime. The seed can start with an
+  arbitrary fixed prefix.
+* [Partner indices on long blocks](rigidity.tex) and [exceptional
+  terminal rows for dense lists](dense.tex).
+* [Reproducible finite examples](lifetimes.py) and [reference
+  output](lifetimes.txt). Use `make check-third` with Python 3.9 or later
+  for the integer checks and `make third` for the paper.
+
 ## Second paper · Fixed histories and criteria for infinite survival
 
 [Second paper (PDF)](output/pdf/continuation.pdf) · [LaTeX source](continuation.tex) · [Research log](RESEARCH.md)

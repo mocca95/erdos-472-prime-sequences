@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{135364}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Tony Montero Canete},pdftitle={Greedy prime sequences under uniform prime tuple estimates}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-9mm}\color{ink}\bfseries Greedy prime sequences under uniform\\
+prime tuple estimates\\[2mm]
+\large Conditional survival and unconditional finite lifetimes for Erd\H os \#472}
+\author{Tony Montero Canete}
+\date{23 December 2026 \quad $\cdot$ \quad Research note for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two sufficient hypotheses for an affirmative answer to
+Ulam's question. Each is a uniform Hardy--Littlewood type estimate
+for affine prime tuples in progressions. The first uses shorter tuples
+and long translations. The second keeps the prime arguments within
+a fixed power of the summation length, with longer tuples restricted
+to nearby shifts. Either hypothesis would imply that all sufficiently
+long complete seeds in the progression $1\bmod6$ continue forever.
+Both are unproved. We disprove a broader uniform estimate.
+Unconditionally, for every fixed $a>0$ and all large $m$, one
+common list of $m-1$ primes realizes every lifetime from $0$ to
+$\lfloor m^a\rfloor$ by varying only the last seed prime.
+We also give restrictions on the indices in any long path and
+exhibit exceptional stopping points even for dense lists of
+available partners. The original question remains open.
+\end{abstract}
+
+\section{The strict rule}
+Given a finite seed of primes $q_1<\cdots<q_m$, form
+\[
+ q_{n+1}=\min\{q_n+q_i-1:1\le i<n,\ q_n+q_i-1\text{ is prime}\}
+ \qquad(n\ge m).
+\]
+Stop when the set is empty. The number of appended primes is the
+lifetime. Ulam asks whether any seed has infinite lifetime and
+singles out $(3,5)$ \cite[p.~94]{EG}. We follow the strict index
+convention \cite{FC}. A seed entirely $1\bmod6$ stays there.
+Writing $q_n=6x+1$, an earlier $q_i=6h+1$ gives the normalized step
+$x\mapsto x+h$ if $6(x+h)+1$ is prime. The least successful $h$
+must be used. A \emph{complete seed} through $M$ in this progression
+contains every prime $6h+1$ with $1\le h\le M$, where $6M+1$ is
+prime.
+
+The main difficulty is that the earlier terms at a late step were
+selected by the same prime tests that now determine continuation.
+The sufficient local criteria in \cite{Continuation} use points that
+cannot be skipped by any short greedy step. We derive such criteria
+from estimates involving only primes in progressions. In
+Theorem~\ref{thm:conditional} we transfer counts with missing sites
+using two truncations of inclusion and exclusion. A separate
+perturbation bound handles the coincidence of a forbidden residue
+and a root of a missing site. Theorem~\ref{thm:poly} uses a high
+moment centered on local densities from a previous scale to control
+more distant rows. Neither theorem applies to $(3,5)$.
+
+The remaining sections use neither conjectural estimate.
+Theorems~\ref{thm:dynamic} and~\ref{thm:dynamic-exact} give long
+survival and exact stopping times. The common list depends on the
+horizon. Theorem~\ref{thm:localgrowth} sharpens a growth bound
+of \cite{Previous} on arbitrary blocks of successful steps.
+Theorems~\ref{thm:dense} and~\ref{thm:dense-failures} explain why
+a bound for almost all rows leaves a problem even when very few
+partners are missing. All logarithms are natural. Variables and
+parameters are local to each argument.
+
+\input{tuples}
+\input{polynomial}
+\input{obstruction}
+\input{dynamic}
+\input{rigidity}
+\input{dense}
+
+\section{Finite examples and scope}
+
+The program \texttt{lifetimes.py} searches for the common lists
+and last seed primes recorded in \texttt{lifetimes.txt}. It uses
+$F_0=\{3,5\}$, $W=2310$ and $h-1\equiv1\bmod T$ for each prime
+$h$ of the common list, with $W\mid h-1$. The last prime $p$ has
+$p+2\equiv0\bmod7$, $p+4\equiv0\bmod11$ and
+$p+k+1\equiv0\bmod T$ for the desired lifetime $k$.
+Each $k$ is checked with a choice of $p$ in each of the two classes
+$13,11\bmod30$.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$T$ & $X$ & List size & Lifetimes & Seeds & Appended terms\\
+\midrule
+17 & $6\,000\,000$ & 15 & $0$--$15$ & $15\,488$ & $116\,160$\\
+47 & $30\,000\,000$ & 30 & $0$--$45$ & $171\,488$ & $3\,858\,480$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each check permits any subset of $F_0$ and any deletion of at
+most two list members. The program performs trial division using
+all primes through the square root as needed, scans the earlier
+terms in order at every step and checks the terminal row, including
+all eligible generated terms. For the full list at $T=17$ with empty prefix,
+$9\,210\,703$ gives lifetime $15$ and $7\,600\,633$ gives lifetime
+$10$ despite being in the same class modulo $39\,270$. This
+extra comparison is outside the table. These finite computations
+are separate from the asymptotic proofs. Prepending $3,5$ to a much longer seed
+does not simulate the sequence starting with just those two primes.
+
+To conclude unconditional existence by the first argument one
+would need to supply the short-window estimates for the actual
+primes, or replace them by another means of finding a visited
+partner at every late step. The unconditional estimates allow a
+path to end at an exceptional row. Conversely the restrictions on
+long words leave room for a nonperiodic path with an unbounded
+set of partner indices. Neither direction settles the question.
+
+\paragraph{Provenance.}
+This draft and its experiments were developed using OpenAI Codex
+(GPT-6), with independent internal adversarial checks. No external
+review or priority claim is implied.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{BFT} W. D. Banks, K. Ford and T. Tao,
+\href{https://arxiv.org/abs/1908.08613}{Large prime gaps and probabilistic models},
+\emph{Inventiones Mathematicae} (2023).
+\bibitem{Previous} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-472-prime-sequences/blob/6f2a8b6e88ffc2406b82e1dba97b8984829d3807/output/pdf/ulam.pdf}{Long but finite greedy prime sequences},
+research note, 23 December 2026.
+\bibitem{Continuation} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-472-prime-sequences/blob/54c55af475fbe938b7716d05e1274629d8a01618/output/pdf/continuation.pdf}{Can a greedy sequence of primes continue forever?},
+research note, 23 December 2026.
+\bibitem{Maynard} J. Maynard,
+\href{https://arxiv.org/abs/1405.2593}{Dense clusters of primes in subsets},
+\emph{Compos. Math.} \textbf{152} (2016), 1517--1554.
+\bibitem{TaoNotes} T. Tao,
+\href{https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/}{254A, Notes 8. The Hardy--Littlewood circle method and Vinogradov's theorem},
+30 March 2015, Propositions 18 and 24.
+\bibitem{EG} P. Erd\H os and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=90}{Old
+and new problems and results in combinatorial number theory},
+Monographies de L'Enseignement Math\'ematique \textbf{28} (1980), p.~94.
+\bibitem{FC} T. Bloom, \href{https://www.erdosproblems.com/472}{Erd\H os
+problem 472}. See also Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/11aee8a777e9185b69223013700ab043598140f5/FormalConjectures/ErdosProblems/472.lean}{Formal Conjectures, problem 472}.
+\end{thebibliography}
+\endgroup
+\end{document}
