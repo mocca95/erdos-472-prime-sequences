@@ -52,3 +52,9 @@ Se encargaron lecturas adversariales independientes sin comunicar una conclusió
 La revisión de la criba comprobó los extremos y la uniformidad de las estimaciones. Se añadió la cabecera de cadenas de C++ y se documentó la configuración de macOS. Los revisores son agentes de Codex (GPT-6). La revisión interna no constituye revisión matemática externa. La búsqueda de precedentes incluyó el foro original, el catálogo, GitHub, arXiv y las expresiones sobre la recurrencia, Ulam, terminación, diferencias de primos y congruencias. No se encontró una ley límite previa para este proceso. Esto no establece prioridad.
 
 Una lectura adversarial adicional del corolario inclusivo, de la restricción a módulos libres de cuadrados y de la versión corregida confirmó que no quedaban objeciones matemáticas internas. Se aclaró que los 92 controles locales corresponden a pesos, sin exigir que sumen uno. El manuscrito pasa a difusión como resultado parcial.
+
+## Publicación y envío
+
+El 23 de diciembre de 2026 se publicó la [versión revisada](https://github.com/mocca95/erdos-472-prime-sequences/tree/6f2a8b6e88ffc2406b82e1dba97b8984829d3807). Se verificó la visibilidad pública de GitHub, la coincidencia del identificador de versión y la igualdad byte por byte del PDF descargado sin autenticar y el local.
+
+El mismo día, a las 12:00 UTC, el [formulario](https://erdosproblemaday.com/submit) rechazó por cupo diario agotado el envío del 472 como resultado parcial. Se habían indicado el repositorio, el enlace permanente al PDF, el resumen, el uso de Codex GPT-6, la firma y el permiso para publicar. No se recibió confirmación de admisión ni veredicto. Los campos y la autorización se restauraron para reintentar el envío cuando haya cupo. No se usó correo alternativo.
