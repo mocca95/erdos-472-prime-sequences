@@ -33,3 +33,27 @@ check: tmp/scan tmp/verify
 experiment: | tmp
 	$(PYTHON) experiment.py > tmp/experiment.txt
 	diff -u experiment.txt tmp/experiment.txt
+
+.PHONY: continuation check-local
+continuation: output/pdf/continuation.pdf
+output/pdf/continuation.pdf: continuation.tex clusters.tex certificates.tex recurrence.tex anchors.tex wheel.tex comparison.tex scarcity.tex
+	mkdir -p tmp/pdfs output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs continuation.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs continuation.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs continuation.tex
+	cp tmp/pdfs/continuation.pdf $@
+tmp/certificates: certificates.cpp | tmp
+	$(CXX) $(CXXFLAGS) $< -o $@
+tmp/measure: measure.cpp | tmp
+	$(CXX) $(CXXFLAGS) $< -o $@
+tmp/covercheck: covercheck.c | tmp
+	$(CC) $(CFLAGS) $< -o $@
+check-local: tmp/certificates tmp/measure tmp/covercheck
+	tmp/certificates > tmp/certificates.txt
+	diff -u certificates.txt tmp/certificates.txt
+	tmp/covercheck > tmp/covercheck.txt
+	diff -u covercheck.txt tmp/covercheck.txt
+	tmp/measure > tmp/measure.txt
+	diff -u measure.txt tmp/measure.txt
+	$(PYTHON) smallcheck.py > tmp/smallcheck.txt
+	diff -u smallcheck.txt tmp/smallcheck.txt

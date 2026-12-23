@@ -1,0 +1,5 @@
+Finite certificate tests 38557 successful steps 13895 stops 24662
+Seed (3, 5) prime prefix 2 last prime 5 extra terms 231 last bit length 155
+Seed (3, 5) prime prefix 1000 last prime 12829 extra terms 231 last bit length 167
+Seed (7, 13) prime prefix 250 last prime 4219 extra terms 231 last bit length 166
+Seed (7, 19) prime prefix 2 last prime 19 extra terms 231 last bit length 157

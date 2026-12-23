@@ -1,0 +1,287 @@
+\section{Infinite survival in a random model with a growing sieve}
+\label{sec:wheel}
+
+This section changes the set in which the greedy rule runs. It gives a
+comparison for the question about primes. The model enforces divisibility
+tests at an increasing set of primes, and makes independent random choices
+at the remaining integers.
+
+Put $P(y)=\prod_{p\le\max(3,y)}p$, with the product over primes. For a
+constant $c>0$ and integers $t>13$, set
+\[
+ W(t)=P(c\log\log t),\qquad
+ \rho(t)=\mathbf 1_{(t,W(t))=1}
+ \min\left\{1,\frac{W(t)}{\varphi(W(t))\log t}\right\}.
+\]
+Start with $7,13$ and include each integer $t>13$ independently with
+probability $\rho(t)$. At every step take the least included
+$q_n+q_i-1$ with $1\le i<n$, stopping if none exists.
+
+\begin{theorem}\label{thm:wheel}
+For all sufficiently small fixed $c>0$, this process has positive
+probability of continuing forever with
+$q_n-1\le 6n(1+\log n)^3$ for all $n$.
+\end{theorem}
+
+Write $a_i=q_i-1$. These numbers are multiples of $6$ since the initial
+values are $6,12$ and a step adds an earlier value. For any squarefree
+multiple $B$ of $6$ write
+\[
+ R_B=\{x\in\mathbb Z/B\mathbb Z:x\equiv0\pmod 6,\ (x+1,B)=1\}.
+\]
+The following deterministic lemma concerns permitted shifts in a
+finite sieve. It allows us to prescribe an exact target once it is
+within a suitable distance.
+
+\begin{lemma}\label{lem:wheelgraph}
+Let $W$ be a squarefree multiple of $6$. Suppose $D$ is a set of
+positive multiples of $6$ at most $A$, containing $6$ and a
+representative of each class in $R_W$. Let $x,y$ be multiples of $6$
+with $y\bmod W\in R_W$ and $y-x\ge30A^2$. There is a walk from $x$
+to $y$ with each increment in $D$ and each point after the start
+belonging to $R_W$ modulo $W$.
+\end{lemma}
+\begin{proof}
+On $R_W$ draw the directed edge $z\to z+d$ with label $d$ for each
+$d\in D$ whenever the destination also lies in $R_W$. The weight
+of a walk is the sum of its labels as integers. Any two vertices
+$z,z'$ can be connected in two steps via a vertex $v$ with
+$v-z,z'-v\in R_W$. Choose $v=0$ modulo $6$ and avoid
+$-1,z-1,z'+1$ modulo each prime $\ell\ge5$ dividing $W$.
+The same construction works for the first two steps from a residue
+$z$ outside $R_W$ that is $0$ modulo $6$.
+
+For each vertex $z$ fix walks from $0$ to $z$ and from $z$ to $0$
+of weights $U_z,T_z\le2A$, taking $U_0=T_0=0$.
+Consider the weights
+\[
+ U_z+T_z\qquad\text{and}\qquad U_z+d+T_{z'}\quad
+ \text{for each edge } z\xrightarrow{d}z'.
+\]
+These are weights of closed walks at $0$, all at most $5A$ and
+divisible by $W$. Write $G$ for the gcd of their positive values.
+For $f(z)=U_z\bmod G$ we have
+$f(z')-f(z)=d\bmod G$ on every edge.
+
+For each prime $\ell\ge5$ dividing $W$, let $e$ have coordinate $1$
+modulo $\ell$ and $0$ at the other primes dividing $W$. Write $u$
+for the image modulo $G$ of a label representing $e$.
+Successive increments of $e$ give $f(je)=ju$ for $0\le j\le\ell-2$.
+A label representing $2e$ has image $2u$, as seen on the edge from
+$0$ to $2e$. The same label takes $(\ell-2)e$ to $0$, so $\ell u=0$.
+Incrementing each coordinate in turn shows that $f(z)$ is a sum
+of such terms $ju$. Hence $(W/6)f(z)=0$ for every $z\in R_W$.
+This also holds for $W=6$.
+
+There exists an edge with label $6$ even when $6\bmod W\notin R_W$.
+Choose its source to avoid $-1,-7$ at each prime $\ell\ge5$ dividing
+$W$. Multiplying its edge relation by $W/6$ gives $W=0\bmod G$.
+Thus $G=W$.
+
+Every multiple of $W$ at least $25A^2$ is now a sum of the above
+weights with nonnegative integer coefficients. Indeed, divide the
+positive weights by $W$ and let $m$ be the smallest result. These
+integers generate all residues modulo $m$ under addition, by their
+gcd and finiteness of the group. A shortest walk from $0$ to any
+residue takes at most $m-1$ additions, giving a representative of
+size at most $(m-1)5A/W$. Add copies of $m$ to reach any larger
+integer in the same class. Since $m\le5A/W$, multiplying back gives
+the stated sufficient bound.
+
+Take a walk of weight at most $2A$ from $x\bmod W$ to $0$ and one
+of weight at most $2A$ from $0$ to $y\bmod W$. The part of $y-x$
+left over is divisible by $W$ and at least $25A^2$. Insert the
+corresponding closed walks at $0$. Reading their labels and those of
+the connecting walks as integer increments gives the required path.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:wheel}]
+We test candidates in order up to the first success. Every test in a
+successful step is at most its winner, and the next step starts strictly
+above that winner. Thus, conditional on the entire record so far,
+untested candidates have their original inclusion probabilities and
+are independent. This applies also to candidates chosen adaptively
+from the record.
+
+\paragraph{Scales and induction.}
+We shall require many representatives of residue classes for a larger
+modulus than the current sieve. Put
+\[
+ V(k)=P(0.01\log k),\qquad r(k)=\lfloor(\log k)^{0.05}\rfloor .
+\]
+Uniformly for $0<c\le 10^{-4}$, we have for large $k$
+\begin{equation}\label{eq:wheel-scales}
+ V(k)\le k^{0.02},\qquad W(12k^2)\mid V(r(k))\mid V(k).
+\end{equation}
+The first bound follows from the prime number theorem for
+$\sum_{p\le y}\log p$. The second follows from
+$\log r(k)=0.05\log\log k+o(1)$ and
+$\log\log(12k^2)=\log\log k+O(1)$.
+
+Call a prefix good if it exists and satisfies
+\[
+ a_i\le g(i):=6i(1+\log i)^3
+\]
+at every index, together with the following condition at every index
+$i\ge i_0$ for a fixed large absolute $i_0$,
+\begin{equation}\label{eq:wheel-count}
+ \#\{j\le i:a_j\equiv b\pmod{V(i)}\}\ge i^{0.95}
+ \qquad(b\in R_{V(i)}).
+\end{equation}
+Take $i_0$ large enough that for all $i\ge i_0$,
+$\lfloor 3i/V(i)\rfloor\ge i^{0.95}$. For a large integer $N$, condition
+on the event $a_i=6i$ for $1\le i\le N$. This event has positive
+probability provided $W(6N+1)=6$, since the first shift $6$ can
+win each time. We choose $N$ first and then take $c>0$ sufficiently
+small to secure this condition. The initial prefix is good. Moreover,
+for $N<i\le 2N$ the initial $N$ entries alone ensure
+\eqref{eq:wheel-count}, since $6j$ visits each multiple of $6$ modulo
+$V(i)$ once per $V(i)/6$ indices. All probabilities below are
+conditional on the prescribed initial prefix. The bounds are uniform
+in $c$ as above.
+
+\paragraph{Continuing a good prefix.}
+At a good prefix of length $n\ge N$, consider the first $s$ shifts
+where $r(n)\le s<n$. Put $W_*=W(12n^2)$. We may take $N$ large
+enough that $r(n)\ge i_0$, $1+2g(n)\le12n^2$ and $W_*\mid V(s)$.
+Choose $d\in R_{V(s)}$ with $a_n+d\bmod W_*\in R_{W_*}$. At any
+prime $\ell\ge5$ dividing $W_*$ we avoid $-1,-1-a_n$ for $d$,
+and at other prime factors of $V(s)$ above $3$ we avoid $-1$.
+This works even if $a_n\bmod W_*$ is outside $R_{W_*}$.
+At least $s^{0.95}$ of the first $s$ shifts represent $d$. Their
+candidates are at most $12n^2$, hence all pass their divisibility
+tests and have inclusion probability at least $1/\log(12n^2)$.
+Consequently
+\begin{equation}\label{eq:wheel-stay}
+ \Prb(\text{no winner among the first }s\mid\text{record})
+ \le\exp\big(-s^{0.95}/\log(12n^2)\big).
+\end{equation}
+For $s=s_n=\lfloor(\log n)^{2.5}\rfloor$ this is summable in $n$.
+A winner in this range gives $a_{n+1}\le g(n)+g(s_n)\le g(n+1)$
+for large $n$, since $g(s_n)=o((\log n)^3)$.
+
+\paragraph{Locating a target.}
+Fix $k>2N$ and $b\in R_{V(k)}$. We show that on a block of
+$B=\lfloor k^{0.04}\rfloor$ steps from a good prefix of length
+$j\ge\lceil k/2\rceil$ with $j+B\le k-1$, there is conditional
+probability at least $k^{-o(1)}$ of either visiting $b$ or having
+a prefix cease to be good. Failure to continue counts as loss of
+goodness. Write
+\[
+ L=\log k,\qquad h=L^{1.1},\qquad W_*=W(12k^2).
+\]
+Choose $t$ to be the least integer larger than $a_j+2h$ in the
+class $b$ modulo $V(k)$. This is a target for a shifted term $a_i$,
+so the integer tested for inclusion there will be $t+1$.
+We have
+\[
+ 2h<t-a_j\le 2h+V(k)\le k^{0.03}<B
+\]
+for large $k$. Every increment is at least $6$, so before the
+block ends the process must either stop or pass $t$.
+
+First let the process run until it loses goodness or comes within
+distance $2h$ of $t$ from below, allowing for the possibility of
+overshooting. At any good prefix of length $i$ in this phase with
+$d=t-a_i>2h$, take $s=\lfloor d^{0.98}\rfloor$. Here $r(i)\le s<i$
+and $g(s)\le d/2$ uniformly for large $k$. By
+\eqref{eq:wheel-stay} the probability of taking a step larger than
+$d/2$ is at most
+\[
+ \exp\big(-C d^{0.931}/L\big)
+\]
+for an absolute $C>0$. Each integer distance $d$ occurs at most once.
+Condition on the record at the first visit to that distance if it
+occurs and sum the bounds. Their sum is $o(1)$, since
+\[
+ \sum_{d>2h}\exp(-C d^{0.931}/L)
+ \le \exp\big(-C h^{0.931}/(2L)\big)
+      \sum_{d\ge1}\exp\big(-C d^{0.931}/(2L)\big)
+ =o(1).
+\]
+Indeed the last sum is $O(L^{1/0.931})$ by integral comparison and
+$1.1\cdot0.931>1$. Outside this exceptional event, either goodness
+has failed or the first entrance has $h\le t-a_i\le2h$.
+
+\paragraph{Hitting the target.}
+At such a good entrance prefix set
+\[
+ r=r(k),\qquad H=\lfloor L^{1/2}\rfloor,\qquad A=g(r).
+\]
+The first $r$ shifts include $6$ and representatives of every class
+in $R_{W_*}$ by \eqref{eq:wheel-scales} and \eqref{eq:wheel-count}
+at $r$. Indeed, projection from $R_{V(r)}$ onto $R_{W_*}$ is
+surjective. Also at least $H^{0.95}$ of the first $H$ shifts are
+$0$ modulo $V(H)$, so we can choose one of them, $d_0$, with
+\[
+ d_0\equiv0\pmod{W_*},\qquad
+ L^{0.47}\le d_0\le g(H)\le L^{0.52}.
+\]
+The lower bound follows from distinctness and positivity.
+
+Prescribe a first shift among the first $r$ entering $R_{W_*}$,
+using the same choice of an admissible class as in the continuation
+estimate. Repeat $d_0$ as often as possible while keeping the shifted value
+at least $30A^2$ below $t$. This preserves the residue modulo $W_*$.
+Since $A\le L^{0.06}$ for large $k$, the first shift leaves more
+than $30A^2$ to go and the remaining distance after the repetitions
+is in $[30A^2,30A^2+d_0)$. Lemma~\ref{lem:wheelgraph} with the first
+$r$ shifts now gives increments reaching $t$ exactly, all new
+points lying in $R_{W_*}$ modulo $W_*$. The total number of
+prescribed steps is at most
+\[
+ 1+2h/d_0+30A^2+d_0\le L^{0.7}
+\]
+for large $k$. They fit inside the block since every step advances
+by at least $6$ and the total distance from $a_j$ to $t$ is below $B$.
+
+Along this prescribed path, every candidate through index $H$ lies
+between $k/2$ and $12k^2$, since the current shifted value is at
+most $t\le g(j)+B$ and the shifts are at most $g(H)$. Each earlier
+competitor has inclusion probability at most $W_*/\log(k/2)$,
+whereas the prescribed candidate passes its sieve and has probability
+at least $1/\log(12k^2)$. By \eqref{eq:wheel-scales},
+$W_*\le V(r)\le L^{0.001}$ and hence $HW_*/\log(k/2)=o(1)$.
+A union bound on competitors and independence of the prescribed test
+give conditional probability at least $1/(2\log(12k^2))$ for each
+prescribed winner. This does not require the intervening prefixes
+to stay good. Combining with the entrance estimate gives a lower
+bound for visiting $b$ or losing goodness in the block of
+\[
+ p_k=\tfrac12(2\log(12k^2))^{-L^{0.7}}=k^{-o(1)} .
+\]
+
+\paragraph{Counting visits and concluding.}
+Partition the steps after $\lceil k/2\rceil$ through $k-1$ into
+$J=\lfloor(k-1-\lceil k/2\rceil)/B\rfloor$ full blocks of length $B$,
+discarding the remainder. Let $Z_u$ equal $1$ if at the end of block
+$u$ the prefix is absent or not good, or if the block hits $b$ at one
+of its new indices $j+1,\ldots,j+B$, and $0$ otherwise. Given all prior observations, the conditional
+probability that $Z_u=1$ is at least $p_k$, including when the prefix
+was already absent or not good at the start. Iterating conditional
+expectations gives
+\[
+ \Prb\left(\sum_{u=1}^J Z_u< k^{0.95}\right)
+ \le e^{k^{0.95}}\Ex\exp\left(-\sum_{u=1}^J Z_u\right)
+ \le \exp\big(k^{0.95}-(1-e^{-1})Jp_k\big)
+ \le \exp(-k^{0.955})
+\]
+for sufficiently large $k$, since $Jp_k=k^{0.96-o(1)}$. If the
+prefix through $k-1$ is good, each marked block contains a distinct
+visit to $b$. Thus the probability that the prefix through $k-1$ is
+good, $a_k$ exists and the count for $b$ at $k$ is below $k^{0.95}$
+is at most $\exp(-k^{0.955})$.
+
+A first failure of goodness after $N$ is covered by
+\eqref{eq:wheel-stay} with $s=s_n$ or by a deficient count at
+some $k>2N$. The sum of the former bounds over $n\ge N$ and of
+$V(k)\exp(-k^{0.955})$ over $k>2N$ tends to zero as $N$ increases.
+Choose $N$ making the sum less than $1/2$ and then restrict $c$ as
+above. The initial event has positive probability, and conditional
+on it all prefixes are good with probability at least $1/2$.
+\end{proof}
+
+The proof uses fresh independent trials both for continuation and for
+the probability that a prescribed shift beats every earlier competitor.
+For actual primes the fact that candidate values increase supplies
+neither of these probability estimates.

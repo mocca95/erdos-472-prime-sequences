@@ -1,0 +1,350 @@
+\section{Opposite answers with matching counts of prime patterns}
+\label{sec:comparison}
+For a set $A\subseteq\{2,3,\ldots\}$ use the strict rule of the
+introduction, replacing the test of primality by membership in $A$.
+The seeds are required to lie in $A$. For a finite nonempty set
+$J\subset\mathbb Z$ put
+\[
+ T_A(X;J,b,m)=\#\{1\le n\le X:n\equiv b\pmod m,\ n+J\subseteq A\}.
+\]
+Write $P$ for the primes in this section.
+
+\begin{theorem}\label{thm:opposites}
+There are sets $A_-\subset A_+$ containing $7,13$ with the
+following properties.
+\begin{enumerate}
+\item Every seed in $A_-$ terminates. The seed $(7,13)$ in $A_+$
+continues forever. The two sets differ by $O(\log X)$ elements up
+to $X$.
+\item For either $A=A_\pm$, every fixed $J,b,m$ with $m\ge1$ satisfies
+\[
+ T_A(X;J,b,m)=T_P(X;J,b,m)+O_{J,m}((\log(2X))^2).
+\]
+Every fixed prime divides only finitely many elements of $A$.
+\item Let $\psi_1,\ldots,\psi_s$ be fixed nonconstant integer affine
+forms in $d$ variables, no two proportional as affine polynomials over
+$\mathbb Q$. In the integer box $[-X,X]^d$, at most
+\begin{equation}\label{eq:affinechange}
+ X^d(\log X)^{-s-1+o(1)}
+\end{equation}
+points have different truth values for the conditions that
+all $\psi_i$ belong to $A$ and that all $\psi_i$ are prime.
+For a single coordinate we have the stronger estimate
+\begin{equation}\label{eq:diff}
+ \#((A\mathbin\triangle P)\cap[1,X])
+ \ll \frac{X}{(\log X)^2(\log\log X)^{1-o(1)}} .
+\end{equation}
+\end{enumerate}
+More generally, both the containment of $7,13$ and the choice of
+$(7,13)$ in part 1 may be replaced by any seed whose actual
+prime orbit has a prescribed finite prefix $q_1,\ldots,q_a$, $a\ge2$,
+including the whole seed. Both sets can be made to agree exactly
+with the primes through $q_a$, with the same seed continuing forever
+in $A_+$. Constants may depend on the prefix. This includes the
+first $10^9$ terms from $(3,5)$ computed in \cite{Previous}.
+Taking a two-term seed above a given finite interval also allows
+exact agreement on that interval.
+\end{theorem}
+
+Thus even matching the actual counts of every fixed constellation
+in every fixed progression with a polylogarithmic absolute error is
+consistent with both outcomes. This statement concerns what those
+statistics alone imply for sets of integers. It does not assert an
+independence result about the primes or rule out using their
+multiplicative structure.
+
+\subsection{Two elementary sieve bounds}
+Any interval of length $N\ge3$ contains $O(N/\log N)$ primes,
+uniformly in its location. We also use the following bound. For fixed
+$d,s$ and bounded nonzero linear parts, let $s$ integer affine forms
+be pairwise nonproportional as affine polynomials, with constant
+terms $O(X)$ allowed to vary. The number of points of $[-X,X]^d$
+where all forms are prime is
+\begin{equation}\label{eq:sieve}
+ \ll X^d(\log\log X/\log X)^s .
+\end{equation}
+Here the implied constants may depend on the indicated fixed bounds.
+
+For a proof put $D=X^{1/5}$, $y=D^{1/(4s)}$, $z=(\log X)^2$.
+Ignore prime values at most $y$ at a cost $O_s((2X+1)^{d-1}y)$,
+by fixing all but one coordinate. Use primes $z<p\le y$, omitting
+divisors of one nonzero two-row minor of the affine coefficient
+vectors for each pair of forms. The product of these minors in
+absolute value is at most $X^{O(1)}$, so the omitted primes
+above $z$ have reciprocal sum $O(1)$. The forbidden union $B_p$
+of zero hyperplanes has density
+$\rho_p=s/p+O_s(p^{-2})$, at most $s/p$, since two of them
+are disjoint or meet in codimension two. For the interval bound
+take a single form equal to the variable, a translated interval
+of length $X=N$, and $z=2$.
+
+Put $f_p=(\rho_p-\ind_{B_p})/(1-\rho_p)$ and
+$g_p=\rho_p/(1-\rho_p)$. Extend by multiplication to squarefree
+products $v$ of the chosen primes, including $1$. Write
+$F=\sum_{v\le D}f_v$, $H=\sum_{v\le D}g_v$. On the sifted set
+$F=H$. The Chinese remainder theorem gives mean
+$\ind_{v=w}g_v$ for $f_v f_w$ modulo $\operatorname{lcm}(v,w)$.
+Because $|f_v|\le1$, tiling the box by complete periods costs
+$O_d(X^{d-1}vw)$ at the boundary, also for the translated interval.
+Summing gives $\sum F^2\ll_d X^d H+X^{d-1}D^4$, hence a count
+$\ll_d X^d/H$. Give every product $v$ unrestricted in size
+probability $g_v/\prod_p(1+g_p)$. Its expected logarithm is
+$\sum_p\rho_p\log p\le2s\log y=\tfrac12\log D$ by Mertens'
+estimate for large $X$. Thus $H\ge\tfrac12\prod_p(1+g_p)$.
+By Mertens' reciprocal sum estimate,
+$1/H\ll_s(\log z/\log y)^s$. This proves both bounds.
+
+\input{scarcity}
+
+\subsection{A prescribed sparse path}
+Start with shifted values $b_1=6$, $b_2=12$. We construct an
+increasing sequence $b_n$ by adding to each last value a strictly
+earlier one. The ratios are bounded below by an absolute constant
+greater than one, and every fixed prime divides all sufficiently
+late $b_n$.
+
+Start a stage with $u,2u$ available and $2u$ last. Append
+$3u,5u,8u,\ldots$ by Fibonacci addition. The first addition uses
+$u$, even if it is not immediately before $2u$. At the stage
+for prime $p$, stop at $v=F_j u$ with $j\ge 6$ and $p\mid F_j$,
+where $F_1=F_2=1$. Such indices exist arbitrarily far out because
+the update on consecutive Fibonacci residues is invertible modulo
+$p$, and the initial pair $(0,1)$ returns. Append
+\[
+ v+F_{j-1}u,\qquad v+F_{j-1}u+F_{j-2}u=2v.
+\]
+Both additions are legal. We can now begin again with $v,2v$.
+Process the primes in order. All successive ratios are at least
+$6/5$ since $1/2\le F_{j-1}/F_j\le2/3$. In the general case begin with
+$b_j=q_j-1$ through $a$. Form $u=b_{a-1}+b_a$, then $u+b_a$,
+then $2u$ by adding $b_{a-1}$. From $2u$ onwards the same construction
+and ratio bound apply. Set $a=2$ for the original example.
+
+Reserve the set
+\[
+ C=\{1+b_n+b_i:n\ge a,\ 1\le i<n\}.
+\]
+It lies above $1+b_a$, contains $1+b_j$ for $j>a$, has $O(\log^2(2X))$ points up
+to $X$, and has $O(\log^2(2+L))$ points in any interval of length
+$L\ge1$. Indeed an interval beginning at $Z>2L+2$ restricts $b_n$
+to $[(Z-1)/2,Z+L]$, with $O(1)$ choices, and for each of these
+$b_i$ lies in an interval of length $L$, with $O(\log(2+L))$
+choices by geometric growth. The other intervals follow from
+the initial count. Constants may depend on the prescribed prefix.
+
+We will construct $A_-$ disjoint from $C$ agreeing with $P$ through
+$1+b_a$. Then
+\[
+ A_+=A_-\cup\{1+b_j:j>a\}
+\]
+has the prescribed orbit. All earlier decisions are fixed by agreement through $q_a$.
+At stage $n\ge a$ all candidates lie in $C$,
+and the smallest possible new element of $A_+$ above $1+b_n$
+in $C$ is exactly $1+b_{n+1}$, which is an available candidate.
+
+\subsection{Terminating every seed while preserving local counts}
+Start from $P\setminus C$. Enumerate all finite nonempty increasing
+lists of integers at least $2$. At each stage choose a threshold
+$U$ above the list and all previously frozen data, including the
+whole prescribed prefix through $1+b_a$. All changes will
+be made above $U$. If the list is not a seed in the present set,
+freeze through $U$. Otherwise follow the current orbit until
+it stops or we reach a row $x>U$ satisfying~\eqref{eq:few}
+with $\alpha=\alpha_j=1-1/(j+1)$ at enumeration stage $j\ge1$.
+The exponent is fixed during this stage. This takes finitely many steps by Theorem~\ref{thm:scarce}, since
+at this stage only finitely many nonprimes have been inserted.
+If it stops first at $y$, freeze through $2\max(U,y)$. Call reaching
+the chosen row a crossing. Then $x$ is prime since the current
+set above $U$ is $P\setminus C$.
+We arrange that there is no candidate from $x$, changing only
+integers in $(x,3x]$, then freeze through $3x$. All earlier choices
+up to and including $x$ are unchanged since they only tested
+integers at most $x$. Subsequent stages cannot change this conclusion.
+
+In the crossing case put
+\[
+ K=\lfloor\exp(\sqrt{\log\log x})\rfloor,\quad
+ L=\lfloor\log\log K\rfloor,\quad
+ H=\lfloor\sqrt{\log L}\rfloor,\quad
+ R=\operatorname{lcm}(1,\ldots,H).
+\]
+Then $R\le H!=L^{o(1)}$, $KR=(\log x)^{o(1)}$.
+At each stage we take $U$ sufficiently large that $K$ exceeds
+the previous frozen endpoint, that $x$ exceeds the cube of that endpoint, and
+that all the estimates below hold. We may also require the $j$th
+threshold to exceed $\exp(\exp(j))$. Thus all earlier additions
+of nonprimes lie below $K$.
+
+In the interval $(x,2x]$ take the points of $P\setminus C$ and
+group successive ones into clusters, joining neighbors at distance
+at most $H$. Every cluster has span at most $L$ for large $x$.
+Otherwise an interval of length $L$ from its first point contains
+at least $\lfloor L/H\rfloor$ primes, contrary to the interval bound.
+Mark every cluster meeting
+\[
+ D_x=\{x+q_i-1: i<n\},
+\]
+where $q_n=x$ is the current end of the actual list.
+Delete marked clusters meeting either boundary strip of width
+$3KR$, at a cost of $O(KR)$ points. Move each remaining marked
+cluster to the right by a single translation $hR$, $1\le h\le K$,
+so that it misses $C$ and $D_x$ and is farther than $H$ from
+all original primes and all previously placed clusters.
+All unmoved points outside the interval remain unchanged.
+
+To see that a translation is available, all destinations of a
+particular cluster are in an interval of length $O(KR)$. In this
+interval, enlarged by $H$ on either side, the original primes
+and the already moved points together number $O(KR/\log K)$. The latter come injectively from primes within $KR$ of it.
+The same bound holds for $D_x$ there, since in the interior
+$q_i>K$ and such a $q_i$ is a prime. The reserved set contributes
+$O(\log^2 K)$ more points. Each obstacle excludes at most
+$O(L+H+1)$ choices of translation, even if we forbid the entire
+span plus a buffer. The resulting bound
+\[
+ O\big((L+H+1)(KR/\log K+\log^2 K)\big)=o(K)
+\]
+suffices. The construction avoids $C$, and all the candidates
+from $x$ are absent. This finishes the stage.
+
+The resulting set $A_-$ exists by stabilization. Every listed seed
+has a permanent obstruction or was permanently excluded. For fixed
+$J,m$ the late stages have $H>\max J-\min J$ and $m\mid R$.
+Occurrences touching a moved cluster were contained in it, because
+of the separation of clusters and the boundary strips. The same
+holds at its destination. Thus they translate bijectively in their
+residue class, up to endpoint effects. Deletions in the boundary
+strips affect $O_J(KR)$ occurrences, as does a cutoff $X$ passing
+through the range of a move, since each displacement is at most
+$KR$. There are $O(1+\log\log(3X))$ relevant stages. Their total
+error is $(\log X)^{o(1)}$ apart from a fixed initial cost.
+Removing $C$ initially and adjoining the prescribed path at the end
+cost $O_J(\log^2(2X))$ occurrences. Every sufficiently late move
+preserves the residue modulo any fixed prime, and every sufficiently
+late $1+b_j$ is a unit there. This proves part 2.
+
+There are at most $\nu_n$ marked clusters at the selected row,
+by definition of $\nu_n$ in Theorem~\ref{thm:scarce}.
+Each has at most $L+1=(\log\log x)^{o(1)}$ members. Hence at
+most $2(L+1)\nu_n$ positions change. By~\eqref{eq:few} and
+$\alpha_j\to1$ this is $O_\epsilon(x/(L_x^2 l_x^{1-\epsilon}))$
+for every fixed $\epsilon>0$. For a cutoff $X$, all
+stages with $x\le\sqrt X$ combined affect at most $3\sqrt X$
+positions, and at most one further stage is relevant by cubic
+spacing. Including $C$ and the sparse extension proves~\eqref{eq:diff}.
+
+\subsection{Counting the changes in affine patterns}
+Work on the box in part 3, so every value of interest has size at
+most $C_0 X$ for a fixed $C_0$. Values in $C$, in the adjoined path,
+or in any deleted cluster (thus within $3KR+L$ of a boundary
+at its stage) affect only
+$O(X^{d-1}\log^2(2X))$ inputs, by fixing all but one coordinate.
+Likewise we can discard any input with a form of absolute value
+at most $4\sqrt X$, at cost $O(X^{d-1/2})$. Any remaining change
+is from an interior move at a stage $x>\sqrt X$. There is at most
+one such relevant stage for large $X$ by the cubic spacing.
+
+At a point counted in \eqref{eq:affinechange}, choose the set
+where all forms lie. If it is $P$, use $\delta_i=0$ for every $i$.
+Otherwise each $\psi_i-\delta_i$ is prime for some
+$\delta_i\in\{0,R,2R,\ldots,KR\}$, by taking its preimage.
+For at least one changed coordinate $i$ the original prime lies
+in a marked interior cluster. Hence for some $|e|\le L$,
+\[
+ \psi_i-\delta_i+e-x+1
+\]
+is a prime as well. Indeed the marked point is $x+q_j-1$ with $q_j>K$.
+The shifted forms are still pairwise nonproportional. When two
+linear parts are proportional, an integer relation between them
+gives a fixed nonzero constant on the original forms, unchanged
+modulo $R$ and therefore nonzero for large $x$. The extra form
+is nonproportional to each shifted form since its constant term
+differs by order $x$ after any fixed rescaling matching linear parts.
+There are only $(\log X)^{o(1)}$ choices of the shifts, index and
+$e$. Applying \eqref{eq:sieve} with $s+1$ forms proves
+\eqref{eq:affinechange} and completes Theorem~\ref{thm:opposites}.
+\hfill$\square$
+
+
+\subsection{One-sided changes to the primes}
+
+There is also a version that keeps all changes on one side at a time.
+It gives up some of the estimates above.
+
+\begin{proposition}\label{prop:onesided}
+Fix a finite prime prefix as in Theorem~\ref{thm:opposites}.
+There exist $P_-\subseteq P\subseteq P_+$ agreeing with $P$ through
+its last term, with the following properties.
+\begin{enumerate}
+\item All seeds in $P_-$ terminate. Bound~\eqref{eq:affinechange}
+holds for $P_-$. The number of primes removed through $X$ is
+$O_\epsilon(X/(L_X^2 l_X^{1-\epsilon}))$ for every $\epsilon>0$.
+\item The prescribed seed continues forever in $P_+$.
+At most $O(\log(2X))$ integers up to $X$ are added. This gives
+an error of $O_J(\log(2X))$ in every fixed constellation count,
+and $O(X^{d-1}\log(2X))$ changes for fixed nonconstant affine forms.
+\end{enumerate}
+If the seed is free to choose, for any fixed $R$ all additions can
+also be made coprime to every prime through $R$.
+\end{proposition}
+\begin{proof}
+For $P_-$ run the enumeration above starting from $P$ with no
+reserved set. At a row $x>U$ chosen by~\eqref{eq:few}, simply
+delete all primes in $D_x$ and freeze through $3x$, with the same
+cubic spacing. There are at most $x/(L_x^2 l_x^{\alpha_j})$ deletions
+there, which sum as in~\eqref{eq:diff}. No point of the history
+has changed. For the affine estimate discard
+small form values as before. At a changed input all original values
+are prime and some $\psi_i=x+q_j-1$ with $q_j$ a prime, since we
+only delete. Apply~\eqref{eq:sieve} to the original forms and
+$\psi_i-x+1$ at the unique possible large stage. This proves part 1.
+
+For $P_+$ continue the given prefix in $P$. At each failure at term
+$q_n$, add the single integer $q_n+q_{n-1}-1$ and continue. All
+future tests are larger than the added integer, so these changes
+preserve every earlier decision. For $n>a$ we have
+$q_n-1<2(q_{n-1}-1)$, so after shifting by one each addition grows
+the current value by a factor greater than $3/2$. Only the first
+addition may be exceptional. The count follows, and each added
+integer affects at most $|J|$ translates or $O(X^{d-1})$ inputs for
+fixed nonconstant forms. Finally, two starting primes equal to $1$
+modulo the product of primes through $R$ exist by Dirichlet's theorem.
+Every candidate stays in that class.
+\end{proof}
+
+\begin{corollary}\label{cor:sparse}
+For $1\le h\le X$ write $R_A(X,h)=\#\{p\in A:p\le X,\ p+h\in A\}$.
+For each of $A=P_-,P_+,A_-,A_+$, uniformly over \emph{all} such $h$,
+\[
+ |R_A(X,h)-R_P(X,h)|=o\left(X/(\log X)^2\right).
+\]
+For $P_-$ the error is $O(X(\log\log X/\log X)^3)$ outside a single
+set $E$ of differences with $\#(E\cap[1,X])=O(1+\log\log(3X))$.
+\end{corollary}
+\begin{proof}
+Each changed point up to $2X$ affects at most two pairs at any
+given difference. Use~\eqref{eq:diff} and Proposition~\ref{prop:onesided}.
+For the sharper estimate take $E$ to be the differences $x-1$ at the
+crossing stages for $P_-$. Discard pairs meeting $[1,4\sqrt X]$,
+costing $O(\sqrt X)$. Any lost pair left over involves a deletion
+at a stage $\sqrt X<x\le2X$, unique for large $X$. Besides $p,p+h$
+one of $p-x+1,p+h-x+1$ is prime. These three translates are
+distinct since $x>1$ and $h\notin E$. Apply~\eqref{eq:sieve}
+with $s=3$.
+\end{proof}
+
+Thus even a hypothetical lower bound of order $X/(\log X)^2$
+for the primes uniformly for all even $1\le h\le X$ would
+transfer, with a smaller positive constant, to a subset of primes
+in which every seed terminates. A pair count of this kind alone
+does not control which smaller members have been visited.
+
+\paragraph{Finite example.}
+The final table in \texttt{measure.txt} illustrates this distinction.
+In the $(7,13)$ path take the prime $119\,999\,899=6x+1$ at index
+$2\,482\,563$. Among $1\le h<x$, exactly $479\,961$ values have
+both $6h+1$ and $6(x+h)+1$ prime. Of these, $353\,770$ have
+$6h+1$ in the history. Removing just their distinct larger endpoints
+would leave the prefix unchanged and $126\,191$ pairs in this range,
+but no legal continuation. In the actual primes the path goes on.
+This example does not test the asymptotic error term.

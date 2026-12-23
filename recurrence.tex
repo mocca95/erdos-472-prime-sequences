@@ -1,0 +1,203 @@
+\section{Recurrence of the instructions}
+\label{sec:472recurrence}
+
+An infinite word is \emph{recurrent} if each of its finite prefixes
+occurs arbitrarily far to the right. Equivalently, every finite factor
+(contiguous block) occurs infinitely often. It is \emph{uniformly
+recurrent} if every factor occurs infinitely often with bounded gaps,
+where the bound may depend on the factor. We give obstructions valid for any choice of
+successful partners. In particular they also apply when the current
+term is allowed as a partner.
+
+\begin{lemma}\label{lem:472return}
+Let $w=w_0w_1\cdots$ be recurrent. Each letter $a$ acts by a map
+$A_a$ on a finite set $S$. Write
+\[
+ B_0=I,\qquad B_j=A_{w_{j-1}}\cdots A_{w_0},\qquad x_j=B_jx_0.
+\]
+If $|B_j(S)|$ has reached its eventual minimum at $j$, the state
+word $x_jx_{j+1}\cdots$ is recurrent.
+\end{lemma}
+
+\begin{proof}
+Put $V=B_j(S)$. If a copy of the first $j$ letters starts at $k>0$,
+the map $D_k=A_{w_{k+j-1}}\cdots A_{w_j}$ from time $j$ to time
+$k+j$ satisfies
+\[
+ D_k(V)=B_{k+j}(S)=B_jB_k(S)\subseteq V.
+\]
+The two ends have the same size, so $D_k$ permutes $V$.
+Let $G$ consist of the permutations of $V$ obtained this way at
+positions where arbitrarily long prefixes of $w$ recur. More precisely,
+$g\in G$ if for each $L\ge j$ there is $k>0$ with
+$w_{k+i}=w_i$ for $0\le i<L$ and $D_k|_V=g$.
+Finiteness and recurrence give $G\ne\varnothing$.
+
+For $g,h\in G$ choose such a $k$ for $g$ and length $L$, then a
+position $\ell$ for $h$ and length $k+L$. The prefix of length $L$
+occurs at $\ell+k$, and $D_{\ell+k}=D_kD_\ell$ because the letters
+from $j$ to $k+j-1$ are copied at offset $\ell$. Thus $gh\in G$.
+Taking powers gives the identity in $G$. Its occurrences reproduce
+$x_j$ and arbitrarily long following blocks. If a positive position
+works for unbounded lengths, the state suffix is periodic. Otherwise
+these positions are unbounded, as required.
+\end{proof}
+
+\begin{proposition}\label{prop:472gaps}
+On any infinite path, for every $n$ the gap word
+$(q_{i+1}-q_i)_{i\ge n}$ reduced modulo $q_n$ has a finite prefix
+that never occurs again. The same holds for the exact gap word.
+\end{proposition}
+
+\begin{proof}
+If every finite prefix occurred again, the word would be recurrent.
+Indeed, either the return positions are unbounded as the prefix
+length increases, or a fixed positive return position gives a period.
+Apply Lemma~\ref{lem:472return} with $j=0$ to translations of
+$\mathbb Z/q_n\mathbb Z$ by the reduced gaps, starting at $0$.
+A return to $0$ gives a later prime divisible by $q_n$, which is
+impossible. The same missing prefix works before reduction.
+\end{proof}
+
+We next encode each step on a tail by either a fixed partner index
+$i$ from a finite list, or a lag $d$ from a finite list, meaning the
+partner at step $n$ is $q_{n-d}$. Lag zero is permitted only under
+the inclusive rule. Choose $D\ge1$ at least as large as every lag.
+Starting at a sufficiently late index $b$, use the state
+\[
+ (q_{b+j}-1,q_{b+j-1}-1,\ldots,q_{b+j-D}-1,
+                      (q_i-1)_{i\ {\rm fixed}})^{\mathsf T}
+ \qquad (j\ge0).
+\]
+The instruction $w_j$ acts by an integer matrix $A_{w_j}$, adding
+the selected coordinate to the first, shifting the recent coordinates
+and retaining the fixed ones. Its entries are nonnegative and each row
+sum is at most two. Denote the matrix of a block $v$ by $M(v)$, with
+the first letter acting first, and put $B_j=M(w_0\cdots w_{j-1})$.
+
+\begin{theorem}\label{thm:472recurrence}
+Suppose an infinite path admits such a finite list of instructions
+on a tail. Then $\log q_{b+n}\gg n$ for large $n$, with a constant
+depending on the list and the seed. If the instruction word on that
+tail is recurrent, the following properties hold.
+\begin{enumerate}
+\item For each $n\ge0$, at the prime $p=q_{b+n}$ there is $t>n$
+with $\operatorname{rank}_{\mathbb F_p} B_t
+<\operatorname{rank}_{\mathbb F_p} B_n$.
+Of the indices $0\le n<T$, at most $O(\sqrt T)$ can have this
+decrease by time $T$.
+\item Let $u$ be any nonempty factor for which $M(u)$ has the
+smallest rational rank among all factors. For every sufficiently
+large $n$ some consecutive occurrences of $u$ have starting
+positions $a<a'$ with
+\[
+ a'+|u|>n,\qquad a'-a\gg_u\log q_{b+n}.
+\]
+In particular no infinite path has an eventually uniformly recurrent
+instruction word. This includes every eventually periodic word.
+\end{enumerate}
+The implicit constants may depend on the chosen encoding and path.
+\end{theorem}
+
+\begin{proof}
+Let $H\ge1$ bound all gaps from fixed partners and put $P=(H+1)!$.
+For each positive integer $s$ the $H$ integers from $sP+2$ through
+$sP+H+1$ are composite. From any sufficiently large prime the next
+such block begins within $P$ integers. Hence $P$ successive steps
+cannot all have gaps at most $H$. Among the $P$ steps beginning at
+index $b+n+D$ one must use a recent partner, at least $q_{b+n}$.
+Thus $q_{b+n+D+P}-1\ge 2(q_{b+n}-1)$, proving the growth claim.
+
+For the first assertion reduce all matrices modulo $p=q_{b+n}$.
+If the rank never decreases after $n$, then the image size
+has stabilized at $n$. Lemma~\ref{lem:472return} reproduces the
+state at $n$, including its first coordinate $-1$ modulo $p$.
+This would give a later prime divisible by $p$.
+
+Write $r$ for the least rational rank of $M(v)$ over nonempty
+factors $v$. It is positive since the matrices preserve strict
+positivity of vectors. Once the prefix contains a factor of rank $r$,
+the rational rank of every longer prefix is $r$. Fix such a prefix
+length $n_0$. For $T>n_0$, take a nonzero $r$-rowed minor $E_T$
+of $B_T$. Every $n_0\le n<T$ with the indicated decrease by time
+$T$ satisfies
+\[
+ \operatorname{rank}_{\mathbb F_{q_{b+n}}}B_T
+ <\operatorname{rank}_{\mathbb F_{q_{b+n}}}B_n\le r.
+\]
+Consequently all the corresponding distinct primes divide $E_T$.
+As $|E_T|\le r!\,2^{rT}$, the sum of their logarithms is $O(T)$.
+The growth claim makes this sum $\gg K^2$ for a sufficiently large
+number $K$ of such indices, proving the bound.
+
+Finally let $a_0<a_1<\cdots$ be the starts of all occurrences
+of $u$, and write $t_i=a_i+|u|$. The block $v_i$ from $a_i$ to
+$t_{i+1}-1$ begins and ends with $u$, even for overlapping copies.
+Its matrix has rational rank $r$. Choose a nonzero $r$-rowed minor
+$E_i'$ of $M(v_i)$.
+For all sufficiently large $n$ we have $n\ge t_0$ and
+$M(u)$ has rank $r$ modulo $p=q_{b+n}$, by any fixed nonzero minor.
+Choose $i$ with $t_i\le n<t_{i+1}$.
+
+If $p\nmid E_j'$ for every $j\ge i$, then each transition from
+$t_j$ to $t_{j+1}$ maps $V=\operatorname{im}_{\mathbb F_p}M(u)$
+bijectively to itself. Indeed its composition with $M(u)$ is $M(v_j)$,
+of rank $r$ and image contained in $V$. Since
+$\operatorname{im}_{\mathbb F_p} B_{t_i}\subseteq V$, the ranks
+of $B_{t_j}$ are then constant for $j\ge i$. Ranks cannot increase
+between these times, contradicting the first assertion.
+Thus some $j\ge i$ satisfies
+\[
+ q_{b+n}\mid E_j',\qquad
+ 0<|E_j'|\le r!\,2^{r(|u|+a_{j+1}-a_j)}.
+\]
+Taking logarithms proves the second assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:472lagrun}
+Suppose step $n$ uses partner $q_i$, and the next $L$ steps
+all use the same lag $d$, where $1\le d<n$. Then
+$L+1<q_i^{d+1}$. In particular no infinite path admits a recurrent
+instruction tail using just lag one and finitely many fixed indices.
+\end{proposition}
+
+\begin{proof}
+Put $p=q_i$ and $t_k=q_k-1$. Over $\mathbb F_p$ consider the
+invertible map
+\[
+ A(x_0,\ldots,x_d)=(x_0+x_d,x_0,\ldots,x_{d-1}).
+\]
+Start with $y=(t_n,t_{n-1},\ldots,t_{n-d+1},p-1)$, replacing the
+oldest entry by the actual partner shift. After one application of
+$A$ this is the true window at time $n+1$. Thus
+$(A^sy)_0=t_{n+s}$ modulo $p$ for $1\le s\le L+1$.
+Let $r\le p^{d+1}$ be the period of $y$ and take $1\le s\le r$
+with $s+d\equiv0\pmod r$. Then
+\[
+ (A^sy)_0=(A^{s+d}y)_d=y_d=-1\pmod p.
+\]
+As all the subsequent primes exceed $p$, we must have $L+1<s$.
+
+Now take a recurrent instruction tail using just lag one and a
+finite list of fixed indices. A tail with no fixed instruction
+is periodic, already excluded. Otherwise there are infinitely many
+fixed instructions, and the number $k$ of lag-one steps between
+successive fixed instructions is bounded by the first assertion.
+Use the state of Theorem~\ref{thm:472recurrence} with $D=1$.
+Immediately after a fixed instruction, any vector in the image of the
+prefix matrix whose fixed coordinates vanish has the form
+$(x,x,0,\ldots,0)$. After $k$ lag-one steps and the next fixed
+instruction, this vector becomes
+$(F_{k+2}x,F_{k+2}x,0,\ldots,0)$, where $F_1=F_2=1$ and
+$F_{j+2}=F_{j+1}+F_j$. The fixed coordinates of every vector are
+preserved throughout. Therefore each such transition is injective on
+the preceding image modulo every prime larger than the finitely many
+possible $F_{k+2}$. The ranks cannot drop after the first fixed
+instruction at any of these primes. Taking a sufficiently late
+$q_{b+n}$ contradicts Theorem~\ref{thm:472recurrence}.
+\end{proof}
+
+The gap obstruction alone applies to every increasing sequence of
+primes. The matrix theorem requires a finite list of instructions.
+In general it leaves open nonrecurrent choices and recurrent choices
+with unbounded gaps between copies of every factor of minimum rank.

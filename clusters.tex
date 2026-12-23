@@ -1,0 +1,97 @@
+\section{Varying only the last seed prime}
+\label{sec:clusters}
+
+The next result concerns genuine consecutive primes. For a prescribed
+finite list of lifetimes we can fix every prime of the seed except
+the last, even if a finite initial segment is prescribed in advance.
+
+\begin{theorem}\label{thm:clusters}
+For each integer $L\ge1$ there are a constant $\gamma>0$ and a
+finite set $D$ of primes congruent to $1\bmod 6$. Put $B=\gamma\log X$.
+For all sufficiently large $X$ there are
+$\gg_{L} X/(\log X)^{k}$ distinct blocks of consecutive primes
+\[
+ X<p_0<\cdots<p_L<2X,\qquad p_j\equiv1\pmod6,\qquad
+ p_L-p_0\le \max D-1,
+\]
+where $k=\exp(O(L))$. Each $p_{i+1}-p_i+1$ belongs to $D$ and
+$(p_L,p_L+B]$ contains no prime.
+For each block, simultaneously for every set $F$
+of primes with $D\subseteq F\subseteq[2,B]$ and every $0\le j\le L$,
+the seed consisting of $F$ in increasing order followed by $p_j$
+appends precisely $p_{j+1},\ldots,p_L$ and then stops.
+The result holds for the inclusive rule as well.
+\end{theorem}
+
+\begin{proof}
+Choose $k\ge5$ of size $\exp(O(L))$ sufficiently large for the
+application of Maynard's theorem below.
+Put $Q=6\prod_{p\le k}p$, with the product over primes. Choose
+integers $d_1<\cdots<d_k$, nonnegative multiples of $Q$, so that
+\[
+ 1+d_j-d_i\ \text{is prime for every }i<j .
+\]
+Indeed, apply the finite-complexity linear equations theorem in
+the form of \cite[Theorem 1.3]{Bienvenu} to
+$1+Q(u_j-u_i)$ on a product of disjoint ordered subintervals
+of $[1,N]$, each of length comparable to $N$ for fixed $k$.
+The coefficient vectors are pairwise nonproportional. At every
+prime the zero vector avoids all roots. The singular product is
+positive, and prime powers of exponent at least two contribute
+$O_k(N^{k-1/2}(\log N)^{\binom{k}{2}+1})$ at most, by fixing all
+but one variable. Thus one may fix a solution, take $d_i=Qu_i$
+and subtract $d_1$ from all offsets. Let $D$ consist of the displayed
+primes, so $\max D=1+d_k$ after translation.
+
+Take $w=30n+13$. The forms $w+d_i$ are admissible.
+For primes dividing $30$ this follows from $30\mid Q$, and for
+the other primes up to $k$ there is just one forbidden class.
+Larger primes exceed the number of forms.
+
+We use the consecutive-primes argument in Maynard
+\cite[Theorem 3.1, proof, (6.12)--(6.14)]{Maynard}. For
+$z=\lceil X/30\rceil$ it gives $\gg_k z/(\log z)^k$ integers
+$n\in[z,2z)$ for which at least $L+1$ of our forms are prime and
+there are no other primes in $[30n,30n+\eta\log z]$, with some
+fixed $\eta=\eta(k)>0$. The exclusion on the whole interval is
+important here. It follows from the last penalty in (6.13) and
+the positive-weight count after (6.14), as explained immediately
+after (6.13).
+
+To detail the hypotheses, take the underlying sets to be all natural
+numbers and all primes, with Maynard's parameters $B=1$,
+$\theta=1/3$, $\alpha=1$ and $\delta=1/2$. The integer distribution
+requirements are immediate. For each fixed $b=13+d_i$ the prime
+count on $30n+b$ is asymptotic to $30z/(\varphi(30)\log z)$.
+Restriction to $n\equiv a\bmod q$ in an allowed class gives a
+reduced class modulo $30q$. The Bombieri--Vinogradov theorem for
+these moduli, $q\le z^{1/3}$, gives the required average error with
+any fixed logarithmic saving. Replacing the main term by the
+actual unrestricted count divided by $\varphi(30q)/\varphi(30)$
+is permitted by the prime number theorem with fixed modulus and
+$\sum_{q\le z}1/\varphi(q)\ll\log z$. Thus Hypothesis 1 there holds.
+All offsets are fixed, so the size restrictions for the consecutive
+case hold eventually. The number of primes guaranteed is at least
+an absolute positive constant times $\log k$, which accounts for
+our choice of $k$.
+
+Discard $O_k(1)$ values of $n$ near the endpoints to keep all
+targets in $(X,2X)$. Take the last $L+1$ prime values in increasing
+order. No other prime can intervene, and for $\gamma=\eta/2$
+we have $13+d_k+B\le\eta\log z$ for large $X$. Hence the next
+$B$ units after the last prime contain no prime.
+Every successive difference plus one belongs to $D$,
+so the next prime is always a legal strict winner until $p_L$.
+There all partners in $F$ fail. Partners in the block itself fail
+since $2w+d_i+d_j-1\equiv0\bmod5$ and these numbers exceed $5$,
+even with $i=j$.
+The first prime of the block determines $w$ up to $k$ choices.
+This proves the count and the simultaneous assertions.
+\end{proof}
+
+All members of $D$ can be required to exceed any prescribed constant
+by taking the intervals for the $u_i$ separated by a fixed positive
+fraction of $N$. Thus any given finite prefix can be kept and
+extended to the common history $F$. The choice of $D$ depends on $L$,
+and the terminal block moves with $X$. This does not produce an
+infinite path from a single seed.

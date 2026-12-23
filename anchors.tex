@@ -1,0 +1,326 @@
+\section{A sufficient condition for a fixed seed}
+\label{sec:anchors}
+
+In the progression $1\bmod 6$, put
+\[
+ S=\{n\ge1:6n+1\text{ is prime}\}.
+\]
+The strict rule in these coordinates moves from $x$ to the least
+$x+h\in S$ with $h$ an earlier term, $h<x$. We give two sufficient
+conditions on $S$ that use only finite windows and pairs of integers.
+Both are unproved for the primes. We then prove them almost surely for
+a random set with small prime divisors excluded.
+
+\subsection{Local conditions}
+
+Allow $S$ to be any unbounded subset of the positive integers. For
+integer scales $Y\ge3$ put
+\[
+ T(Y)=\lfloor(\log Y)^4\rfloor,\qquad
+ K(Y)=\lfloor(\log Y)^{3/2}\rfloor,\qquad
+ I_Y=[Y/4,3Y/4].
+\]
+Only sufficiently large scales will matter. Write $T=T(Y)$, $K=K(Y)$
+and $[T]=\{1,\ldots,T\}$. For a table $A\subseteq[T]$ call $t\in S\cap I_Y$
+an \emph{anchor} if
+\begin{equation}\label{eq:anchor}
+ \text{for every }q\in S\cap[t-T,t)
+ \text{ some }h\in A\text{ satisfies }q+h\in S,\quad q+h\le t .
+\end{equation}
+Denote the set of these points by $B_Y(A)$. Membership of $t\in I_Y$
+in $B_Y(A)$ uses only $A$ and $S\cap[t-T,t]$.
+
+\begin{lemma}\label{lem:anchor}
+Suppose a finite path has reached $x\ge Y$, with every step from
+$q\ge3$ after its seed bounded by $T(q)+1$.
+Let $H$ be the set of terms through $x$ and $M$ the last seed term.
+Suppose the seed consists of all members of $S$ through $M\ge2$.
+If $A\subseteq H\cap[T]$, then $B_Y(A)\subseteq H$.
+\end{lemma}
+\begin{proof}
+An omitted anchor $t$ would exceed $M$. A step from some $q\ge M$
+would cross $t$ strictly. A step from $2$ cannot cross an integer.
+Writing $h$ for the actual step, we have
+$t-q\le h-1\le T(q)\le T$ and $t-q<h<q$.
+The shift in~\eqref{eq:anchor} belongs to $H$ and is at most
+$t-q$, so it is strictly earlier than $q$. This gives an available
+step ending at or before $t$, contrary to the minimum rule.
+\end{proof}
+
+For $d\ge3$ put $v(d)=\sqrt{\log d}$ and $z(d)=d^{1/10}$.
+Write $\mathcal R_d(U)$ for
+the following property of a set $U$ of positive integers. For every
+choice of one residue $c_\ell\bmod\ell$ at each prime
+$5\le\ell\le z(d)$, there are at least $d^{19/20}$ representations
+\begin{equation}\label{eq:robust-pairs}
+ d=a+b,\qquad a,b\in U,\qquad a<b,\qquad
+ a\not\equiv c_\ell\pmod\ell\quad(5\le\ell\le z(d)).
+\end{equation}
+The avoidance condition concerns the smaller summand only.
+Fix a set $E$ of positive integers satisfying, for all large integers $D$,
+\begin{equation}\label{eq:anchor-exceptions}
+ |E\cap[D,2D]|\le D^{9/10}.
+\end{equation}
+The empty set is allowed. Call $A$ eligible at scale $Y$ if
+$\mathcal R_d(A)$ holds for every integer $J(Y)\le d\le 2K$ outside $E$,
+where $J(Y)=\lfloor\log Y\rfloor$ and only $d\ge3$ are tested.
+To check eligibility of the full integer table and to handle the
+residue restrictions in the model, put
+\[
+ W(u)=\prod_{5\le\ell\le u,\ \ell\ {\rm prime}}\ell .
+\]
+
+\begin{lemma}\label{lem:anchor-sieve}
+For each prime $5\le\ell\le v(d)$ forbid at most three residue classes,
+and for each $v(d)<\ell\le z(d)$ forbid at most one. Uniformly in
+these choices, at least $d^{1-o(1)}$ integers in $[d/4,d/3]$ avoid
+the forbidden classes as $d\to\infty$.
+\end{lemma}
+\begin{proof}
+Fix one allowed class modulo $W(v(d))=d^{o(1)}$ by the Chinese
+remainder theorem. For $j\ge0$ group the remaining primes into
+blocks
+\[
+ \mathcal L_j=(z(d)^{2^{-j-1}},z(d)^{2^{-j}}]\cap(v(d),z(d)]
+ \quad\text{restricted to primes with a forbidden class}.
+\]
+There are $J=O(\log\log d)$ nonempty blocks. Uniformly in $j$,
+Mertens' estimate for the reciprocal sum over primes gives
+$h_j=\sum_{\ell\in\mathcal L_j}1/\ell\le\log 2+o(1)<4/5$.
+Let $X_j$ count the forbidden classes hit in block $j$ by an
+integer. Bonferroni's inequalities give
+\[
+ 0\le U_j-\mathbf 1_{X_j=0}\le E_j,\qquad
+ U_j=\sum_{i=0}^{2j+2}(-1)^i\binom{X_j}{i},\qquad
+ E_j=\binom{X_j}{2j+3}.
+\]
+Thus the indicator of avoiding all blocks is at least
+\[
+ F=\prod_j U_j-\sum_j E_j\prod_{i\ne j}U_i
+\]
+by telescoping the difference of the two products. In the auxiliary
+average with independent uniform residues at these primes,
+$\Ex U_j\ge\prod_{\ell\in\mathcal L_j}(1-1/\ell)\ge1/3$ for large $d$,
+by the bound on $h_j$ and $\ell>v(d)$. Also
+$\Ex E_j\le h_j^{2j+3}/(2j+3)!$. Independence across blocks gives
+\[
+ \Ex F\ge 3^{-J}
+ \left(1-3\sum_{j\ge0}\frac{(4/5)^{2j+3}}{(2j+3)!}\right)
+ \ge \tfrac12\,3^{-J}.
+\]
+Expand $F$ into products of indicators, one for each chosen prime.
+Within each of its $J+1$ products of block polynomials each subset
+occurs at most once, with sign. The product of its primes is at most
+\[
+ z(d)^{\,1+\sum_{j\ge0}(2j+2)2^{-j}}=d^{9/10},
+\]
+since only one block can have an extra prime. Unique factorization
+therefore bounds the number of terms by $(J+1)d^{9/10}$. For each
+term the Chinese remainder theorem gives its auxiliary expectation
+times $d/(12 W(v(d)))$, with error at most two, when summed on the
+fixed class in $[d/4,d/3]$. The total error is $d^{9/10+o(1)}$,
+smaller than the main term $d^{1-o(1)}$.
+\end{proof}
+
+In particular $[T]$ is eligible for all large $Y$. For each
+$J(Y)\le d\le2K$ use the lemma to choose $a$ and set $b=d-a$,
+noting that $2K\le T$.
+
+Consider the following hypotheses with the same set $E$ throughout.
+\begin{enumerate}
+\item[(A)] For every sufficiently large integer $Y\notin E$ and every eligible
+$A\subseteq[T(Y)]$, one has $\mathcal R_Y(B_Y(A))$.
+\item[(B)] For every sufficiently large $x\in S$, set $Y=T(x)$.
+For every eligible $A\subseteq[T(Y)]$ there exists $t\in B_Y(A)$
+with $x+t\in S$.
+\end{enumerate}
+Neither hypothesis refers to how any path selects its terms. The
+tables range over ordinary sets of integers, with no membership
+requirement in $S$. In particular $B_Y([T])=S\cap I_Y$, since
+$h=t-q$ works in~\eqref{eq:anchor} for the full table.
+
+\begin{theorem}\label{thm:anchor}
+Under \textup{(A)} and \textup{(B)}, for every sufficiently large
+$M\in S$ the increasing seed $S\cap[1,M]$ continues forever.
+In fact the unfiltered certificates of Section~\ref{sec:certificates}
+satisfy $g(x)\le T(x)<x$ for every $x\in S$, $x\ge M$.
+Thus every step from such an $x$ after the seed has size at most $T(x)$.
+\end{theorem}
+\begin{proof}
+Choose $Y_0$ so that (A) holds and $[T]$ is eligible,
+$Y/4>2T$ and $3\le J(Y)\le K<2K\le T$ for every $Y\ge Y_0$.
+Take $M\in S$ large enough that for all integers $x\ge M$,
+condition (B) applies when $x\in S$, and
+\[
+ Y_0\le T(x)<x,\qquad J(x)\ge Y_0,\qquad J(T(x))\ge Y_0 .
+\]
+Induct on $x\in S$ from $M$, supposing $g(q)\le T(q)$ for
+$M\le q<x$ in $S$. Write $H=C\cap[1,x]$ for the unfiltered
+certificates. For every $Y_0\le D\le x$ and $A\subseteq H\cap[T(D)]$
+we have $B_D(A)\subseteq H$. Indeed if $t\in B_D(A)$ exceeds $M$,
+consider $q\in S\cap(t/2,t)$ with $q\ge M$. For $t-q\le T(D)$,
+\eqref{eq:anchor} supplies the shift in~\eqref{eq:forced}.
+For $t-q>T(D)$ use $g(q)\le T(q)\le T(D)$. This proves the
+inclusion, also immediate for $t\le M$.
+
+We prove $\mathcal R_D(H)$ by induction over $Y_0\le D\le x$ outside $E$.
+For $D\le M$, (A) applied to the full integer table at scale $D$
+gives pairs in $S\cap I_D$, all in the seed. For $D>M$ take
+$A=H\cap[T(D)]$. For each $J(D)\le d\le2K(D)$ outside $E$ we have
+$Y_0\le d\le T(D)<D$, so the induction hypothesis supplies
+the required representations in $H$. Both summands are at most
+$T(D)$, proving eligibility of $A$. By the inclusion
+just proved, every member of $B_D(A)$ lies in $H$. Now (A)
+gives $\mathcal R_D(H)$.
+
+Finally put $Y=T(x)$ and $A=H\cap[T(Y)]$. This table is eligible
+by what we just proved, since $[J(Y),2K(Y)]\subseteq[Y_0,x]$.
+Condition (B) supplies $t\in B_Y(A)$ with $x+t\in S$.
+Again $t\in H$, and $t\le3Y/4<x$. Hence $g(x)\le Y=T(x)$,
+closing the induction. Theorem~\ref{thm:cert} now applies.
+\end{proof}
+
+\subsection{An independent model with small divisors excluded}
+
+For each $n\ge1$ put $w(n)=(\log(n+2))^{1/10}$ and $W_n=W(w(n))$.
+Include $n$ in a random set $S$ independently with probability
+\[
+ p_n=\mathbf 1_{\gcd(6n+1,W_n)=1}
+ \min\left\{\tfrac12,\frac{3W_n}{\varphi(W_n)\log(n+2)}\right\}.
+\]
+The factor $W_n/\varphi(W_n)$ compensates for the residue filter.
+For large $n$ with $p_n>0$,
+\begin{equation}\label{eq:anchor-prob}
+ \frac{1}{\log n}\le p_n\ll \frac{1}{(\log n)^{9/10}}.
+\end{equation}
+Indeed the product of $\ell/(\ell-1)$ over the primes used is at most
+the product of $j/(j-1)$ over all $2\le j\le w(n)$.
+
+\begin{proposition}\label{prop:anchor-model}
+Almost surely this random set is unbounded and satisfies \textup{(A)}
+and \textup{(B)} with $E=\varnothing$, and indeed for every $E$ as in
+\eqref{eq:anchor-exceptions}. Consequently almost surely every sufficiently large
+complete initial segment of the set starts an infinite strict path.
+\end{proposition}
+\begin{proof}
+We work uniformly over deterministic tables $A$ at scale $Y$ for which
+\[
+ F_A=\{K\le d\le2K:\mathcal R_d(A)\text{ fails}\}
+ \quad\text{has size at most } K^{9/10}.
+\]
+This covers all eligible tables for every fixed $E$ at all sufficiently
+large scales, with the threshold allowed to depend on $E$.
+For $t\in I_Y$ with $p_t>0$, uniformly in both $t$ and $A$, we claim
+\begin{equation}\label{eq:anchor-cost}
+ \Prb(t\in B_Y(A))
+ \ge \exp\big(-C(\log Y)^{3/5}\big)=Y^{-o(1)} .
+\end{equation}
+Require $t\in S$ and $t-h\notin S$ for every
+$h\in([K]\setminus A)\cup F_A$. By independence and~\eqref{eq:anchor-prob}, this
+event has probability at least
+\[
+ \frac{1}{\log Y}
+ \exp\left(-C_1 K(\log Y)^{-9/10}\right).
+\]
+On this event~\eqref{eq:anchor} holds for $q\ge t-K$ by taking
+$h=t-q$, while no $q=t-d$ with $d\in F_A$ needs to be considered.
+All untested membership indicators retain their original independent laws.
+
+For $q=t-d$ with $K<d\le2K$, $d\notin F_A$, use $\mathcal R_d(A)$ with
+$c_\ell=t+6^{-1}\pmod\ell$. Each pair $d=a+b$ counted there
+provides a distinct possible point $r=t-a=q+b$. Since $a<d/2\le K$
+and $a\in A$, its indicator was untested. Also $p_r>0$, since
+$w(r)\le z(K)\le z(d)$ for large $Y$ and $6(t-a)+1$ avoids
+the indicated primes. For $2K<d\le T$ choose any
+$d_0\in[K,2K]\setminus F_A$ and use $\mathcal R_{d_0}(A)$
+with $c_\ell=-q-6^{-1}\pmod\ell$. Now take $r=q+a<t-K$,
+since $a<d_0/2\le K$. Discard the at most $K^{9/10}$ points
+with $t-r\in F_A$. The rest are distinct and untested, with $p_r>0$.
+Here $w(r)\le z(K)$ follows from $r\le Y$ and
+$K=\lfloor(\log Y)^{3/2}\rfloor$.
+
+In both cases there are at least $\tfrac12 K^{19/20}$ such points $r$, each
+with $q<r\le t$ and $r-q\in A$. Even requiring a point in $S$
+for every such $q$, regardless of whether $q\in S$, the conditional
+failure probability is at most
+\[
+ T\exp\left(-K^{19/20}/(2\log Y)\right)=o(1).
+\]
+This uses independence for each fixed $q$ and a union bound over $q$.
+It proves~\eqref{eq:anchor-cost}.
+
+To prove (A), prescribe the residues $c_\ell$ in
+$\mathcal R_Y(B_Y(A))$. For each $5\le\ell\le z(Y)$ prime,
+exclude from $t\bmod\ell$ the prescribed residue. For $\ell\le v(Y)$
+also exclude the roots of $6t+1$ and $6(Y-t)+1$. Since
+$w(t),w(Y-t)\le v(Y)$, Lemma~\ref{lem:anchor-sieve} gives
+$Y^{1-o(1)}$ integers $t\in[Y/4,Y/3]$ with
+$p_t p_{Y-t}>0$ satisfying the prescriptions. Keep a subset with
+spacing at least $T+1$, losing a factor at most $T+1$ by greedy
+selection in increasing order. For all remaining pairs $(t,Y-t)$
+the windows of length $T+1$ ending at their coordinates are mutually
+disjoint. By~\eqref{eq:anchor-cost} the number of pairs of anchors
+is a sum of independent indicators of mean in total at least
+$Y^{1-o(1)}$. A Chernoff bound gives probability at most
+$\exp(-Y^{49/50})$ of fewer than $Y^{19/20}$ such pairs for large $Y$.
+There are at most $2^T$ tables and
+$W(z(Y))\le\exp(O(Y^{1/10}\log Y))$ residue prescriptions.
+The product of these counts with the failure bound is summable in $Y$.
+The first Borel--Cantelli lemma proves (A) even without excluding any
+scales for the tables under consideration and, using the full table,
+also unboundedness.
+
+For (B) fix an arbitrary large integer $x$ and set $Y=T(x)$.
+For $t\in[Y/4,Y/3]$ one has $w(t)\le v(Y)$ and
+$w(x+t)\sim Y^{1/40}\le z(Y)$ for large $x$.
+Exclude the root of $6t+1$ for primes from $5$ through $v(Y)$ and
+the root of $6(x+t)+1$ for primes from $5$ through $z(Y)$.
+Lemma~\ref{lem:anchor-sieve} and the same spacing argument as above
+give $Y^{1-o(1)}$ values of $t$ with
+$p_t p_{x+t}>0$. The indicators of $t\in B_Y(A)$ and $x+t\in S$
+use disjoint coordinates, also disjoint across these trials.
+By~\eqref{eq:anchor-prob} and~\eqref{eq:anchor-cost}, the expected
+number of successes is at least $Y^{3/4-o(1)}$, since
+$\log(x+t)\sim Y^{1/4}$. The probability of none is at most
+$\exp(-Y^{7/10})$ for large $x$. Even after multiplication by
+$2^{T(Y)}$ this is summable over $x$, since $Y\sim(\log x)^4$.
+Borel--Cantelli proves (B) and Theorem~\ref{thm:anchor} applies.
+\end{proof}
+
+\paragraph{What remains for the primes.}
+The progression removes the obstructions at $2$ and $3$. At each
+larger prime the two target forms and a possible forbidden residue
+exclude at most three classes. The avoidance requirement in
+\eqref{eq:robust-pairs} also prevents the intermediate points in the
+window argument from all being eliminated by a few divisors.
+For a representation at scale $d$ we can avoid all prime divisors
+through $d^{1/10}$ of the relevant form $6(t-a)+1$ or $6(q+a)+1$.
+Each larger prime eliminates at most $1+d^{9/10}$ of the remaining
+$d^{19/20}$ possibilities, since $1\le a\le d$.
+For the genuine primes, even (A) for the full
+integer table asks for many representations of $6Y+2$ by two primes
+congruent to $1\bmod6$ outside the exceptional set of scales.
+Condition (B) has no such exceptions. For the full table it asks for a
+prime pair of difference $6x$ with its smaller prime of size
+$O((\log x)^4)$. Thus it also bounds the gap to the next prime
+in the progression $1\bmod6$ by $O((\log x)^4)$ at every
+sufficiently large prime $6x+1$. The restrictions to anchors add further demands.
+The independent model supplies no bounds for the effect of larger
+divisors or for the joint primality and compositeness tests in
+overlapping windows of the actual primes.
+
+\paragraph{Finite diagnostics.}
+For the prefix $H$ of the actual $(7,13)$ path through
+$N=20\,000\,000$ in normalized coordinates, \texttt{measure.cpp}
+finds that the only step from $x\ge3$ exceeding $T(x)$ up to $N$
+is $3\mapsto5$, of size $T(3)+1$. The last step across the cutoff
+is $19\,999\,983\mapsto20\,000\,001$. Applying Lemma~\ref{lem:anchor}
+through that next point leaves all the tables below unchanged.
+At $Y=N$ and $A=H\cap[T(Y)]$ there are $1\,114\,275$ anchors, all
+in $H$, forming $58\,640$ pairs of sum $Y$ before residue restrictions.
+For each of the $1\,639\,577$ values $x\in S\cap[N/2,N]$, at
+$Y=T(x)$ the number of $t\in B_Y(H\cap[T(Y)])$ with $x+t\in S$
+is at least $740$. These tests use just one table at each scale.
+In fact $2K(Y)\le136$ here, where even the number of unrestricted
+positive pairs with sum $d\le136$ falls below $d^{19/20}$.
+The asymptotic eligibility requirement is beyond this experiment.

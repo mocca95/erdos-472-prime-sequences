@@ -1,0 +1,160 @@
+\section{A recursion using smaller shifts}
+\label{sec:certificates}
+For primes in the progression $1\bmod6$ work with
+\[
+ S=\{x\ge1:6x+1\text{ is prime}\}.
+\]
+All terms stay in the progression. A step from $x$ takes the
+smallest earlier $h<x$ with $x+h\in S$, then moves to $x+h$.
+The recursion and Theorem~\ref{thm:cert} apply to any unbounded
+$S\subseteq\mathbb N_{>0}$.
+
+\subsection{Two sets determined without running the orbit}
+
+Fix $M\in S$. Construct $C\subseteq U\subseteq S$ as follows.
+Through $M$, take both sets equal to $S$. Above $M$, consider two
+versions of the test for $t\in S$.
+\begin{itemize}
+\item In the unfiltered version put $U=S$.
+\item In the filtered version put $t\in U$ if and only if there exists
+$q\in S$ with $q\ge M$, $t/2<q<t$, such that $h=t-q\in U$ and
+\[
+ q+c\notin S\qquad(c\in C,\ 1\le c<h).
+\]
+Here $q$ need not be in $U$.
+\end{itemize}
+In either version put $t\in C$ if and only if $t\in U$ and
+\begin{equation}\label{eq:forced}
+ \text{each }q\in U\cap(t/2,t),\ q\ge M,\ \text{has some }
+ c\in C,\quad 1\le c\le t-q,\quad q+c\in S .
+\end{equation}
+All the shift queries concern arguments below $t/2$. A query for
+$U(q)$ with $q>t/2$ itself uses only shifts below $q/2$. Thus the
+dependency depth is $O(\log t)$, counting membership in $S$ as input.
+The tests involve no next-term map or bound on the size of the
+actual gaps beyond strictness.
+
+\begin{theorem}\label{thm:cert}
+For $x\in U$, $x\ge M$, put
+\[
+ g(x)=\min\big(\{c\in C:c<x,\ x+c\in S\}\cup\{x\}\big).
+\]
+Suppose a seed ending at $x$ has set of terms $H$ with
+\begin{equation}\label{eq:sandwich}
+ C\cap[1,x]\subseteq H\subseteq U\cap[1,x].
+\end{equation}
+Every successful step preserves~\eqref{eq:sandwich} at its new endpoint.
+If $g(x)<x$, the step exists and has size at most $g(x)$.
+Consequently any of the following conditions suffices for an
+infinite path.
+\begin{enumerate}
+\item For every $x\in U$ with $x\ge M$ we have $g(x)<x$.
+Then the complete seed through $M$ continues forever.
+\item The set $U$ is unbounded and $g(x)<x$ for every sufficiently
+large $x\in U$. Then every sufficiently late seed
+satisfying~\eqref{eq:sandwich} continues forever.
+\item Every sufficiently large integer $x$ has $C\cap(x,2x)\ne\varnothing$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+A successful step $x\mapsto t=x+h$ has $h\in H\subseteq U$.
+Since $h<x$ and all $c\in C$ below $h$ are in the history,
+minimality gives the upper test for $t$ with $q=x$. If it skipped
+some $v\in C$, $x<v<t<2x$ would allow us to use~\eqref{eq:forced}
+at $v$ with $q=x$. The resulting $c\le v-x<h$ contradicts the
+winner. This proves preservation. A witness $g(x)<x$ is already
+in the history. Induction gives the first two claims, taking for
+example $(C\cap[1,x])\cup\{x\}$ in the second. For the third, any
+$t\in C\cap(x,2x)$ with $x\in U$ large gives $g(x)<x$ by
+\eqref{eq:forced}, and $U$ is unbounded.
+\end{proof}
+
+The last condition can fail even in a set supporting an infinite path.
+For $S=\{2,3,4,\ldots\}$, $M=3$, the seed $2,3$ continues by adding
+$2$ forever. In the unfiltered test $q=t-1$ excludes every $t>3$
+from $C$. With the filter, $U=\{2,3\}\cup[5,\infty)$ on the integers,
+by using $h=2$, and the same obstruction applies for $t\ge6$.
+In particular the second condition is more flexible than the third.
+
+\subsection{What can be proved for the filtered set of prime coordinates}
+
+\begin{corollary}\label{cor:isolated}
+For the genuine $S$, there exist constants $\delta>0$ and $k$ such
+that for each sufficiently large fixed $M\in S$ and every sufficiently
+large $X$ there are $\gg X/(\log X)^k$ elements $x\in U\cap(X,2X)$
+with $S\cap(x,x+\delta\log X]=\varnothing$.
+In particular the filtered set $U$ is unbounded.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:clusters} with $L=1$ at scale $6X$, and take
+$M\ge(\max D-1)/6$. For each pair let
+$q=(p_0-1)/6$ and $x=(p_1-1)/6$. Then $X<x<2X$, $q\ge M$ and
+$q>x/2$ for large $X$. The shift $h=x-q$ belongs to $S$ through
+$M$, hence to $U$. Consecutiveness excludes any smaller competitor,
+so $x\in U$. The final empty interval gives the assertion with
+$\delta=\gamma/6$. Distinct pairs give distinct endpoints.
+\end{proof}
+
+Thus one condition in part 2 of Theorem~\ref{thm:cert} is automatic
+for large $M$. The other still requires a genuine prime
+$6(x+c)+1$ for some $c\in C$ strictly below $x$ at every late
+$x\in U$. The corollary shows why even after filtering one cannot
+restrict the witnesses to $o(\log x)$.
+
+\subsection{A finite result for many seeds}
+
+With $M=2$ take the unfiltered version and set $N=20\,000\,000$.
+Two implementations give the following finite assertion.
+\begin{proposition}[Computer-assisted]\label{prop:finite}
+For every $x\in S\cap[2,N]$ we have $g(x)<x$ and $g(x)\le173$.
+The maximum is attained first at $x=9\,269\,593$.
+Let $D_0=C\cap[1,173]$, which has $75$ members.
+Every seed in $S$ ending at $2\le x\le N$ containing
+$D_0\cap[1,x]$ crosses $N$. In particular the $2^{1\,780\,799}$
+such seeds ending at $x=9\,999\,997$ take between $1\,178\,912$
+and $1\,180\,421$ steps, inclusive, to first exceed $N$.
+Both extrema occur.
+\end{proposition}
+\begin{proof}
+For the computation, $q\in S$, $q\ge2$, precludes membership
+in $C$ precisely on the open interval $(q,q+g(q))$ in its role
+as a predecessor. This includes the convention $g(q)=q$ if no
+witness exists. Hence a sweep needs only the greatest right
+endpoint so far. The program \texttt{certificates.cpp} generates
+$S$ through $2N$ by crossing off indices starting at $(p^2-1)/6$
+with stride $p$ for $p\ge5$ coprime to $6$, $p^2\le12N+1$.
+It builds $C$ in order and tests each row against its available
+prefix. Independently, \texttt{covercheck.c} uses an odd-integer
+Eratosthenes sieve through $6(N+512)+1$ and the literal definition
+\eqref{eq:forced} through $512$. It checks that this prefix
+supplies a strict shift for every row, and verifies the prefix
+against the interval sweep. Both find $3\,420\,451$ rows,
+$2\,285\,149$ members of $C$ through $N$, and the same maximum.
+The full list $D_0$ is in \texttt{covercheck.txt}.
+
+The proof of Theorem~\ref{thm:cert} applies with the lower inclusion
+restricted to $D_0$, since the witness for a skipped $v\in D_0$
+is smaller than $v$. All witnesses needed for the guarantee lie in $D_0$ until crossing
+$N$, although an optional shift can win. The bound $173$ is sharp for initial segments of $C$. With
+$D_0\setminus\{173\}$ followed by $9\,269\,593$ the seed stops at once.
+
+At the specified endpoint $S$ has $1\,780\,875$ members through
+that point. The endpoint and $75$ offsets are mandatory.
+Of the other elements only the nine
+\[
+ 51,\ 81,\ 87,\ 95,\ 100,\ 135,\ 142,\ 151,\ 165
+\]
+below $173$ can affect a winner before crossing. The first program
+computes the first mandatory success and all smaller optional successes
+for each row, then follows the $512$ choices. The second partitions
+the family at each first undecided successful shift, keeping the
+choice for subsequent rows. Both give the stated extrema. In the
+order displayed, selecting none or selecting precisely the first
+six gives the minimum or maximum, respectively.
+\end{proof}
+
+For the original seed $(7,13)$ the actual history through $N$ has
+$2\,482\,563$ members, the last prime being $119\,999\,899$.
+The filtered test gives $2\,417\,883$ members of $C$ and
+$2\,785\,255$ of $U$ in this range. These counts give no bounds on
+the first possible failure above $N$.

@@ -1,0 +1,120 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{135364}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Tony Montero Canete},pdftitle={Can a greedy sequence of primes continue forever?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-9mm}\color{ink}\bfseries Can a greedy sequence of primes continue forever?\\[2mm]
+\large Fixed histories and criteria for Erd\H os problem \#472}
+\author{Tony Montero Canete}
+\date{23 December 2026 \quad $\cdot$ \quad Research note for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $L$ we construct a common finite history of primes for which
+varying the final seed prime realizes each lifetime $0,\ldots,L$
+infinitely often. We give sufficient conditions for infinite survival
+using two recursively defined sets of shifts. For $2^{1\,780\,799}$
+seeds ending at the same prime, a finite certificate gives over a
+million greedy steps. We exclude uniformly recurrent instructions
+from finite lists of fixed indices and lags. Two random models with
+local divisibility restrictions admit infinite survival. For fixed
+seed length, the number of successful partners is $o(q_n/\log^2 q_n)$
+on almost all rows of any long prime path.
+We can delete $o(X/\log^2 X)$ primes through $X$ and make all seeds
+terminate, while preserving pair counts to that precision uniformly
+in every difference up to $X$. Two sets matching fixed constellation
+counts within $O(\log^2 X)$ also give opposite answers. Existence for the primes remains unresolved.
+\end{abstract}
+
+\section{The question}
+Given an increasing seed of primes $q_1<\cdots<q_m$, $m\ge1$,
+continue for $n\ge m$ by
+\[
+ q_{n+1}=\min\{q_n+q_i-1:1\le i<n,\ q_n+q_i-1\text{ is prime}\}.
+\]
+The process stops if this set is empty. The lifetime is the number
+of terms appended. Ulam asks whether any finite seed has infinite
+lifetime. The source singles out $(3,5)$ \cite[p.~94]{EG}.
+We follow the strict inequality there and the stage convention
+of \cite{FC}. A successful step is unchanged if one also allows
+$i=n$ since that candidate is larger. Termination can differ.
+
+In earlier work \cite{Previous}, a uniformly chosen seed among
+$m$-subsets of primes through $X$ had probability $o(1)$ of
+infinite survival for $m$ bounded by any fixed power of $\log X$.
+This leaves exceptional seeds open. A reason to study seeds entirely
+$1\bmod6$ is that they stay there. In contrast, without $3$ in the
+seed, a current prime $2\bmod3$ can only use partners $1\bmod3$
+once the candidate exceeds $3$. It then stays $2\bmod3$, with a
+fixed finite supply of shifts. Bounded jumps cannot cross arbitrarily
+long blocks of composite numbers.
+
+Theorem~\ref{thm:clusters} varies only the last prime once the common
+history has been chosen. For prior results on finite survival see
+\cite{Day,Syn}. Section~\ref{sec:certificates} studies fixed seeds.
+It separates a sufficient condition into a size question and a
+representation question, and proves unboundedness of the upper set
+for sufficiently large starting thresholds. Section~\ref{sec:472recurrence}
+gives obstructions for prime paths, allowing nongreedy choices.
+Sections~\ref{sec:anchors} and~\ref{sec:wheel} prove different
+survival statements in random sets. The first takes a sufficiently
+long complete seed, the second fixes $(7,13)$ in advance.
+Section~\ref{sec:comparison} proves the row bound
+(Theorem~\ref{thm:scarce}) and a limitation of arguments based only
+on counts of prime patterns (Corollary~\ref{cor:sparse}). All logarithms are natural.
+Symbols local to a section, such as sieve moduli, are reset there.
+
+\input{clusters}
+\input{certificates}
+\input{recurrence}
+\input{anchors}
+\input{wheel}
+\input{comparison}
+
+\paragraph{Scope and provenance.}
+Neither survival in independent random sets nor matching statistics
+of bounded patterns establishes survival in the primes. In particular
+the criteria above remain unproved there, and the behavior of $(3,5)$
+is undecided. The arguments and code were developed using OpenAI
+Codex (GPT-6), including internal adversarial checks. No external
+mathematical verification or claim of priority is implied.
+
+\begin{thebibliography}{9}
+\bibitem{Previous} T. Montero Canete,
+\href{https://github.com/mocca95/erdos-472-prime-sequences/blob/6f2a8b6e88ffc2406b82e1dba97b8984829d3807/output/pdf/ulam.pdf}{Long but finite greedy prime sequences},
+research note, 23 December 2026.
+\bibitem{Maynard} J. Maynard,
+\href{https://arxiv.org/abs/1405.2593}{Dense clusters of primes in subsets},
+\emph{Compos. Math.} \textbf{152} (2016), 1517--1554.
+References to equation numbers are to the arXiv version.
+\bibitem{Bienvenu} P.-Y. Bienvenu,
+\href{https://doi.org/10.4064/aa8600-10-2016}{A higher-dimensional
+Siegel--Walfisz theorem}, \emph{Acta Arith.} \textbf{179} (2017), 79--100.
+See also \href{https://arxiv.org/abs/1607.06625}{arXiv:1607.06625},
+Theorem 1.3.
+\bibitem{EG} P. Erd\H os and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=90}{Old
+and new problems and results in combinatorial number theory},
+Monographies de L'Enseignement Math\'ematique \textbf{28} (1980), p.~94.
+\bibitem{FC} T. Bloom, \href{https://www.erdosproblems.com/472}{Erd\H os
+problem 472}. See also Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/11aee8a777e9185b69223013700ab043598140f5/FormalConjectures/ErdosProblems/472.lean}{Formal Conjectures, problem 472}, strict and inclusive versions.
+\bibitem{Day} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/report/472}{Working report on problem 472},
+28 July 2026.
+\bibitem{Syn} Syn,
+\href{https://maths.syn.gl/research-brief.html}{Technical research brief on
+Erd\H os problem 472}, 16 July 2026.
+\end{thebibliography}
+\end{document}

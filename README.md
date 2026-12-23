@@ -2,14 +2,40 @@
 
 **Tony Montero Canete · 23 December 2026 · Partial result for Erdős problem 472**
 
-[Read the paper (PDF)](output/pdf/ulam.pdf) · [Main source](ulam.tex) · [Sieve arguments](bounds.tex) · [Research log in Spanish](RESEARCH.md)
+[First paper (PDF)](output/pdf/ulam.pdf) · [First paper source](ulam.tex) · [Sieve arguments](bounds.tex) · [Research log in Spanish](RESEARCH.md)
 
 Given a finite increasing seed of primes, append the least prime of the form
 $q_n+q_i-1$ with $1\le i<n$, stopping if none exists.
 [Ulam's question](https://erdosproblemaday.com/problem/472) asks whether
 any seed continues forever. This question remains open.
 
-## What the paper proves
+## Second paper · Fixed histories and criteria for infinite survival
+
+[Second paper (PDF)](output/pdf/continuation.pdf) · [LaTeX source](continuation.tex) · [Research log](RESEARCH.md)
+
+The second paper gives a uniform obstruction to arguments based on counts
+of prime pairs. One can delete $o(X/(\log X)^2)$ primes up to $X$ and
+make every finite seed terminate. The pair count with smaller member
+up to $X$ changes by $o(X/(\log X)^2)$ uniformly for **every** difference
+$1\le h\le X$. This result concerns a modified set. The existence question
+for the full set of primes remains open.
+
+* [Exact lifetimes](clusters.tex) from a common history, [certified
+  shifts](certificates.tex) and [recurrence restrictions](recurrence.tex).
+* [A conditional criterion](anchors.tex) and [a second random
+  model](wheel.tex). These models assume independence.
+* [The bound for individual histories](scarcity.tex) and [the comparison
+  constructions](comparison.tex).
+* [C++ certificates](certificates.cpp) and [independent C checker](covercheck.c)
+  for Proposition 4. [Finite diagnostics](measure.cpp) and
+  [exhaustive small examples](smallcheck.py) test the other constructions.
+
+Use `make check-local` for the four comparisons with stored output and
+`make continuation` for the second paper. The numerical diagnostics
+use natural logarithms in the platform's long double arithmetic.
+The finite assertion in Proposition 4 uses integer operations.
+
+## What the first paper proves
 
 Choose a uniform subset of $m$ primes up to $X$ and sort it. Write $L$ for
 the number of successful extensions. For every fixed $B>0$, throughout
