@@ -1,0 +1,466 @@
+\section{A reduction using only translates in the same direction}
+\label{sec:positive4}
+
+\begin{theorem}\label{thm:positive4}
+Assume~\eqref{eq:ap4-plain} in case 1 of Theorem~\ref{thm:ap4}.
+With $S=\{h\ge1:6h+1\text{ is prime}\}$, every sufficiently large
+$M\in S$ gives an infinite strict path from the complete seed
+$S\cap[1,M]$ in normalized coordinates. Every step from $x\ge M$
+on that path has size at most $T(x)=\lfloor\exp((\log x)^{0.005})\rfloor$.
+\end{theorem}
+
+Only simultaneous prime counts for positive-slope translates in an
+ordinary interval occur in this hypothesis. The conclusion was
+obtained in \cite[Theorem 1]{Third} under estimates also involving
+reflected forms and progressions. Here we replace the estimates
+for sums of primes by an almost-all assertion for sums of two
+\emph{visited} points. Which sums are exceptional can depend on the
+target residues. The proof uses that freedom. The hypothesis on
+translates remains very strong and unproved.
+
+\subsection{Local counts with a weight}
+
+Throughout this section, assume the hypothesis of
+Theorem~\ref{thm:positive4} and put
+\[
+ L=\log Y,\quad K=K(Y)=\lfloor L^{1.01}\rfloor,\quad
+ U=U(Y)=\exp(L^{0.03}),\quad w=L^{0.02},\quad
+ I^*_Y=[Y/8,2Y].
+\]
+The following convention is used for integer coordinates $s$.
+Write $P(s)=6s+1$, and put
+\[
+ b_u=\prod_{p\le u}(1-1/p)^{-1},\qquad
+ \lambda_s=b_U/\log P(s),\qquad
+ W(u)=\prod_{5\le p\le u}p .
+\]
+An argument $s=n+h$ of a prime test is called available if
+$P(n+h)$ is nonzero modulo every prime through $U$. Its indicator
+is $g(s)$. The same notation is used in a residue model in which
+the residues of $n$ are independent and uniform at each prime,
+independent of a real variable $n$ integrated over an interval.
+In this model each available site passes a final independent test
+of probability $\lambda_s$. Each unavailable site fails.
+
+A list of missing sites $D(n)\subseteq[1,2K]$ may be prescribed
+separately for every class of $n$ modulo $W(w)$. Define a weight
+on integers $n\in I^*_Y$ by
+\begin{equation}\label{eq:f4}
+ f(n)=\frac{\ind_{n\in S}}{\lambda_n}
+   \prod_{d\in D(n)}
+   \frac{\ind_{n-d\notin S}}{1-\lambda_{n-d}g(n-d)} .
+\end{equation}
+Thus the conditional mean of its model version, given the residues
+and real variable, is exactly $g(n)$. This correction for missing
+sites is important because the unweighted probability may be very
+small and depends on the residues.
+
+\begin{lemma}\label{lem:transfer4}
+Let $J$ be a subinterval of $I^*_Y$. Use at most two required prime
+sites and at most $6K$ distinct required nonprime sites $s=n+h$,
+all disjoint, with $Y/10\le s\le3Y$ throughout $J$. One required
+prime site may instead be larger, with $P(s)\le\exp(L^{201})$
+and $s\ge Y/10$. The nonprime shifts must lie in the
+union of at most two intervals each of length $T(2Y)$. The lists
+can depend on $n\bmod W(w)$.
+In each class consider the indicator of all these tests, times
+any product of the following weights:
+\begin{itemize}
+\item the inverse $\lambda_s^{-1}$ for required prime sites and
+$(1-\lambda_s g(s))^{-1}$ for required nonprime sites, each
+with multiplicity at most two,
+\item a factor in $[0,1]$ depending just on the class modulo $W(w)$,
+\item avoidance of at most four specified classes in total per prime
+$5\le p\le U$, with the choices allowed to depend on $n\bmod W(w)$.
+\end{itemize}
+Let $A$ be the sum over the integers of $J$, and $A_0$ the integral
+over $J$ of the corresponding expectation in the residue model.
+Then uniformly
+\[
+ |A-A_0|\ll A_0 e^{-L^{0.028}}+Y e^{-L^{0.05}} .
+\]
+\end{lemma}
+
+\begin{proof}
+We first transfer to the same model with residues through
+$z=\exp(L^{0.12})$ and independent final probabilities
+$b_z/\log P(s)$. In the weights keep the original $g$ and
+$\lambda$ throughout. All weights together are at most
+$\exp(O(L^{0.04}))$ since $\lambda_s\ll L^{-0.97}$ on nonprime
+sites. We claim an absolute error $O(Y e^{-L^{0.05}})$ at this step.
+
+Fix the class modulo $W(w)$. Expand every inverse nonprime weight
+in the form $1+c_s g(s)$ with $0\le c_s\ll L^{-0.97}$, allowing
+the square in the coefficient. Truncate after
+$r=\lfloor L^{0.054}\rfloor$ selected sites. The discarded part
+is at most $\sum_{j>r}(C L^{0.04})^j/j!\le e^{-L^{0.053}}$.
+Each remaining term requires at most $r$ additional availability
+conditions, each just one more avoided class per prime. The sum
+of the positive coefficients, including the inverse prime weights,
+is bounded by $\exp(O(L^{0.04}))$. They depend on the real
+variable. Over an interval of length at most $2Y$ the sum of
+their individual suprema and total variations is also bounded by
+$\exp(O(L^{0.04}))$: all nonconstant factors are monotone, and
+the sum of product bounds incurs at most $O(r+1)$ for variation.
+
+Use consecutive Bonferroni truncations near $r$ for the event
+that no nonprime site succeeds. For each resulting prime tuple,
+including at most $r+3$ forms, expand the avoidance conditions at
+$w<p\le U$ by two consecutive Bonferroni truncations near
+$R=\lfloor L^{0.065}\rfloor$, grouping by prime. Bound each prime tuple
+from above and below this way before combining terms with opposite
+signs in the nonprime expansion. At $p\le w$
+the prescribed class has already fixed the answer. Each resulting
+progression has squarefree modulus at most
+\[
+ W(w)U^{R+2}\le\exp(O(L^{0.095})).
+\]
+There are at most $\exp(O(L^{0.095}))$ terms from this last
+expansion, even counting the choices of forbidden classes.
+
+Apply Theorem~\ref{thm:ap4} on subintervals to integrate the
+coefficients by partial summation. To justify the interval version,
+cut into pieces of length at most $Y/100$, representing a piece of
+length $H$ up to $O(1)$ at the endpoints by an integer translate
+of $[Y'/4,Y'/3]$ with integral $Y'=12H+O(1)$. For $H\ge Y^{0.9}$
+all the size, order and modulus bounds hold at this scale, since
+$\log Y'\ge(0.9-o(1))L$. Shorter pieces cost $O(Y^{0.9})$ in
+the counts and $Y^{0.9+o(1)}$ in the main terms. Indeed the
+singular series is at most $\exp(O((r+3)\log L))$ by the same
+product bound as in Theorem~\ref{thm:ap4}, including primes
+dividing the modulus. For an empty tuple use ordinary interval
+counting. After summation over all terms and initial classes the
+total error here is $\ll Y e^{-L^{0.2}}$.
+
+In the main term for any such tuple the factors above $z$ equal
+$1+O(e^{-L^{0.11}})$ in product. All moduli use smaller primes.
+Any collision of roots divides a nonzero shift difference, so
+there are $O((r+3)^2 L^{201})$ possible collision primes.
+Other primes have logarithmic error $O((r+3)^2/p^2)$.
+The total cost of this replacement is negligible even after
+the expansions. The remaining factors with the inverse modulus
+and the integral now give precisely the residue model through $z$
+with the expanded restrictions.
+
+For fixed requested successes, conditional on their residue survival
+in this model and on the initial class, the hit events in the
+avoidance expansion are independent across $w<p\le U$. They have
+total mean $O((r+4)\log L)$, by treating $p\le 2(r+3)$ trivially
+and using at most $2(r+4)/p$ thereafter. Zero-probability conditions
+can be omitted. The gap between truncations is therefore at most
+$(O((r+4)\log L))^R/R!\le e^{-L^{0.064}}$. This absorbs the
+$\exp(O(r\log L))$ choices of sites and the weights.
+
+Finally the model probability that $j\sim r$ particular nonprime
+sites all succeed, even dropping the other tests and conditional
+on the initial class, is at most $(C\log L/L)^j$. Through $L^{220}$
+use only the normalizing factors and Mertens' estimate. Above this
+bound the collision primes contribute $o(1)$ to the logarithm,
+and other local factors are at most one. Hence the final
+Bonferroni gap before the coefficient bound is at most
+\[
+ \binom{6K}{j}(C\log L/L)^j\le e^{-L^{0.053}} .
+\]
+These estimates prove the absolute error claim.
+
+It remains to pass from $z$ to $U$ with a \emph{relative} error.
+For one prime $U<p\le z$, replace a common residue test by
+independent tests for the sites, each removing a site with
+probability $1/p$. Hold all other residues and removals fixed,
+averaging the final independent tests. If any mandatory site
+is already eliminated both probabilities vanish. Otherwise
+divide by the probability with this prime ignored. A mandatory
+removal gives factor zero, while a removal of a surviving nonprime
+site gives $1+\Delta_s$, with $0\le\Delta_s\ll L^{-0.88}$.
+If the roots are distinct, the common-residue mean is
+$1-j_0/p+\sum_s\Delta_s/p$ for $j_0\le2$ mandatory sites.
+The independent mean is $(1-1/p)^{j_0}\prod_s(1+\Delta_s/p)$.
+Their ratio is $1+O(K^2/p^2)$. At a collision prime, a single residue
+removes at most two nonprime sites since $T(2Y)<U$. Both means
+are then $1+O(K/p)$ by the union bound. There are at most
+$O(K^2 L^{201})$ collision primes. Multiplying these uniform
+comparisons, valid also after inserting the original nonnegative
+weights and averaging over the other randomness, gives relative
+error $O(e^{-L^{0.029}})$. Independent removals reduce each
+final probability to $b_U/\log P(s)$, as desired.
+\end{proof}
+
+\subsection{Sums from differences}
+
+A restriction $b$ below is the indicator of avoiding an arbitrary
+fixed set of at most one class at each prime $5\le p\le U$.
+Intervals in sums are intersected with the integers. Extend
+functions on finite intervals by zero elsewhere.
+
+\begin{lemma}\label{lem:dispersion4}
+Let $H\subseteq S$ and suppose for some choice of $D$ that
+\begin{equation}\label{eq:loss4}
+ \sum_{n\in I^*_Y\setminus H} f(n)\le Y L^{-10}.
+\end{equation}
+For each restriction $b$, put $A=H\cap[Y/8,Y/4]\cap\{b=1\}$
+and $B=H\cap[3Y/4,2Y]$. Then
+\begin{enumerate}
+\item $|A|\ge Y e^{-L^{0.013}}$,
+\item except for at most $Y e^{-L^{0.024}}$ integers $d\in[Y,2Y]$,
+there are at least $Y e^{-L^{0.015}}$ pairs
+$(u,v)\in A\times B$ with $u+v=d$.
+\end{enumerate}
+The exceptional set may depend on $b$.
+\end{lemma}
+
+\begin{proof}
+First, uniformly in the lists,
+\begin{equation}\label{eq:second4}
+ \sum_{I^*_Y} f^2 \ll Y\exp(L^{0.012}).
+\end{equation}
+Apply Lemma~\ref{lem:transfer4} with squared inverse weights.
+Conditional on the residues, the model second moment is at most
+$CL(1+C L^{-0.97})^V$, where $V$ counts available sites among
+$n-1,\ldots,n-2K$, regardless of the list. For $j\le r$ the
+probability of availability of $j$ specified sites is at most
+$(C\log L/L^{0.03})^j$. Indeed above $L^{220}$ their roots
+are distinct, so the probability is bounded by the product of
+the individual probabilities there. Use Mertens' estimate and
+ignore the smaller primes. Here $r=\lfloor L^{0.054}\rfloor$.
+Thus the expected binomial expansion through $r$ is bounded by
+$\exp(O(L^{0.01}\log L))$, and the remaining tail is $o(1)$
+even for $V=2K$. This proves~\eqref{eq:second4}.
+
+Write $J\subseteq I^*_Y$ for any interval. With $\nu_p$ the
+number of classes excluded jointly by $g$ and $b$ at $p$,
+Lemma~\ref{lem:transfer4} gives
+\[
+ \sum_J fb=|J|\prod_{5\le p\le U}(1-\nu_p/p)
+      +O(Y e^{-L^{0.027}}).
+\]
+Here $|J|$ denotes length. The product is $\gg L^{-0.06}$.
+Part 1 follows from~\eqref{eq:loss4},~\eqref{eq:second4} and
+Cauchy--Schwarz.
+
+For $F=(f-g)b\ind_J$ and $h>2K$, we have
+\[
+ \left|\sum_n F(n)F(n+h)\right|\ll Y e^{-L^{0.027}} .
+\]
+Indeed the two lists of tested sites are disjoint. In each of the
+four expanded terms Lemma~\ref{lem:transfer4} applies over
+$J\cap(J-h)$, with at most four avoided classes per prime.
+The lists for $n+h$ are determined by $n\bmod W(w)$. In the model
+the conditional means of $f$ are $g$, and the final tests at the
+two groups are conditionally independent, so the main terms agree
+and are each at most $2Y$. For smaller shifts and zero use
+\eqref{eq:second4}. Expanding the Fourier square and grouping by
+difference yields, for $\widehat F(\theta)=\sum_n F(n)e^{2\pi i n\theta}$,
+\[
+ \|\widehat F\|_\infty\ll Y e^{-L^{0.026}} .
+\]
+
+Let $f_1=fb\ind_{[Y/8,Y/4]}$, $f_2=f\ind_{[3Y/4,2Y]}$ and
+define $g_i$ analogously. For $Y\le d\le2Y$ we have
+\[
+ (g_1*g_2)(d)\gg Y L^{-0.09}.
+\]
+In fact $d-u$ belongs to the second interval for every $u$ in
+the first. At most three classes per prime are excluded in $u$,
+so this follows by Lemma~\ref{lem:transfer4} with no prime or
+nonprime tests and Mertens' estimate. For $0\le a\le f_i+g_i$,
+Parseval and the Fourier bound show
+\[
+ \|a*(f_j-g_j)\|_2\ll Y^{3/2}e^{-L^{0.025}}\quad(j=1,2).
+\]
+Remove from $f_i$ the part $a_i$ outside $H$ or with
+$f>\exp(L^{0.013})$. Then $\|a_i\|_1\le 2Y L^{-10}$
+by~\eqref{eq:loss4} and~\eqref{eq:second4}. The convolution
+of the retained parts is bounded below by
+$f_1*f_2-a_1*f_2-f_1*a_2$. Up to errors with the preceding
+$\ell^2$ bound, this equals $g_1*g_2-a_1*g_2-g_1*a_2$,
+and each subtracted term is bounded by $2Y L^{-10}$.
+By Chebyshev's inequality, outside at most $Y e^{-L^{0.024}}$
+exceptions the retained convolution is $\gg Y L^{-0.09}$.
+Each pair contributes at most $\exp(2L^{0.013})$. This proves part 2.
+\end{proof}
+
+\subsection{Choosing the lists}
+
+Fix $H\subseteq S$. For every sufficiently large scale $Y$ define
+\[
+ N=K(Y),\quad \ell=\log N,\quad v=U(N),\quad
+ R=\lfloor\exp(\ell^{50})\rfloor .
+\]
+Thus $v<w<U(R)$, $N=o(R)$ and $3R<T(2Y)$ eventually. At the scale
+$Y$, let $D_Y(n)$ consist of
+\begin{itemize}
+\item the integers in $[1,N]\setminus H$,
+\item those integers $d\in(N,2N]$ with fewer than
+$N e^{-\ell^{0.015}}$ representations $d=u+h$, where
+$u\in H\cap[N/8,N/4]$, $h\in H\cap[3N/4,2N]$ and
+$P(n-u)$ avoids zero modulo every prime through $v$.
+\end{itemize}
+Denote the second list by $E(n)$. Both lists are determined by
+$H$ and $n\bmod W(v)$. In what follows write $f_Y$ for the
+resulting weight~\eqref{eq:f4}. Call $n\in S\cap I^*_Y$ an
+anchor if for all integers $1\le d\le T(2Y)$ either
+$n-d\notin S$ or there is some $h\in H\cap[1,d]$ with
+$n-d+h\in S$.
+
+\begin{lemma}\label{lem:anchors4}
+Assume~\eqref{eq:loss4} for $H$ with the respective weights
+$f_N$ and $f_R$ at scales $N$ and $R$. Then
+\[
+ \sum_{\substack{n\in I^*_Y\\n\text{ is not an anchor}}} f_Y(n)
+ \le Y L^{-300}.
+\]
+\end{lemma}
+
+\begin{proof}
+It suffices to treat $f_Y(n)>0$. For $d\le N$ either $h=d$ works
+or $d$ is in the first list, and for $d\in E(n)$ we already
+impose a missing site. By Lemma~\ref{lem:dispersion4} at scale $N$,
+$|E(n)|\le N e^{-\ell^{0.024}}$ for every residue choice through
+$v$. Indeed $P(n-u)\ne0\bmod p$ excludes one class of $u$ at $p$.
+
+Given these residues, for each $N<d\le 3R$ outside $E(n)$ we
+produce at least $N e^{-\ell^{0.015}}$ distinct candidate sites
+$n-d+h$ surviving the tests through $v$. Each uses $0<h<d$ in
+$H$, avoids the missing sites, and lies in an interval of
+length at most $N$ for fixed $d$. For $d\le 2N$ take the
+representations in the definition of $E(n)$. Their offsets $u$
+are in $H$. For $d>2N$ use part 1 of Lemma~\ref{lem:dispersion4}
+at scale $N$ to find $h\in H\cap[N/8,N/4]$ with $P(n-d+h)$
+surviving through $v$. This gives at least $N e^{-\ell^{0.013}}$
+choices. Discard at most $|E(n)|$ choices with $d-h\in E(n)$.
+
+We record the concentration bound used to expose further residues.
+Start with $s$ sites, remove one residue class per prime $a<p\le b$
+independently, uniformly among at least $p-2$ classes. Suppose
+every class at $p$ contains at most $B_p$ initial sites. Put
+\[
+ D_*=\max_{a<p\le b} B_p\log p,\qquad
+ V_*=\sum_{a<p\le b} B_p(\log p)^2/p
+\]
+with extremes and sums over primes. For $a\ge 5$ the probability
+of fewer than $c_0 s/\log b$ survivors is at most
+\begin{equation}\label{eq:exposure4}
+ \exp\big(-c_1\min(s/D_*,s/V_*)\big)
+\end{equation}
+for absolute $c_0,c_1>0$. To see this, divide the number remaining
+after prime $p$ by $\prod_{a<q\le p}(1-1/(q-2))$ over primes $q$.
+The product is $\gg1/\log p$ by Mertens' estimate, and the quotient
+is a submartingale. Each increment minus its conditional mean is
+bounded in absolute value by $C B_p\log p$, with conditional
+variance $\le C s B_p(\log p)^2/p$ since the number removed is
+at most $B_p$ and its conditional mean at most $s/(p-2)$.
+For a centered increment $Z$, Taylor's inequality gives conditional
+expectation of $e^{-tZ}$ at most
+$\exp(Ct^2\Ex[Z^2\mid\text{past}])$ when $t C D_*\le1$.
+Multiply the conditional bounds successively and take
+$t=c\min(1/D_*,1/V_*)$ for sufficiently small absolute $c$.
+A drop by $s/2$ proves~\eqref{eq:exposure4}.
+
+In the residue model first condition on $g(n)=1$. This only
+excludes one choice at each prime, preserving independence.
+Given the residues through $v$, apply~\eqref{eq:exposure4}
+for $v<p\le w$ with $B_p=N/p+1$ to the candidates above. Here
+\[
+ D_*+V_*\ll N(\log v)^2/v+(\log w)^3.
+\]
+Thus the probability of fewer than $N e^{-\ell^{0.018}}$
+survivors is at most $\exp(-\exp(\ell^{0.02}))$ per distance.
+Indeed $\log w\asymp\ell$ and $\log v=\ell^{0.03}$.
+Call a class modulo $W(w)$ bad if this shortfall occurs for any
+of these distances. A union bound over $3R$ gives conditional
+probability $o(L^{-A})$ for each fixed $A$, since
+$\exp(\ell^{0.02})/\ell^{50}\to\infty$.
+The residue model expectation of $f_Y$ given the residues is $g$,
+so Lemma~\ref{lem:transfer4} applied once with the bad-class
+indicator gives total weight $o(Y L^{-300})$ there.
+
+Now fix a good class. For each $d>3R$ through $T(2Y)$ use part 1
+of Lemma~\ref{lem:dispersion4} at scale $R$ to obtain at least
+$R e^{-(\log R)^{0.013}}$ choices $h\in H\cap[R/8,R/4]$
+with $P(n-d+h)$ surviving through $w$, using no extra restriction
+between $w$ and $U(R)$. Here $d-h>2N$.
+
+For each distance under consideration, short or long, take
+$s=\lfloor L^{1.009}\rfloor$ of the surviving candidates so that
+for every $p>w$ each residue class contains at most
+\[
+ B_p=N/p+L^{0.001}
+\]
+of them. For the shorter distances through $3R$, any such selection
+works by the length bound and $N e^{-\ell^{0.018}}>s$.
+For the longer ones, take a uniform sample without replacement.
+For $w<p\le R$ any class has proportion at most
+$2\exp(\ell^{0.66})/p$ in the available pool, by the interval
+bound and $(\log R)^{0.013}\le\ell^{0.65}$. The probability
+of $j=\lfloor B_p\rfloor+1$ or more hits in it is at most
+\[
+ \binom{s}{j}\left(2\exp(\ell^{0.66})/p\right)^j\le 2^{-j}
+\]
+for large $Y$, since $s\exp(\ell^{0.66})=o(N)$.
+Sum over at most $R^2$ classes, using $\log R=o(L^{0.001})$.
+Larger primes give at most one hit. Make a deterministic choice
+for each class and distance, independently of any later residues.
+
+For $w<p\le U$, still conditioning on $g(n)=1$, we have
+\[
+ D_*+V_*\ll N(\log w)^2/w+L^{0.001}(\log U)^3 .
+\]
+The bound~\eqref{eq:exposure4} is now at most $e^{-L^{0.015}}$.
+With at least $c_0s/\log U$ survivors the independent final
+tests all fail with probability at most $\exp(-c_2 s/L)$ for
+an absolute $c_2>0$, since $\lambda_{n-d+h}\gg(\log U)/L$.
+They use none of the sites in $f_Y$. Thus the conditional model
+expectation of $f_Y$ times the indicator that all candidates fail,
+given this class, is at most $e^{-L^{0.008}}$ for large $Y$,
+also when the class is incompatible with $g(n)=1$.
+
+For fixed $d>N$ use Lemma~\ref{lem:transfer4} on the good classes
+where $d\notin E(n)$, requiring these $s$ further nonprime sites.
+All offsets are at most $T(2Y)$ and there are at most $2N+s$
+nonprime tests. Summing over $d$ now costs
+$O(T(2Y)Y e^{-L^{0.008}})=o(Y L^{-300})$. Together with the bad
+classes this proves the lemma.
+\end{proof}
+
+\subsection{Propagation along the actual path}
+
+\begin{proof}[Proof of Theorem~\ref{thm:positive4}]
+Fix a sufficiently large threshold $Y_0$ for the estimates above
+and take $M\in S$ so large that for all $Y>M/2$, the two smaller
+scales $N,R$ are in $[Y_0,Y/2]$. Suppose the complete seed has
+reached $x\ge M$, all appended steps so far having length at most
+$T(q)$ from their respective origins $q$. Write $H$ for the
+whole history through $x$.
+
+For every integer $Y_0\le Y\le x/2$ we claim
+\begin{equation}\label{eq:strongloss4}
+ \sum_{n\in I^*_Y\setminus H} f_Y(n)\le Y L^{-300}.
+\end{equation}
+This holds with zero on the left when $2Y\le M$. Use strong
+induction on $Y$. By Lemma~\ref{lem:anchors4}, it suffices to show
+that every anchor in $I^*_Y$ is in $H$. If skipped, it must be
+strictly between consecutive visited points $q$ and $q+a$ with
+$q\ge M$. Write $d=n-q$, so that
+\[
+ 1\le d<a\le T(q)\le T(2Y),\qquad d<q .
+\]
+Since $q\in S$, the anchor supplies $h\in H$ with $h\le d$ and
+$q+h\in S$. The inequality $h<q$ guarantees it was already
+present strictly earlier. This contradicts the minimum rule.
+
+Finally set $Y=\lfloor T(x)/2\rfloor$, which lies in $[Y_0,x/2]$
+for $M$ sufficiently large. On $I^*_Y$, $P(x+n)\le\exp(L^{201})$
+since $\log x\sim L^{200}$. Use Lemma~\ref{lem:transfer4} with
+the additional required prime at $x+n$. In the residue model
+the conditional mean is $g(n)g(x+n)\lambda_{x+n}$, and at most
+two classes per prime are excluded. Hence
+\[
+ \sum_{n\in I^*_Y} f_Y(n)\ind_{x+n\in S}
+ \gg Y L^{-0.06}\frac{b_U}{L^{201}}\ge Y L^{-202}
+\]
+for large $Y$ (absorbing the implied constant in the final bound).
+By~\eqref{eq:strongloss4} some such $n$ lies in $H$.
+It is at most $2Y\le T(x)<x$. The path therefore extends by
+a step within the claimed bound. Starting with $x=M$ proves
+the assertion by induction on the number of appended steps.
+\end{proof}

@@ -1,0 +1,6 @@
+All subsets of [2,3,5], terminal prime s in [X,2X]
+X primes eligible_s k=1 k=2 k=3 all_three median_counts_on_eligible_s
+500 73 48 42 11 1 0 4 0 0
+5000 560 400 400 255 53 44 21 1 0
+50000 4459 3417 3417 3381 1633 1627 172 7 0
+Direct simulation of every prefix subset at X=500 passed

@@ -1,0 +1,25 @@
+p in [X,2X], q in (p,3X] or [X/2,p), increasing seed order
+L0 means immediate stop. Each word counts exact stops after its last index.
+prefix restricts p<q to unchanged outputs and stop for all subsets of {2,3,5}
+simultaneous requires prefix for 122 and q<p for 111, truncated at each length
+box L0 1 11 12 111 112 113 121 122 123 L>=4 total (last two omitted for prefix)
+X=500 primes p=73 simultaneous p through k=0,1,2,3 73 73 45 8
+p<q 5470 1367 285 250 88 15 11 17 75 7 226 7811
+q<p 3921 991 242 190 69 5 12 10 59 5 190 5694
+prefix 3430 539 81 71 17 3 3 2 23 1
+X=5000 primes p=560 simultaneous p through k=0,1,2,3 560 560 549 311
+p<q 345575 70080 11670 10231 2539 606 421 524 2165 280 6429 450520
+q<p 246288 52326 8668 7938 1965 466 353 372 1837 192 5235 325640
+prefix 248524 36519 4500 4146 826 207 125 188 684 72
+X=50000 primes p=4459 simultaneous p through k=0,1,2,3 4459 4459 4459 4191
+p<q 23425693 3984913 531499 485378 96011 28829 22569 25851 83788 16468 215616 28916615
+q<p 16506715 2879009 393346 358906 72739 21520 16502 19240 63730 11522 168171 20511400
+prefix 18063030 2407748 252547 243363 38472 12811 8826 11519 35644 6711
+112 projection with s=p+q-1 in [X,2X] and p in [X/6,X/3]
+T counts s with s and 2s-1 prime. T0 also requires 3s-2 composite.
+V counts distinct s realized by 112. V0 also requires an exact stop.
+X T V T0 V0 seeds_with_112_prefix seeds_stopping_at_112
+500 14 6 12 2 7 2
+5000 80 80 59 47 360 97
+50000 494 494 401 401 12234 4635
+Direct checks at X=500 passed for 13505 box entries and every projection s

@@ -1,0 +1,506 @@
+\section{Prescribing a lifetime with one prime of a pair given}
+\label{sec:chain5}
+
+Write $D=\log X$. Both positions of a two-prime seed admit a
+simultaneous result. The seed can be required to stop exactly
+at the prescribed length.
+
+\begin{theorem}\label{thm:chain5}
+Fix $K\ge1$ and $A,B>0$. Apart from $O_{K,A,B}(X/D^A)$ primes
+$p\in[X,2X]$, the following statements hold for every integer
+$0\le k\le K$ and every interval $J$ as indicated, of length
+$|J|\ge X/D^B$.
+\begin{enumerate}
+\item If $J\subset(p,3X]$, there are $\gg_K |J|/D^{k+1}$ primes
+$q\in J$ such that $(p,q)$ appends precisely
+\begin{equation}\label{eq:chain5-list}
+ p+j(q-1)\qquad (1\le j\le k)
+\end{equation}
+and stops. Each such $q$ can be taken to work simultaneously
+when \emph{any} subset of the primes up to $c_K D\log D$ is
+prepended in order, for some constant $c_K>0$.
+\item If $J\subset[X/2,p)$, there are $\gg_K |J|/D^{k+1}$ primes
+$q\in J$ such that $(q,p)$ appends precisely
+\eqref{eq:chain5-list} and stops.
+\end{enumerate}
+\end{theorem}
+
+In the first case the winning partners are $p$, then $q$ repeatedly.
+In the second case the winner is always $q$. Thus even a prescribed
+prefix such as $(3,5)$ can be kept in the first case by adding two
+primes to the seed. Those two primes are supplied externally.
+The theorem gives no continuation from $(3,5)$ itself.
+
+\subsection{More general lists of partners}
+
+For a pair in increasing order prescribe a word $i_2,\ldots,i_{k+1}$
+of winning indices with $1\le i_n<n$. Write $p$ for the prescribed
+prime in either position and $q$ for the other. Attach vectors
+$(1,0)$ to $p$ and $(0,1)$ to $q$. Index them in their order of
+occurrence and form
+\[
+ v_{n+1}=v_n+v_{i_n},\qquad
+ v_j=(a_j,b_j),\qquad f_j(p,q)=1+a_j(p-1)+b_j(q-1).
+\]
+The two initial forms are the seed in order. The word is called
+nonparallel if the $k+2$ vectors are pairwise nonproportional.
+On deleting the fixed form $p$ there remain $d=k+1$ forms, all
+with $b_j>0$. For a prime $\ell$ let $\nu_\ell(p)$ count the
+residues of $q$ at which at least one remaining form vanishes
+modulo $\ell$, and put
+\begin{equation}\label{eq:chain5-ss}
+ \mathfrak S(p)=\prod_\ell (1-\nu_\ell(p)/\ell)(1-1/\ell)^{-d}.
+\end{equation}
+
+\begin{theorem}\label{thm:chain5-word}
+With the same parameters and intervals as in Theorem~\ref{thm:chain5},
+the exceptional set can be chosen to give the following conclusion
+simultaneously for all nonparallel words of length $k\le K$.
+The number of $q\in J$ for which the pair is prime, follows the word
+and stops immediately afterwards is
+\[
+ \frac{|J|}{D^d}\mathfrak S(p)
+ \left(1+O_K\left(\frac{\log D}{D}\right)\right).
+\]
+If $p$ is the smaller prime and $\mathfrak S(p)>0$, at least
+$|J|\mathfrak S(p)/(2D^d)$ such $q$ work with every prefix
+in Theorem~\ref{thm:chain5}, where indices refer to the pair
+and its extension, ignoring the prefix.
+\end{theorem}
+
+A positive $\mathfrak S(p)$ is bounded below in terms of the word.
+Indeed all primes beyond a fixed cutoff have $\nu_\ell(p)\le d$
+and their factors are at least $1-O_d(\ell^{-2})$. Positivity
+requires only finitely many local tests. In particular $p\equiv1$
+modulo all primes up to a sufficiently large fixed bound suffices,
+by taking $q\equiv1$ there. For the two words of
+Theorem~\ref{thm:chain5}, the forms after deletion are $q$ and
+\eqref{eq:chain5-list}. Their vectors are pairwise nonproportional,
+and $q\equiv1$ works at every small prime for every large prime
+$p$. Thus Theorem~\ref{thm:chain5-word} implies
+Theorem~\ref{thm:chain5}.
+
+\subsection{Counting the required primes for almost all parameters}
+
+We give the estimate also for signed coefficients to treat a
+parallel word below. In this subsection $u$ need not be prime.
+Take a fixed list
+\[
+ F_i(u,t)=a_i u+b_i t+c_i\quad(1\le i\le d),\qquad b_i\ne0,
+ \qquad a_i b_j\ne a_j b_i\quad(i\ne j)
+\]
+with integer coefficients. Let $u\in I\subset[X/D^B,2X]$ for
+an interval $I$ and $t\in J_0$,
+a fixed interval dilated by $X$, with all $F_i\asymp X$ positive
+on this rectangle. Define $\nu_\ell(u),\mathfrak S(u)$ by
+\eqref{eq:chain5-ss} for these forms in $t$.
+
+\begin{lemma}\label{lem:chain5-count}
+For all but $O_{A,B,F}(X/D^A)$ integers $u$ in the given range,
+simultaneously in intervals $J\subset J_0$ of length at least $X/D^B$,
+\[
+ \#\{t\in J\cap\mathbb Z:F_i(u,t)\text{ prime for all }i\}
+ =\frac{|J|}{D^d}\mathfrak S(u)(1+O_F(D^{-1})).
+\]
+The constants may also depend on the fixed rectangle.
+\end{lemma}
+
+\begin{proof}
+Let $N$ be a sufficiently large fixed multiple of $X$, rounded up,
+$Q=\exp((\log N)^{1/10})$, $P=\prod_{\ell<Q}\ell$, and
+$C(n)=(P/\varphi(P))\mathbf1_{(n,P)=1}$. For every fixed
+$s\ge2$ and $H>0$ we use
+\begin{equation}\label{eq:chain5-gowers}
+ \|\Lambda-C\|_{U^s[N]}\ll_{s,H} D^{-H}.
+\end{equation}
+Indeed
+\href{https://arxiv.org/pdf/2312.10772v5\#page=32}{Leng, Theorem~7}
+gives an error $\ll_s\exp(- (\log N)^{c_s})$ with the Siegel model
+in place of $C$. By
+\href{https://arxiv.org/pdf/2107.02158\#page=9}{Tao and
+Ter\"av\"ainen, Theorem~2.5, (2.9)}, the difference of the two models
+has norm $O_s(r^{-c'_s})$ if a Siegel character of conductor $r$
+exists, and vanishes otherwise. Here $c_s,c'_s>0$. For such a zero
+$\beta$, Siegel's theorem gives $r^{-\epsilon}\ll_\epsilon
+1-\beta\ll1/\log Q$ for every fixed $\epsilon>0$. This gives
+\eqref{eq:chain5-gowers} with ineffective constants.
+
+We claim that for any fixed interval $J\subset J_0$ the sum
+\begin{equation}\label{eq:chain5-l1}
+ \sum_{u\in I\cap\mathbb Z}
+ \left|\sum_{t\in J\cap\mathbb Z}
+ \left(\prod_i\Lambda(F_i(u,t))-\prod_i C(F_i(u,t))\right)\right|
+ \ll_{F,H} X^2 D^{-H}
+\end{equation}
+holds for every $H$. Insert a weight of modulus at most one on
+$u$ supported on $I$ to remove the absolute value. Telescope
+the product. Work in a cyclic group of prime order between $2^{d+5}N$
+and $2^{d+6}N$, extending the functions on $[1,N]$ by zero. The
+rectangle and form values lie in representatives without wraparound.
+Fourier expansion of $\mathbf1_J(t)$ costs $O(\log N)$ in the
+sum of absolute coefficients by the geometric series bound.
+For the distinguished error factor with form $F_i$, each resulting
+character in $t$ splits into characters in $u$ and $F_i$, times a
+constant, since $b_i$ is invertible. Modulation leaves the
+$U^s$ norm unchanged for $s\ge2$.
+
+For clarity, the normalized average of the resulting product is
+bounded by the $U^{\max(2,d)}$ norm of the distinguished factor
+times the sup norms of the other $d$ factors, including the weight.
+To see this, for each other linear part choose a vector in its kernel
+on which the distinguished linear part is one. Such vectors exist
+for large $X$ by the determinant assumptions. Average a translation
+by a scalar multiple of the first vector and apply Cauchy--Schwarz
+in the base point to remove its invariant factor. Subtracting the
+two translation parameters leaves a first difference of each
+remaining factor. Repeat with the next vector, keeping earlier
+difference parameters in the outer average. After $d$ squarings
+one has the $d$-dimensional cube average of the distinguished
+factor, with independent uniform increments. For $d=1$ use
+$U^1\le U^2$. The group norm of the zero extension is bounded
+by the interval norm, since the latter divides by the norm of
+$\mathbf1_{[1,N]}$. Now \eqref{eq:chain5-gowers} absorbs all
+the logarithmic costs, proving \eqref{eq:chain5-l1}.
+
+For each $u$ the model sum in \eqref{eq:chain5-l1} is
+\[
+ |J|\mathfrak S(u)+O_{F,H}(X D^{-H}).
+\]
+Indeed apply the two Bonferroni bounds to the forbidden classes at
+$\ell<Q$ at consecutive orders near $R=\lfloor D^{1/3}\rfloor$.
+The count for an intersection is its density times $|J|$ with
+error at most the number of its residue classes by the Chinese
+remainder theorem. Summed errors before normalization are at most
+$(O_F(Q))^{R+2}=X^{o(1)}$. The gap between the density bounds is
+at most $(O_F(\log D))^R/R!$ if the upper order is $R$,
+and the normalization $(P/\varphi(P))^d$ costs $O_F(D^d)$.
+For $\ell\ge Q$ the roots are distinct unless $\ell$ divides
+\[
+ \Delta(u)=\prod_{i<j}\big(b_i(a_j u+c_j)-b_j(a_i u+c_i)\big).
+\]
+This is nonzero for all sufficiently large $u$, and has size at
+most $X^{O_F(1)}$. Thus the remaining product is $1+O_F(D/Q)$
+by summing $O_F(\ell^{-2})$ and $O_F(1/\ell)$ at the exceptional
+divisors. This also proves convergence in \eqref{eq:chain5-ss}.
+
+Take a grid on $J_0$ of mesh at most $X/D^{B+d+4}$ with
+$O_F(D^{B+d+4})$ points. By \eqref{eq:chain5-l1} and Markov's
+inequality, taking $H$ large in terms of $F,A,B$, the weighted
+prime sum over every grid interval equals $|J|\mathfrak S(u)$
+with error $O(X/D^{B+2})$ outside the asserted exceptional set.
+The same holds for all intervals by the pointwise bounds
+$\Lambda\ll D$ and $\mathfrak S(u)\ll_F D^d$.
+Prime powers of exponent at least two cost $O_F(\sqrt X D^{d+1})$
+per $u$ because $b_i\ne0$. All remaining logarithms equal
+$D+O_F(1)$. If $\mathfrak S(u)>0$ use its uniform lower bound.
+If it vanishes, a bounded prime obstructs every $t$ and all
+values exceed that prime. This proves the lemma.
+\end{proof}
+
+\subsection{Excluding competitors and enforcing the last failure}
+
+For the fixed forms of Lemma~\ref{lem:chain5-count}, fix $u$
+and take $J\subseteq J_0$ with $|J|\ge X/D^B$ as in the lemma. Let
+$G(t)=bt+e$ with integer coefficients, $0<|b|\ll_F1$,
+$|e|\ll_F X$ and $G\asymp X$ positive
+on the interval being counted. Suppose that $G$ is not identical
+to any $F_i(u,\cdot)$. Define
+\[
+ R(G)=\prod_i\big(b(a_i u+c_i)-b_i e\big),
+ \qquad W(m)=\prod_{\ell\mid m}(1-1/\ell)^{-1}\quad(m\ne0).
+\]
+If $R(G)=0$, one of the forms is a fixed rational multiple of
+$G$ with ratio different from one and bounded numerator and
+denominator. They cannot both take large prime values. Otherwise
+the number $N_G$ of $t\in J$ making all the forms and $G$ prime satisfies
+\begin{equation}\label{eq:chain5-extra}
+ N_G\ll_F \frac{|J|}{D^{d+1}}\mathfrak S(u)W(R(G)),
+ \qquad W(R(G))\ll_F\log D.
+\end{equation}
+The second estimate follows from Mertens' theorem up to $D$ and
+$|R(G)|\le X^{O_F(1)}$ for the remaining factors.
+
+Here are sieve details for the first estimate. On an interval of
+length $T$ sieve out at most $m$ classes modulo each prime
+$\ell\le z=T^{1/10}$, with $m$ fixed. If the respective counts
+are $\rho_\ell<\ell$, the surviving count $N_*$ satisfies
+\begin{equation}\label{eq:chain5-sieve}
+ N_*\ll_m T\prod_{\ell\le z^\delta}(1-\rho_\ell/\ell)+T^{1/3}
+\end{equation}
+for some $\delta=\delta(m)>0$. To verify this, omit primes with
+$\rho_\ell=0$ and use squarefree products of the remaining primes.
+Put $h(\ell)=\rho_\ell/\ell$, $g(\ell)=h(\ell)/(1-h(\ell))$,
+extending both multiplicatively, and $Z=\sum_{a\le z}g(a)$
+over these products. For an integer $t$, let $P_t$ be the product
+of the primes at which it is excluded. Majorize survival by
+$(\sum_{a\le z,\,a\mid P_t}\lambda_a)^2$, choosing the coefficients
+by
+\[
+ y_r=\sum_{r\mid a,\,a\le z}h(a)\lambda_a
+     =\mu(r)g(r)/Z\quad(r\le z).
+\]
+Inversion gives $\lambda_1=1$ and
+\[
+ |\lambda_a|=\frac{g(a)}{h(a)Z}
+   \sum_{j\le z/a,\,(j,a)=1} g(j)\le1,
+\]
+since $g(a)/h(a)=\sum_{v\mid a}g(v)$. The main term divided
+by $T$ is
+$\sum_{a,b}\lambda_a\lambda_b h(\operatorname{lcm}(a,b))
+=\sum_r y_r^2/g(r)=1/Z$ by expansion. Each pair costs an error
+at most $m^{\omega(ab)}=T^{o(1)}$ by residue counting, where
+$\omega$ counts distinct prime factors. Finally consider products
+of primes up to $z^\delta$ chosen independently with probabilities
+$h(\ell)$. Their expected logarithm is at most
+$m\delta\log z+O_m(1)$ by Mertens' estimate. For small fixed
+$\delta$, at least half the mass has product at most $z$.
+Thus $Z\ge\tfrac12\prod_{\ell\le z^\delta}(1-h(\ell))^{-1}$,
+proving \eqref{eq:chain5-sieve}.
+
+Apply this bound with $T=|J|$, $m=d+1$ to the roots of the
+enlarged list. A fully excluded modulus gives zero solutions.
+At primes not dividing $b R(G)$ the new form adds one new root,
+so the ratio of the two survival factors is at most $1-1/\ell$.
+At other primes it is at most one. Mertens' theorem gives the
+factor $O_F(W(R(G))/D)$, since $b$ is bounded.
+For the original list the truncated product is
+$O_F(\mathfrak S(u)D^{-d})$ by the lower bound on its normalized
+tail. This proves \eqref{eq:chain5-extra}.
+
+For small extra partners the factor $W$ can be bounded on average.
+Let $Y=cD\log D$ for a fixed $c>0$. If $G_h=F_j(u,\cdot)+h-1$
+then
+\begin{equation}\label{eq:chain5-avg}
+ \sum_{\substack{h\le Y\ \mathrm{prime}\\ R(G_h)\ne0}}
+ W(R(G_h))\ll_F Y/\log Y
+\end{equation}
+for sufficiently large $X$ depending on $c$. Indeed the factors
+above $Y$ have logarithm $O_F(D/(Y\log Y))=o(1)$. By Mertens'
+theorem the factors from $Y^{1/10}$ to $Y$ have bounded product.
+For the remaining primes dividing $R(G_h)$, choose each with
+probability $1/\ell$. The expected logarithm of their product
+is at most $(\log Y)/10+O(1)$. As in the previous argument,
+\[
+ W(R(G_h))\ll_F
+ \sum_{\substack{a\le\sqrt Y,\ a\mid R(G_h)\\a\ \mathrm{squarefree}}}
+ \frac1{\varphi(a)}.
+\]
+The terms $h\le\sqrt Y$ already cost $O_F(\sqrt Y\log D)$ by
+\eqref{eq:chain5-extra}. For larger prime $h$ the relevant
+residues modulo $a$ are reduced. The polynomial $R(G_h)$ in $h$
+is a product of $d$ linear factors with fixed nonzero leading
+coefficients $-b_i$. Hence it has at most $O_F(d^{\omega(a)})$
+roots modulo squarefree $a$, absorbing primes dividing these
+coefficients in the constant. In any reduced class modulo
+$a\le\sqrt Y$ the number of such $h$ is
+$O(Y/(\varphi(a)\log Y))$. This follows also from
+\eqref{eq:chain5-sieve} applied to the linear form $at+r$ on
+a range of length $Y/a$, with one forbidden class at primes
+not dividing $a$. The series $\sum_{a\ \mathrm{squarefree}}
+d^{\omega(a)}/\varphi(a)^2$ converges, giving
+\eqref{eq:chain5-avg}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:chain5-word}]
+Apply Lemma~\ref{lem:chain5-count} with $u=p,t=q$ and the forms
+other than $p$ on $I=[X,2X]$, $J_0=[X/2,3X]$. There are finitely many words
+and two choices of the fixed position, so we take the union of
+their exceptional sets.
+
+At every prescribed step exclude primality of
+$f_n+f_i-1$ for each earlier index $i<i_n$. At the final row
+exclude it for all $i<n$. All these extra forms depend on $q$.
+Indeed the only row where the current form might be the constant
+$p$ is the initial one with $p$ second, and its sole partner is
+then $q$. Each competitor before a prescribed step lies strictly
+between consecutive listed terms, and each final test exceeds
+the last term. Thus none is identical to a required form.
+By \eqref{eq:chain5-extra} their combined cost relative to
+$|J|\mathfrak S(p)/D^d$ when positive is $O_K((\log D)/D)$.
+The tests removed are exactly those needed for the greedy choices
+and the final failure.
+
+When $p$ is first, each current term $f_n$ depends on $q$.
+Exclude also all tests $f_n+h-1$ for prime $h\le Y$ at each
+row, including the final one. They obey the same strict inequalities
+because $h<p$. By \eqref{eq:chain5-extra} and
+\eqref{eq:chain5-avg} their combined relative cost is
+$O_K(Y/(D\log Y))$. Choose $c=c_K$ sufficiently small.
+All surviving $q$ work with every indicated prefix at once.
+\end{proof}
+
+\subsection{An arbitrary earlier history of bounded size}
+
+When $p$ is first we can let the earlier partners be anywhere
+below $p$, at the cost of a smaller bound on their number.
+
+\begin{corollary}\label{cor:chain5-sparse}
+Fix integers $K,W\ge1$ and real $A,B>0$. There is a constant
+$\gamma_{K,W}>0$ with the following property. Apart from
+$O_{K,W,A,B}(X/D^A)$ primes
+\[
+ X/D^B\le p\le X/2,
+\]
+the following holds simultaneously for every $0\le k\le K$,
+every set $F$ of at most $\gamma_{K,W} D/\log D$ primes below
+$p$, and every residue $a$ modulo $W$ with
+\[
+ \gcd(a,W)=1,\qquad
+ \gcd(p+j(a-1),W)=1\quad(1\le j\le k).
+\]
+There are $\gg_{K,W} X/D^{k+1}$ primes $q\in[X,2X]$ congruent
+to $a$ modulo $W$ such that every subset of $F$ listed in order
+followed by $p,q$ appends precisely \eqref{eq:chain5-list} and
+stops. In particular $a=1$ always works for $p$ coprime to $W$.
+The exceptional set of $p$ is independent of $F$, while the
+choices of $q$ may depend on $F$.
+\end{corollary}
+
+\begin{proof}
+Represent $a$ in $[1,W]$. Substitute $q=Wt+a$ and use the forms
+\[
+ Wt+a,\qquad p+j(Wt+a-1)\quad(1\le j\le k).
+\]
+Use Lemma~\ref{lem:chain5-count} with $u=p$,
+$I=[X/D^B,X/2]$, $J_0=[X/(2W),2X/W]$, and
+$J=[(X-a)/W,(2X-a)/W]$. The forms are positive of size
+$\asymp_{K,W} X$ and have pairwise independent linear parts.
+The prescribed residue passes every local test at primes
+dividing $W$. At any other bounded prime we can take
+$Wt+a\equiv1$, since $p$ tends to infinity. Thus the singular
+series is uniformly bounded below. There are finitely many
+choices of the residue and length.
+
+As before each competitor that must be excluded is nonconstant
+in $t$, lies strictly between successive terms or above the last,
+and is of size $\asymp_{K,W} X$. Including all of $F$ gives
+$O_K(1+|F|)$ such tests. By \eqref{eq:chain5-extra} their total
+relative cost is $O_{K,W}((1+|F|)(\log D)/D)$, sufficiently small
+on choosing $\gamma_{K,W}$ small. This bound holds separately
+for every $F$ without adding any exceptional parameters.
+\end{proof}
+
+\begin{corollary}\label{cor:chain5-prefixes}
+Fix $W\ge1$ and a finite set $F_0$ of primes, possibly empty.
+There is a nondecreasing sequence of positive integers $K_n\to
+\infty$ with the following property. For every choice of integers
+$0\le k_n\le K_n$ there is an infinite increasing list of primes
+$P_1,P_2,\ldots$, all $1\bmod W$ and above $F_0$, such that
+for every $n\ge1$ the seed
+\[
+ F_0,\ P_1,\ldots,P_n,P_{n+1}
+\]
+has lifetime exactly $k_n$. The same holds after arbitrary deletions
+before the final pair, independently for each $n$. In particular
+with $F_0$ empty one list has finite lifetimes tending to infinity
+along \emph{all} its prefixes of length at least two.
+\end{corollary}
+
+\begin{proof}
+Write $f(v)=v/\log v$. Choose positive nonincreasing constants
+$\gamma_j,\eta_j\le1$ for $j\ge1$, decreasing those in
+Corollary~\ref{cor:chain5-sparse} if necessary, so the permitted
+size there is $\gamma_j f(D)$ and the number of choices is at
+least $\eta_j X/D^{k+1}$ for $K=j$, $a=1$. Fix integers
+$B_j\ge 8/\gamma_{j+1}$.
+
+For level $j$ and scale $Y$, set $v=\log Y$ and
+$X=Yv^{B_j}$. For $v$ sufficiently large in terms of $j,W$,
+\[
+ [Y,2Y]\subset[X/(\log X)^{B_j},X/2],\qquad
+ f(\log X)-f(v)\ge B_j/4 .
+\]
+For the second inequality use $\log X=v+B_j\log v\le v^2$
+and $f'(t)\ge 1/(2\log t)$ on this range. Take $A=B_j+j+4$
+in Corollary~\ref{cor:chain5-sparse}. For $v$ beyond a fixed
+threshold $v_j$, its exceptional set in $[Y,2Y]$ has size at most
+\begin{equation}\label{eq:chain5-level}
+ \tfrac12\eta_j Y/v^{j+2}.
+\end{equation}
+This follows from $X/(\log X)^A\le Y/v^{j+4}$. Increase $v_j$
+to ensure both preceding inequalities and $X>2Y$.
+
+Choose $Y_1$ sufficiently large and start at level $K_1=1$.
+Set $v^{(n)}=\log Y_n$. At level $K_n=j$ require
+\[
+ v^{(n)}\ge v_j,\qquad
+ |F_0|+n-1\le\gamma_j f(v^{(n)}).
+\]
+Set $Y_{n+1}=Y_n(v^{(n)})^{B_j}$. These two inequalities
+remain true at the next index for level $j$, with the slack in
+the second increasing by at least one. Keep this level until both
+inequalities hold at the next index for level $j+1$, then increase
+the level by one. While level $j$ is maintained,
+$\gamma_{j+1}f(v^{(n)})$ increases by at least two at each
+step, so the next level is reached in finite time.
+This schedule is independent of the requested lifetimes.
+
+By the prime number theorem in the fixed progression, choose
+$P_1\in[Y_1,2Y_1]$ in that progression outside the first exceptional
+set and above $F_0$. Given a nonexceptional $P_n$ at level $j$,
+apply the corollary at $X=Y_{n+1}$ with
+$F=F_0\cup\{P_1,\ldots,P_{n-1}\}$. There are at least
+$\eta_j Y_{n+1}/(v^{(n+1)})^{k_n+1}$ choices for $P_{n+1}$.
+By \eqref{eq:chain5-level} at the next level $K_{n+1}\ge j$,
+fewer than this many are exceptional there. Choose a remaining
+prime. This proves the assertion by induction. The next prefix
+uses a new seed term regardless of which extensions were produced
+at the previous prefix.
+\end{proof}
+
+\subsection{The first parallel example}
+
+For length three the word $(i_2,i_3,i_4)=(1,1,2)$ on a pair
+$(p,q)$ leads to
+\[
+ s=p+q-1,\qquad s+p-1,\qquad 2s-1.
+\]
+Its last vector is twice the first generated vector. The
+following counts \emph{distinct} values of $s$.
+
+\begin{proposition}\label{prop:chain5-parallel}
+Let $\mathcal T$ consist of integers $s\in[X,2X]$ for which
+$s,2s-1$ are prime. Let $\mathcal V$ consist of $s$ in the same
+range realized by a prime seed $(p,q)$ following the indicated
+three steps with $X/6\le p\le X/3$. Let $\mathcal V_0$ require
+also that the seed stop there. For every $A>0$,
+\begin{align*}
+ \mathcal V&\subseteq\mathcal T,&
+ |\mathcal T\setminus\mathcal V|&\ll_A X/D^A,\\
+ \mathcal V_0&\subseteq\mathcal T_0,&
+ |\mathcal T_0\setminus\mathcal V_0|&\ll_A X/D^A,
+ \qquad
+ \mathcal T_0=\{s\in\mathcal T:3s-2\text{ composite}\}.
+\end{align*}
+More precisely, there is a set $E$ of size $O_A(X/D^A)$ such
+that each $s\in\mathcal T\setminus E$ has $\gg X/D^3$ choices
+of $p$ for the three steps, and each $s\in\mathcal T_0\setminus E$
+has $\gg X/D^3$ such choices with immediate termination.
+\end{proposition}
+
+\begin{proof}
+The inclusions follow from the listed terms and the available
+partner $s$ at $2s-1$. With $u=s,t=p$, the other required forms are
+\[
+ p,\qquad q=s+1-p,\qquad s+p-1 .
+\]
+They have pairwise independent linear parts. For $s\in\mathcal T$
+one has $s\equiv1\pmod6$ for large $X$. Taking $p\equiv1\pmod6$
+therefore passes the local tests at two and three, and every larger
+prime has more than three residues. Lemma~\ref{lem:chain5-count}
+applies on $I=[X,2X]$, $J=J_0=[X/6,X/3]$ with a uniformly
+positive singular series. Here $p<q$.
+The only smaller competitor at the third choice is $s+2p-2$.
+The other tests at the final row, apart from $3s-2$, are
+$2s+p-2$, $3s-1-p$ and $3s+p-3$. All four nonconstant extra
+forms are distinct from the required ones. Excluding them costs
+$O((\log D)/D)$ in relative terms by \eqref{eq:chain5-extra}.
+This proves both assertions.
+\end{proof}
+
+In particular the projection to the first generated prime recovers
+the count of the pairs $s,2s-1$ to every fixed logarithmic precision.
+No lower bound for $|\mathcal T|$ is inferred. The exceptional set
+could contain all of $\mathcal T$. Also the quantifiers in
+Theorem~\ref{thm:chain5} allow the exceptional set and the other
+prime to change with the horizon. They do not give an infinite
+trajectory from a fixed pair.

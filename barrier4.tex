@@ -1,0 +1,100 @@
+\section{The horizon estimate is compatible with universal termination}
+\label{sec:barrier4}
+
+For $A\subseteq\{2,3,\ldots\}$ let $S_A=\{h\ge1:6h+1\in A\}$.
+Use the same strict rule testing membership in $A$, with all
+seed entries required to belong to $A$.
+
+\begin{theorem}\label{thm:barrier4}
+Fix a finite initial segment of the actual prime path from any
+seed of at least two primes, including the whole seed. There exist
+sets $A_-\subset A_+$ agreeing with the primes through that segment
+such that
+\begin{enumerate}
+\item every seed in $A_-$ terminates, while the prescribed seed in
+$A_+$ continues forever,
+\item both sets satisfy Theorem~\ref{thm:complete4},
+Corollary~\ref{cor:complete4}, Proposition~\ref{prop:complete4-sparse}
+and Corollary~\ref{cor:complete4-all}, with $A$ in place of
+the primes and $S_A$ in place of $S$, with the same exponents,
+\item the two sets differ by $O(\log X)$ points through $X$.
+In each fixed progression their counts of translates of each fixed
+finite nonempty pattern through $X$ differ from the prime counts
+by $O((\log X)^2)$, with constants depending on the fixed data.
+For each set the number of pairs of difference $h$ with first member
+at most $X$ differs from the prime count by $o(X/\log^2 X)$ uniformly
+for $1\le h\le X$.
+\end{enumerate}
+One can also obtain parts 1 and 2, and the uniform pair conclusion,
+with $A_-$ a subset of the primes and $A_+$ a superset.
+\end{theorem}
+
+\begin{proof}
+Use exactly the sets of \cite[Theorem 15, Proposition 17 and
+Corollary 18]{Continuation}, which supply the assertions apart
+from part 2. We use a further feature of their construction.
+The deleted primes lie in a set of size $O(\log^2(2X))$ through
+each $X$ together with blocks $(x_i,3x_i]$ where
+$x_{i+1}>x_i^3$. Indeed the first set consists of reserved
+candidates, and each later stage freezes all changes before
+the next threshold. Additions cannot remove a difference.
+The sets have the prime asymptotic in fixed reduced residue classes by
+the bounds on changes in that construction.
+
+We prove~\eqref{eq:complete4-robust} with $S_A$. We will use the
+following margin from its proof for the genuine $S$. Take
+\[
+ \beta=0.9999999,\qquad \gamma=0.99999995,\qquad
+ c'=1.2\cdot10^{-18}.
+\]
+In an interval of $l$ integers, if every element of a subset has
+$O(l^\gamma)$ larger neighbours in the subset at differences in
+$S$, then the subset has size $O(l^{1-c'})$. Indeed the pointwise
+weight bound gives exponent $1/2+10^{-8}+\gamma/2=1-1.5\cdot10^{-8}$
+for the contribution per element. This still absorbs the loss
+$2\cdot10^{-13}+o(1)$ in $N/P$ and the Fourier bound saves
+$1.32\cdot10^{-18}+o(1)$.
+
+Suppose that in $g$ slots each member of $D$ has at most
+$r+g^\alpha$ larger neighbours in $D$ at differences in $S_A$,
+with $\alpha=0.999999$. For $r>g^\alpha$ the trivial bound gives
+\eqref{eq:complete4-robust}. It suffices to consider large $g$ and $r\le g^\alpha$.
+We can keep the constant absolute even for varying prescribed
+prefixes. Let $Q$ be the last element of the prescribed segment,
+and put $\delta=0.9999995$. If $Q>g^\delta$, split into pieces
+of length $\lfloor g^\delta/12\rfloor$. All relevant differences
+within each piece are unchanged. Apply the genuine estimate above
+and sum, using $\delta\gamma>\alpha$ and $\delta c'>c$. Hence
+take $Q\le g^\delta$. The reserved candidates through $6g+1$
+now number $O(g^\delta\log(2g))$ with an absolute constant.
+In fact the prescribed extension in \cite[proof of Theorem 15]{Continuation}
+grows geometrically after at most three initial additions. There
+are $O(\log(2g))$ possible rows, each with at most
+$Q+O(\log(2g))$ partners. This cost is absorbed both by $g^\beta$
+and by $g^{\beta\gamma}$.
+
+If there is no
+$x_i\in(g^\beta,6g+1]$, the number of missing genuine differences
+through $g$ is $O(g^\beta)$. Apply the preceding
+estimate with $l=g$.
+
+If there is such an $x_i$, partition the interval into pieces of
+$l=\lfloor g^\beta/12\rfloor$ slots, padding the last if needed.
+For large $g$, $6l+1<g^\beta$, so inside a piece no difference
+uses this block or a later one. All earlier blocks end at
+$O(g^{1/3})$. The number of larger neighbours per element
+at genuine differences within its piece is therefore
+\[
+ O(g^\alpha+g^{1/3}+g^\delta\log(2g))=O(l^\gamma),
+\]
+since $\beta\gamma>\delta>\alpha$. Summing over the pieces gives
+$|D|\ll g l^{-c'}\ll g^{1-c}$ since $\beta c'>c$.
+
+This proves the required bound in all cases. The interval cuts,
+the recursion for exceptional starts and the split into six classes
+now apply without any change. This proves part 2.
+\end{proof}
+
+This obstruction concerns the information in the estimates, even
+when imposed simultaneously. It does not replace the primes in
+Ulam's question.

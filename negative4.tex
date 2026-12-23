@@ -1,0 +1,379 @@
+\section{Residues of the partners and the projected greedy path}
+\label{sec:negative4}
+
+Write $L_1(x)=\log x$ and $L_{j+1}(x)=\log L_j(x)$, only using
+these functions for sufficiently large arguments. Consider $W$
+successive steps from a seed of fixed length $m$. Let $G$ denote
+their mean gap. Put $L_j=L_j(W)$, $T=\max(G,L_1)$ and $k=\lceil L_3\rceil$.
+Let $\mathcal A_1$ consist of the distinct gaps $h$ in this block
+with $3\mid h$ and $h\le 2kT$. Each such gap uses a partner $h+1$
+congruent to $1$ modulo $3$.
+
+\begin{theorem}\label{thm:negative4}
+For all sufficiently large $W$ in terms of $m$,
+\begin{align}
+ \sum_{h\in\mathcal A_1} e^{-h/T}
+ &\gg \frac{L_1}{L_3 L_4} && (G\le L_1 L_2^2), \label{eq:negative-coarse}\\
+ \sum_{h\in\mathcal A_1} e^{-h/T}
+ &\gg \frac{L_1}{L_3 L_6} && (G\le L_1 L_2). \label{eq:negative-fine}
+\end{align}
+For every $\eta>0$, without restriction on $G$,
+\begin{equation}\label{eq:negative-growth}
+ G\gg_{m,\eta}\frac{L_1 L_2}{L_6^{1+\eta}} .
+\end{equation}
+On any infinite path, the chosen indices $i_n$ satisfy
+\[
+ \limsup_{n\to\infty}
+ \frac{i_n L_3(n)L_6(n)}{\log n}>0 .
+\]
+These bounds hold even for arbitrary successful choices.
+\end{theorem}
+
+For the minimum rule we also obtain a conclusion about the actual
+greedy decisions after deleting the primes outside one progression.
+
+\begin{corollary}\label{cor:negative-projection}
+Suppose an infinite greedy path satisfies
+$q_n\ll n\log n\,(\log\log n)^{2-\epsilon}$ for some fixed
+$0<\epsilon\le1$. In its subsequence $a_1<a_2<\cdots$
+of primes $1\bmod 3$,
+\begin{equation}\label{eq:negative-count}
+ \#\{j:a_j\le Y\}
+ \gg \frac{Y}{(\log Y)^{2-\epsilon}L_2(Y)^2 L_3(Y)} .
+\end{equation}
+Of the rows $a_j\le Y$, at most $O_m(Y/\log^2 Y)$ fail to give
+$a_{j+1}$ by the strict greedy rule with history $a_1,\ldots,a_j$.
+Thus the fraction of failures tends to zero, and this one list has
+runs of $\gg (\log Y)^\epsilon/(L_2(Y)^2 L_3(Y))$ consecutive
+correct steps through $Y$. Constants in the lower bounds may depend
+on the assumed growth bound. Finitely many failures would give an
+infinite greedy path entirely in the progression $1\bmod 6$.
+\end{corollary}
+
+The key to~\eqref{eq:negative-fine} is that the gaps are drawn
+from an earlier part of the same path. We count words at that earlier
+scale to prevent concentration in very small sets of residue classes.
+This permits us to use two groups of prime coordinates in the
+argument of \cite[Theorem~17]{Third}.
+
+\subsection{Concentration in residue classes at the earlier scale}
+
+We use the elementary sieve of \cite[Lemma~5]{Previous}. Its bound
+for $d$ prime translates in an interval of length $X$ is
+$X(Cd\log z/\log X)^d$ when primes through $z\ge 2d$ are omitted,
+the values exceed $X^{1/(20d)}$ and the remaining primes where
+roots collide have reciprocal sum at most one. For a progression
+whose common difference has all prime factors at most $z$,
+use its number of terms in place of $X$.
+The proof also works for $d=1$.
+
+\begin{lemma}\label{lem:negative-small}
+For large $U$, put $K=\lceil L_3(U)\rceil$, $b=\log K$ and
+$V=\log U\log\log U$. Suppose $D$ is a product of distinct primes
+at most $K^{11}$ and $E\subseteq\mathbb Z/D\mathbb Z$ has relative
+size at most $\exp(-b^{14})$. Then
+\[
+ \#\{j:q_j\le U,\ q_j\bmod D\in E\}
+ \ll_m \frac{U}{V b^5}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $N=\#\{j:q_j\le U\}$. By \cite[Theorem~7]{Previous},
+$N\ll_m U b^3/V$, since $L_4(U)^2L_5(U)\ll b^3$.
+Consider all windows of $K$ consecutive successful steps ending
+through $U$. Ignore starts $\le\sqrt U$, and also windows of span
+greater than $S=K^2 V$. There are at most $\sqrt U+KU/S$ ignored
+windows by telescoping. Count incidences with $E$ at the $K$ positions
+\emph{after} the start. Except for at most $m+2K$ boundary positions,
+each visit has $K$ incidences before the omissions.
+Windows with fewer than $K/b^9$ incidences contribute at most
+$NK/b^9$. After division by $K$, all these losses are
+$O_m(U/(V b^5))$.
+
+Fix a starting class modulo $D$ and a word of $K$ gaps of total
+length at most $S$. Its $K+1$ partial sums including zero give
+distinct translates. Take $z=100(K+1)^2\log(eS)$, which exceeds
+$K^{11}$ for large $U$. The prime divisors above $z$ of the
+product of the positive differences of the translates have
+reciprocal sum at most $\binom{K+1}{2}\log S/(z\log z)<1$.
+Since $\log z=O(K)$ and $\log D\le K^{11}\log(K^{11})=o(\log U)$,
+the sieve gives at most
+\[
+ \frac{U}{D}\left(\frac{C K^2}{\log U}\right)^{K+1}
+\]
+starts in the class.
+
+At each step there are at most $CS/\log S$ possible gaps, as
+$h+1$ must be prime. At a specified incidence with $E$, the preceding
+choices restrict $h$ to a translate of $E$ modulo $D$. In any one
+class there are $O(S\log K/(D\log S))$ choices by the one-form
+sieve with cutoff $K^{11}$. Indeed $\log D=o(\log S)$ as
+$\log S\sim \log\log U$, and small prime values are absorbed.
+Thus, for each starting class, the number of words with at least
+$K/b^9$ incidences is at most
+\[
+ 2^K(CS/\log S)^K
+ \big(C\log K\exp(-b^{14})\big)^{K/b^9}.
+\]
+Multiply by the sieve bound and sum over the $D$ starting classes.
+Since $S/\log S\ll K^2\log U$, the result is at most
+\[
+ \frac{U}{\log U}\exp\big(O(K\log K)-c K b^5\big)
+ =o\big(U/(V b^5)\big).
+\]
+Each such window contributes at most $K$ incidences, proving the lemma.
+\end{proof}
+
+\subsection{Two groups of prime coordinates}
+
+For a product $M$ of distinct primes put $B=(\mathbb Z/M\mathbb Z)^\times$
+and $\alpha=|B|/M$. Use normalized counting measure for the inner
+product and norms. For a nonnegative measure $\nu$ let
+$P_\nu f(x)=\sum_r\nu(r)f(x+r)$, and let $1_B$ also denote
+multiplication by the indicator.
+
+\begin{lemma}\label{lem:negative-spectral}
+Suppose $\nu$ is a probability measure with $M\max_r\nu(r)\le H$.
+Put $J=\alpha^{-2}(1+\log H)$. If every prime dividing $M$ exceeds
+$C J\log(2J)$ for a sufficiently large absolute $C$, then
+$\|1_B P_\nu 1_B\|_{2\to2}\le 3\alpha$.
+\end{lemma}
+
+\begin{proof}
+We record the parameter dependence in the proof of
+\cite[Lemma~18]{Third}. Take the characters $\chi$ with
+$|\sum_r\nu(r)\chi(r)|>\alpha$. Among them take a maximal collection
+$\chi_1,\ldots,\chi_t$ admitting no nontrivial multiplicative
+relation with exponents in $\{-1,0,1\}$. By maximality every character
+above the threshold is a product of these with such exponents.
+Choose phases so that $u_j=\operatorname{Re}(c_j\chi_j)$,
+$|c_j|=1$, has $\nu$-mean at least $\alpha$.
+The product $F=\prod_j(1+\alpha u_j/2)$ has uniform mean one.
+Thus $\log H\ge\log\sum_r\nu(r)F(r)\ge t\alpha^2/4$ by Jensen
+and $\log(1+x)\ge x-x^2$ for $|x|\le1/2$.
+
+Take a minimal set of $a$ prime coordinates separating all characters
+above the threshold. For each of these coordinates there is a quotient
+of two such characters nontrivial there and trivial on the other
+$a-1$ coordinates. Their $2^a$ subset products are distinct, whence
+$2^a\le(4a+1)^t$ by counting exponents. Thus $a\ll J\log(2J)$.
+Omitting the coprimality tests at these $a$ primes increases the
+density to at most $2\alpha$ and makes the characters above the
+threshold orthogonal on the enlarged set by averaging on the free
+coordinates. For the projection $Q$ onto their span this gives
+$\|1_B Q\|^2=\|Q1_B\|^2\le2\alpha$. The characters diagonalize
+$P_\nu$, whose norm on the complementary span is at most $\alpha$.
+Splitting along these spans proves the claim.
+\end{proof}
+
+Set
+\[
+ b=\log\log k,\quad R_0=b^{25},\quad R=(\log k)^{10},
+ \quad z=k^5,\quad
+ M_1=\prod_{R_0<p\le R}p,\quad M_2=\prod_{R<p\le z}p .
+\]
+For $M=M_1 M_2$ identify residues with pairs $(u,v)$ and
+$B=B_1\times B_2$. By Mertens' estimate the two densities satisfy
+\[
+ \alpha_1\asymp (\log b)/b,\qquad
+ \alpha_2\asymp b/\log k.
+\]
+
+\begin{lemma}\label{lem:negative-product}
+Assume $G\le L_1 L_2$. On $\mathcal A_1$ take $w_h=e^{-h/T}$ and
+put
+\[
+ A=\sum_{h\in\mathcal A_1}w_h+\frac{L_1}{k b^2},\qquad
+ \mu(r)=\frac1A\left(\sum_{h\in\mathcal A_1,\ h\equiv r\bmod M} w_h
+                         +\frac{L_1}{M k b^2}\right).
+\]
+Then $\|1_B P_\mu 1_B\|_{2\to2}\ll (\log b)/\log k$ for all
+sufficiently large $W$ in terms of $m$.
+\end{lemma}
+
+\begin{proof}
+The one-form sieve for $h+1$ in a class modulo $M$, omitting
+primes through $z$, gives $O(kT\log k/(M L_2))$ choices, since
+$\log M\ll k^5\log k=o(L_2)$ and $\log(2kT/M)\sim L_2$.
+Hence $M\max_r\mu(r)\le k^5$ eventually.
+
+Let $\rho(u)=\sum_v\mu(u,v)$. The set
+$E=\{u:M_1\rho(u)>\exp(b^{15})\}$ has relative size at most
+$\exp(-b^{15})$. For $\sqrt T\le U\le T^2$ we have
+$K=\lceil L_3(U)\rceil\sim\log k$ and $\log K\sim b$.
+Lemma~\ref{lem:negative-small} applies with $D=M_1$ to the shift
+of $E$ by one. Every distinct gap counted here gives a distinct
+earlier term $h+1$. Thus partial summation, using the trivial bound
+outside this range, gives
+\[
+ \sum_{h\in\mathcal A_1,\ h\bmod M_1\in E} w_h
+ \ll_m \frac{T}{L_2 k b^5}.
+\]
+Indeed $\log U\asymp L_2$, $\log\log U\sim k$ there and the
+weight at a term $q$ is $e^{1/T}e^{-q/T}$.
+Including the uniform mass yields $\rho(E)\ll_m b^{-3}$.
+
+For $M_1\rho(u)\ge 1/k$ the conditional distribution $\mu_u$ of
+$v$ satisfies $M_2\max_v\mu_u(v)\le k^6$, so
+Lemma~\ref{lem:negative-spectral} gives
+$\|1_{B_2}P_{\mu_u}1_{B_2}\|\le3\alpha_2$.
+Here $J\ll (\log k)^3$ and $R=(\log k)^{10}$ suffices.
+The remaining $u$ have total mass at most $1/k$. It follows that
+\[
+ \|1_B P_\mu 1_B\|
+ \le k^{-1}+3\alpha_2\|1_{B_1}P_\rho 1_{B_1}\|.
+\]
+Indeed, in a bilinear form with two test functions, first fix $u$
+and the starting coordinate modulo $M_1$. Bound the inner form
+on the second group by $3\alpha_2$ times the two slice norms.
+The slice norms are nonnegative functions on the first group
+with unchanged full $L^2$ norms, giving the inequality.
+
+In the last operator discard $E$ at cost $\rho(E)\le\alpha_1$
+for sufficiently large $W$ in terms of $m$, and normalize
+the remaining mass to a probability. Its maximum times
+$M_1$ is at most $2\exp(b^{15})$. Now $J\ll b^{17}$ and
+$R_0=b^{25}$ suffices for Lemma~\ref{lem:negative-spectral}.
+The resulting norm is $O(\alpha_1)$, proving the bound.
+\end{proof}
+
+\subsection{Counting the windows and projecting the minimum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative4}]
+First assume $G\le L_1 L_2^2$ and set $X=WG$, so $\log X\sim L_1$.
+Away from $2,3$, every change from $2$ to $1$ modulo $3$ must
+use the prime $3$, hence starts a twin-prime pair. The two-form
+sieve with fixed cutoff bounds the number of such starts in any
+interval of length $X$ by $O(X/\log^2 X)$, including small values.
+The changes in the other direction number at most one more.
+Consequently all except $O(X/\log^2 X)$ steps have $3\mid h$,
+and windows of $k$ steps meeting an exception number $o(W)$.
+
+At least $W/2-O(k)$ windows have span at most $2kT$ by telescoping.
+Discard the exceptions just described and starts at primes at most
+$\sqrt W$. We recall the sieve count from the proof of
+\cite[Theorem~17]{Third} to include the larger range of $G$.
+For partial sums $0=s_0<s_1<\dots<s_k$ of a word let
+$\Delta=\prod_{i<j}(s_j-s_i)$. Discard words where $\Delta$ has at
+least $k^3$ distinct prime divisors in $(z,(\log T)^2]$.
+Their number is at most
+\[
+ \frac{(4kT)^k}{(k^3)!}
+ \left(\binom{k+1}{2}\sum_{p\le(\log T)^2}\frac1p\right)^{k^3}
+ \le (4kT)^k\exp(-c k^3\log k).
+\]
+Indeed the product of any $k^3$ such primes is at most
+$\exp(O(k^4))\le T$. For each prime the bad residues in the gap
+variables lie on at most $\binom{k+1}{2}$ hyperplanes, so the
+Chinese remainder theorem gives the bound in the box $[1,2kT]^k$.
+Each word has at most $X(Ck^2/L_1)^{k+1}$ starts by the sieve with
+cutoff $100(k+1)^2\log(2kT)$, as in Lemma~\ref{lem:negative-small}.
+Thus the discarded windows number $o(W)$ since $\log(T/L_1)=O(k)$.
+
+For every remaining word the reciprocal sum of prime divisors of
+$\Delta$ above $z$ is at most
+\[
+ k^3/z+\binom{k+1}{2}\frac{\log(2kT)}
+ {(\log T)^2\log((\log T)^2)}=o(1).
+\]
+For $D=1$ or $D=M$, in each class modulo $D$ the sieve with
+cutoff $z$ gives at most
+\[
+ \frac{X}{D}\left(\frac{C k\log k}{L_1}\right)^{k+1}
+\]
+starts. Here $\log D=o(\log X)$ and every retained value exceeds
+the sieve threshold. Put $A_0=\sum_{h\in\mathcal A_1} e^{-h/T}$.
+The product of weights in any retained word is at least $e^{-2k}$.
+Taking $D=1$ bounds the count of words by $e^{2k} A_0^k$, so
+\[
+ W\ll X\left(\frac{C k\log k}{L_1}\right)^{k+1}e^{2k} A_0^k.
+\]
+Taking $k$th roots gives~\eqref{eq:negative-coarse} because
+$G k\log k/L_1\le\exp(O(k))$.
+
+Now suppose $G\le L_1 L_2$ and take $D=M$. All $k+1$ visited
+residues must lie in $B$. Using the measure in
+Lemma~\ref{lem:negative-product}, the number of pairs of words
+and starting classes is at most
+\[
+ M e^{2k} A^k
+ \langle 1_B,(1_B P_\mu 1_B)^k1_B\rangle
+ \ll M e^{2k} A^k\left(\frac{C\log b}{\log k}\right)^k .
+\]
+The first bound follows by expanding the nonnegative weights,
+including the added uniform mass. Multiplying by the bound per
+class and taking $k$th roots gives $A\gg L_1/(k\log b)$.
+Since $\log b\sim L_6$, removing the smaller uniform mass
+proves~\eqref{eq:negative-fine}.
+
+To see the feedback into growth, write $N(u)=\#\{j:q_j\le u\}$.
+If $N(u)\ll_m u F(u)/(L_1(u)L_2(u))$ for a fixed product $F$
+of iterated logarithms of orders at least four, write $F^+$ for
+the product obtained by increasing every order by one. In the
+range $G\le L_1 L_2$, partial summation over $\sqrt T\le u\le T^2$
+with the trivial bound outside gives
+\[
+ A_0\le \sum_j e^{-(q_j-1)/T}
+ \ll_m \frac{T F^+(W)}{L_2 L_3}.
+\]
+Combining with~\eqref{eq:negative-fine} gives
+$G\gg_m L_1 L_2/(L_6 F^+(W))$, since this lower bound for $T$
+forces $T>L_1$. The bound holds also for larger $G$.
+Applying it to the whole path through $u$ gives the same counting
+estimate with $F$ replaced by $L_6 F^+$, by comparing logarithms
+when $N(u)>\sqrt u$ and trivially otherwise.
+Starting with $F=L_4^2 L_5$ from \cite[Theorem~7]{Previous},
+three applications give $F=L_6 L_7^3 L_8^2$.
+This implies~\eqref{eq:negative-growth}.
+
+Finally, suppose $i_n=o(\log n/(L_3(n)L_6(n)))$ along an infinite
+path. Then $q_n\ll n L_1(n)L_2(n)$. To see this by induction,
+let $r_n=\lfloor L_1(n)/(L_3(n)L_6(n))\rfloor$.
+For all large $n$, $i_n\le r_n<n$ and
+$r_n L_1(r_n)L_2(r_n)=o(L_1(n)L_2(n))$.
+The bound $q_j\le Cj L_1(j)L_2(j)$ for $j\le n$ above a fixed
+initial cutoff implies $q_{i_n}\le q_{r_n}=o(C L_1(n)L_2(n))$,
+so the bound propagates to $n+1$ on increasing $C$ for the
+initial range. Summing the resulting gap bound actually gives
+$q_n=o(n L_1(n)L_2(n))$. For the whole block of $n-m$ steps
+we can thus apply~\eqref{eq:negative-fine}. But its distinct gaps
+number at most $\max_{m\le j<n}i_j=o(L_1(n)/(L_3(n)L_6(n)))$
+by eventual monotonicity of the comparison function, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:negative-projection}]
+For large $Y$ take
+\[
+ W=\left\lfloor\exp\left(
+ \frac{cY}{(\log Y)^{2-\epsilon}L_2(Y)}\right)\right\rfloor
+\]
+with a sufficiently small fixed $c>0$. In the first $W$ steps
+$G\ll L_1 L_2^{2-\epsilon}$, $k\sim L_2(Y)$ and $L_2\sim\log Y$.
+Thus $2kT+1\le Y$. Each distinct gap counted
+in~\eqref{eq:negative-coarse} gives a different term of the
+subsequence through $Y$, proving~\eqref{eq:negative-count}.
+
+If consecutive terms of the subsequence are consecutive on the
+path after the seed, their partner must be $1\bmod 3$. Deleting the
+other terms preserves this winner and cannot introduce a smaller
+one. Each remaining pair with $a_{j+1}\le Y$ contains a return from
+$2$ to $1$ modulo $3$, apart from seed and small prime exceptions.
+The disjoint intervals therefore charge distinct twin-prime starts.
+This costs $O_m(Y/\log^2Y)$ by the two-form sieve, plus at most one
+pair crossing $Y$. Dividing the list at failures gives the stated
+run length. If there are only finitely many failures, take a prefix
+ending beyond the last failure as seed.
+\end{proof}
+
+Some returns also preserve the minimum. Suppose the step from
+$a_j$ after the seed uses a prime $s\equiv2\bmod 3$ and the next
+step uses $3$, giving $a_{j+1}=a_j+s+1$. The projected step is
+correct exactly when $s+2$ occurs strictly before $a_j$. Indeed
+this is the only possible partner, and any smaller projected
+partner would be smaller than $s$ and would already have won.
+In particular, if $s$ itself was generated, $s+2$ is prime and
+$s+2<a_j$, then the earlier visit to $s$ necessarily took this
+twin-prime step, since $3$ was available and $2$ cannot win.
+Neither this observation nor a zero fraction of failures implies
+that there are only finitely many failures.

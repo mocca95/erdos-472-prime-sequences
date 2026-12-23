@@ -1,0 +1,179 @@
+\section{Forbidding earlier partners while keeping all primality tests}
+\label{sec:veto4}
+
+Here every prime is still allowed as a seed term and as a destination.
+Only the use of earlier terms as partners is restricted. Write $P$ for
+the primes, and use the iterated logarithms of
+Section~\ref{sec:negative4}.
+
+\begin{theorem}\label{thm:veto4}
+For any prescribed $U_0$ there are pairwise disjoint sets
+$E_x\subseteq P\cap(U_0,x)$ indexed by primes $x$. Put
+$E=\bigcup_x E_x$. Every finite seed terminates under each of the
+following two rules.
+\begin{enumerate}
+\item At every step forbid the partners in $E$.
+\item At current prime $x$ forbid just the partners in $E_x$.
+\end{enumerate}
+In both cases take the least prime obtainable from the remaining
+earlier partners. For every interval $I$ of $Y$ consecutive integers
+and every fixed $\eta>0$, as $Y\to\infty$,
+\begin{align}
+ |E\cap I|&\ll \frac{Y L_3(Y)}{L_1(Y)L_2(Y)},&
+ |E\cap[1,Y]|&\ll_\eta
+       \frac{Y L_6(Y)^{1+\eta}}{L_1(Y)L_2(Y)}.
+ \label{eq:veto4-union}
+\end{align}
+Only $O(1+L_2(Y))$ rows in $I$ have nonempty $E_x$, and
+\begin{equation}\label{eq:veto4-pair}
+ |E_x\cap I|\ll \frac{Y\log\log(3x)}{(\log Y)^2}.
+\end{equation}
+Under the second rule all the bounds of
+Section~\ref{sec:complete4} for almost all starts continue to hold,
+including the additional omissions allowed there.
+\end{theorem}
+
+We first make the bound on short blocks independent of the seed
+length. The issue is that even a block arbitrarily far beyond a long
+seed may use many small partners from that seed.
+
+\begin{lemma}\label{lem:veto4-block}
+If $W+1$ increasing primes have successive gaps $h$ with $h+1$ prime,
+their mean gap satisfies $G\gg L_1(W)L_2(W)/L_3(W)$ for large $W$,
+with an absolute constant.
+\end{lemma}
+
+\begin{proof}
+Use $L_i=L_i(W)$, $k=\lceil L_3\rceil$, $T=\max(G,L_1)$,
+$X=WG$ and $z=k^5$. We may take $G\le L_1 L_2$.
+Put $M=\prod_{5\le p\le z}p$, $B=(\mathbb Z/M\mathbb Z)^\times$ and
+$\alpha=|B|/M\asymp 1/\log k$. On $B$ form the matrix
+\[
+ K(u,v)=\sum_{\substack{1\le h\le 2kT,\ h+1\in P\\
+                         h\equiv v-u\bmod M}} e^{-h/T}.
+\]
+The terms $h+1\le z$ contribute at most $z$ to its operator norm,
+as each shift is a restricted permutation. The remaining matrix is
+bounded entrywise by
+\[
+ \frac{CT\log k}{M L_2}\,\ind_{v-u+1\in B}.
+\]
+Indeed apply the one-form sieve of Section~\ref{sec:negative4} with
+cutoff $z$ in each class on $jT<h\le(j+1)T$, then sum with weights
+$e^{-j}$. Here $\log M=o(\log T)$ and $\log T\sim L_2$, so the
+small prime values below the sieve threshold are absorbed.
+
+The indicator matrix is a tensor product over $p\mid M$. At $p$ put
+$d=p-1$. The local matrix $A$ has $d-1$ ones per row and column
+except for a full row at $1$ and a full column at $-1$. For the
+vectors $f(v)=1+\ind_{v=-1}/(d-1)$ and $g(u)=1+\ind_{u=1}/(d-1)$,
+\[
+ Af\le \lambda g,\qquad A^{\mathsf T}g\le \lambda f,\qquad
+ \lambda=d-1+1/(d-1).
+\]
+Thus $\|A\|\le\lambda$ by the weighted Schur test. Since
+$\lambda=p(1-1/p)^2(1+O(p^{-2}))$, the product norm is
+$O(M\alpha^2)$. Consequently $\|K\|\ll T/(L_2\log k)$.
+
+Apply the word count in the proof of Theorem~\ref{thm:negative4}
+with this $M$. The short windows, the exclusion of starts at most
+$\sqrt W$ and the discard of words with many prime divisors of
+$\Delta$ use only the primality of the visited points. No restriction
+modulo $3$ on the gaps is needed here. There remain $\gg W$ windows
+of span at most $2kT$, with at most
+$(X/M)(Ck\log k/L_1)^{k+1}$ starts per word and starting class.
+The number of possible pairs of a word and a starting class is at most
+$e^{2k}\mathbf 1^{\mathsf T}K^k\mathbf 1\le e^{2k}M\|K\|^k$,
+since the product weight of each word is at least $e^{-2k}$.
+Hence
+\[
+ 1\ll \frac{G k\log k}{L_1}
+       \left(\frac{CkT}{L_1L_2}\right)^k .
+\]
+The prefactor is at most $\exp(O(k))$. Taking roots forces
+$T\gg L_1L_2/k$, and therefore $T=G$ for large $W$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:veto4}]
+Enumerate the pairs consisting of a finite seed and one of the two
+rules. Initially all sets are empty. At stage $j\ge1$ choose $U>U_0$
+above the seed and above the square of the previous frozen endpoint.
+For seed length $m$, require also that on any path with this seed
+length and arbitrary successful choices, the number of terms through
+$Y$ for every $Y\ge U$ is at most
+\[
+ \frac{Y L_6(Y)^{1+1/j}}{L_1(Y)L_2(Y)}.
+\]
+This follows from~\eqref{eq:negative-growth} with $\eta=1/(2j)$.
+For more than $\sqrt Y$ terms apply it to the steps after the seed,
+whose number then has logarithm comparable to $\log Y$, and absorb
+the constant by increasing $U$. Fewer terms satisfy the bound directly.
+
+Run the indicated rule with all restrictions already imposed, until
+it stops or first chooses a partner exceeding $U$. This takes finitely
+many attempts. Otherwise an infinite increasing sequence of primes
+would have all gaps after the seed at most $U$, contrary to arbitrarily
+long blocks of composite integers, for instance those following a
+sufficiently large factorial. If it stops, freeze through the larger
+of $U$ and its last term.
+
+In the other case let $x$ be the current prime, before appending
+the proposed destination. Put in $E_x$ exactly the previously
+available earlier terms $q$ of this history for which $x+q-1$
+is prime. Every such $q$ exceeds $U$ by minimality, even if some
+smaller partners were already forbidden. Thus $x>U$ is a new row.
+No earlier winner of this run is removed under either interpretation
+of the new restriction, since all used partners were at most $U$.
+For the rule being processed there is now no winner at $x$.
+Freeze through $x$. All later changes involve both rows and partners
+above the frozen endpoint. This proves termination for both rules
+and disjointness of the sets.
+
+Nonempty rows grow at least by squaring, giving the asserted count
+in any interval of length $Y$ (at most one row can exceed $2Y$
+there). Consider the last stage contributing a partner to $I$.
+If an earlier stage contributes too, the endpoint $F$ frozen just
+before the last stage satisfies $F^2-F\le Y$, since $I$ meets both
+$[1,F]$ and $(F^2,\infty)$. All earlier contributions together then
+cost $O(\sqrt Y)$. For the last stage the partners in $I$ belong to
+one history beyond its seed. All terms of that history in $I\cap(U,\infty)$ are consecutive
+in the history and include every such partner, so Lemma~\ref{lem:veto4-block} gives the first bound
+in~\eqref{eq:veto4-union}, again separating counts below $\sqrt Y$.
+For $I=[1,Y]$ the last contributing stage has $U<Y$. The choice
+of $U$ gives the second bound once $1/j\le\eta$, and the finitely
+many earlier stages contribute only a fixed finite set.
+
+Finally the two prime tests on $q$ and $q+x-1$ give
+\[
+ |E_x\cap I|\ll \frac{Y}{(\log Y)^2}
+           \prod_{\substack{p\mid x-1\\p\ge3}}\frac{p-1}{p-2}.
+\]
+Indeed in the proof of \cite[Lemma~5]{Previous} take primes
+$5\le p\le Y^{1/40}$, with root density $\rho_p=1/p$ at divisors of
+$x-1$ and $2/p$ elsewhere. The same second moment and truncation
+apply since $\rho_p\le2/p<1/2$. In the resulting upper bound
+$O(Y\prod_p(1-\rho_p))$ each such divisor costs $(p-1)/(p-2)$.
+Values at most $Y^{1/40}$ cost $O(Y^{1/40})$.
+By Mertens' estimate the factors through $\log(3x)$ cost
+$O(\log\log(3x))$, and larger prime divisors have bounded reciprocal
+sum. This proves~\eqref{eq:veto4-pair}. In particular for
+$Y\ge x^\delta$, $\delta>0$ fixed, the bound is
+$O_\delta(YL_2(Y)/L_1(Y)^2)$.
+
+For the second rule, in each gap $J$ in the proof of
+Theorem~\ref{thm:complete4} first set aside the rows with a veto.
+For $g=|J|$ these cost $O(1+\log\log(3g))$ even in normalized
+coordinates, where the primes lie in an interval of length $6g$.
+The remaining bad starts in $J$ satisfy exactly the same neighbour
+bound as before, since a surviving destination anywhere in $J$
+still prevents failure within the prescribed horizon. Apply
+\eqref{eq:complete4-robust} to these starts and absorb the set-aside
+rows in $O(g^{1-c})$. The recursion and the split into residue
+classes are unchanged.
+\end{proof}
+
+The two rules concern availability only. In particular the second
+one permits each individual prime to be forbidden as a partner in
+at most one row. The estimates for almost all starts therefore
+coexist with universal termination in this modified rule. They
+leave open what happens when every earlier term remains available.

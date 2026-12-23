@@ -9,6 +9,68 @@ $q_n+q_i-1$ with $1\le i<n$, stopping if none exists.
 [Ulam's question](https://erdosproblemaday.com/problem/472) asks whether
 any seed continues forever. This question remains open.
 
+## Fifth paper · Prescribed lifetimes and rare interventions
+
+[Fifth paper (PDF)](output/pdf/fifth.pdf) · [LaTeX source](fifth.tex) · [Research log](RESEARCH.md)
+
+For almost every large prime $p$, each prescribed finite lifetime
+in a fixed range occurs with $p$ in either position of a two-prime
+seed. The other prime may depend on the lifetime and position.
+[Theorems 1 and 2](chain5.tex) count true greedy trajectories,
+including the final failure. [Theorem 20](terminal5.tex) fixes the
+terminal prime and shows how many histories can reach the same
+failure. See the [terminal-prime experiment](terminal5.py) and
+[reference output](terminal5.txt).
+
+[Theorem 7 and Corollary 8](repair5.tex) keep a single history
+forever if one may use a missing smaller prime once at a failure.
+The number of strict steps between these interventions can tend
+to infinity. Any genuine trajectory with appended terms in $B$
+distinct constructed blocks must contain at least $B-1$ terms
+outside the constructed list. This prevents extracting an
+infinite trajectory by deletions and finitely many additions.
+
+* [Recurrent instructions](negative5.tex) impose prime patterns and
+  divisibility constraints on certain hypothetical infinite paths.
+* [Theorem 12](access5.tex) gives a **conditional** affirmative answer
+  with positive-slope translates at polynomial heights. The required
+  estimates are unproved. It uses lemmas from the fourth paper.
+* [Five](rough5.tex), [three](tres5.tex) and [two](chen5.tex) prime
+  factors at the destination give **modified** survival estimates.
+  The two-factor result guarantees $\lfloor M^{0.004}\rfloor$ steps
+  for every sufficiently large complete seed through $6M+1$ in
+  the progression $1\bmod6$.
+* [Pair enumeration](chain5.py) and [output](chain5.txt).
+  [Intervention search and verification](repair5.py) and
+  [output](repair5.txt). Run `make check-fifth` with Python 3.10+
+  and `make fifth` with pdfLaTeX.
+
+## Fourth paper · Complete seeds and simultaneous translates
+
+[Fourth paper (PDF)](output/pdf/fourth.pdf) · [LaTeX source](fourth.tex) · [Research log](RESEARCH.md)
+
+For almost every large prime $P$, the seed of all primes through $P$
+makes at least $\lfloor(\log\log P)/43\rfloor$ further steps. This
+**unconditional** estimate allows many earlier partners to be omitted,
+even with different choices at each step. The initial list grows
+with $P$. Theorem 7 gives a **conditional** answer for a single
+finite seed under a uniform prime tuple estimate for ordinary
+translates of the same sign. The hypothesis is unproved.
+
+* [Complete seeds](complete4.tex) and [comparison sets](barrier4.tex).
+  The same horizon bounds can hold in a subset of the primes
+  in which every seed terminates.
+* [Progressions from one extra form](ap4.tex) and [the conditional proof](positive4.tex).
+  The hypothesis requires neither prescribed residue classes nor
+  reflected forms.
+* [Growth bounds and projection to one residue class](negative4.tex).
+* [Restrictions on partners](veto4.tex) and [a simultaneous upper bound
+  for every prefix](row4.tex). With all primality tests unchanged,
+  forbidding some partners at just one row each can force every
+  seed to stop. This is a modified rule.
+* [Finite checks](complete4.cpp), [independent verification](verify_complete4.py)
+  and [reference output](complete4.txt). Run `make check-fourth` to reproduce them and `make fourth` to build the paper.
+
 ## Third paper · Conditional survival and exact finite lifetimes
 
 [Third paper (PDF)](output/pdf/third.pdf) · [LaTeX source](third.tex) · [Research log](RESEARCH.md)

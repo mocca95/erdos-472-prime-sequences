@@ -1,0 +1,174 @@
+\section{Recovering progression counts with one extra form}
+\label{sec:ap4}
+
+In this section all forms have the same slope. Write $L=\log Y$,
+$I=[Y/4,Y/3]$, and $P_b(t)=6(t+b)+1$ for an integer $b$.
+For a set $\mathcal B$ of $k$ distinct shifts put
+\[
+ F_{\mathcal B}(t)=\prod_{b\in\mathcal B}\ind_{P_b(t)\ {\rm prime}},
+ \qquad
+ J_{\mathcal B}=\int_I\frac{dt}{\prod_{b\in\mathcal B}\log P_b(t)}.
+\]
+For squarefree $m$ coprime to $6$, define
+\[
+ \mathfrak S_{m,c}(\mathcal B)=\prod_p
+ \frac{\Prb(P_b(t)\ne0\bmod p\ \text{for all }b\in\mathcal B)}
+ {(1-1/p)^k},
+\]
+where $t$ is uniform modulo $p$ when $p\nmid m$ and equal to $c$
+modulo $p$ otherwise. Write $\mathfrak S$ for $m=1$.
+
+\begin{theorem}\label{thm:ap4}
+Suppose that uniformly for $1\le k\le L^{0.06}$ and
+$Y\le P_b(t)\le V$ throughout $I$ we have
+\begin{equation}\label{eq:ap4-plain}
+ \sum_{t\in I\cap\mathbb Z}F_{\mathcal B}(t)
+ =\mathfrak S(\mathcal B)J_{\mathcal B}+O(Y\epsilon).
+\end{equation}
+With the same value bounds and $1\le k\le L^{0.06}-1$, it follows that
+\begin{equation}\label{eq:ap4-classes}
+ \sum_{\substack{t\in I\cap\mathbb Z\\t\equiv c\bmod m}}F_{\mathcal B}(t)
+ =\frac{\mathfrak S_{m,c}(\mathcal B)}m J_{\mathcal B}
+ +O\left(\frac Ym E\right)
+\end{equation}
+uniformly for the following choices and all classes $c$.
+\begin{enumerate}
+\item For $V=\exp(L^{202})$ and $\epsilon=\exp(-L^{0.3})$,
+take $m\le\exp(L^{0.1})$ and $E=\exp(-0.49L^{0.3})$.
+\item For $V=Y^A$ with fixed $A>2$ and $\epsilon=Y^{-0.02}$,
+take $m\le Y^{0.008}$ and $E=Y^{-0.002+o(1)}$.
+\end{enumerate}
+\end{theorem}
+
+The extra form has shift near $Y^2$. Averaging its primality indicator
+in a prescribed class of \emph{shifts} detects coprimality in the
+summation variable. Its mean square error can be computed without any
+progression estimate for that variable.
+
+\subsection{Averaging a singular series over the auxiliary shift}
+
+Fix $d\mid m$ and set $a_d=\varphi(d)/d$. Use the set
+\[
+ \mathcal H=\{h\in[Y^2,Y^2+Y]\cap\mathbb Z:6(h+c)+1\equiv0\bmod d\},
+ \qquad N=|\mathcal H|\asymp Y/d .
+\]
+For $p\ge5$ let $r_p$ be the number of roots of the original tuple
+modulo $p$, and $g_p$ the indicator that $c$ is not one of them.
+If some $r_p=p$, then $p\le k<Y$ and both sides of the desired
+prime count vanish apart from the error. Hence take $r_p<p$ and set
+\[
+ A_d=\prod_{p\mid d}\left(1-\frac{g_p}{p-r_p}\right).
+\]
+We claim that
+\begin{equation}\label{eq:ap4-average}
+ \frac{a_d}N\sum_{h\in\mathcal H\setminus\mathcal B}
+ \frac{\mathfrak S(\mathcal B\cup\{h\})}{3}
+ =\mathfrak S(\mathcal B) A_d + O(Y^{-\eta/3}),
+\end{equation}
+where $\eta=1/1000$ in case 1 and $\eta=1/4$ in case 2.
+For the background on averaging the effect of one more shift, see
+\href{https://arxiv.org/abs/1004.1084}{Pintz, Theorem 1}.
+We give the details for the present ranges and the congruence on $h$.
+
+The factor $3$ comes from $2,3$. For $p\ge5$ the ratio of local
+factors after adding $h$ is
+\[
+ T_p(h)=\frac{1}{1-1/p}
+ \left(1-\frac{\ind_{h\notin\mathcal B\bmod p}}{p-r_p}\right).
+\]
+Its mean over a uniform residue is $1$. For $p\mid d$ the product
+of these factors times $a_d$ is $A_d$. Also
+$\mathfrak S(\mathcal B)\le\exp(O(k\log L))=Y^{o(1)}$.
+Indeed through $L^{300}$ use Mertens' estimate. Above this cutoff,
+primes where two roots coincide divide a product of differences
+whose logarithmic absolute value is $O(k^2\log V)$. Their positive
+contribution to the logarithm is $O(k^3\log V/L^{300})$, and all
+other local factors there are at most one.
+
+It remains to average the product over $p\nmid 6d$. For
+$p\le 2k+4$ in this product the combined factor $U(h)$ is
+nonnegative of period $Q=\prod_{5\le p\le2k+4,\ p\nmid d}p=Y^{o(1)}$
+and mean one. For the other primes write
+\[
+ T_p(h)=C_p\left(1+
+ \frac{\ind_{p\mid D(h)}}{p-r_p-1}\right),\qquad
+ C_p=1-\frac{r_p}{(p-1)(p-r_p)},\qquad
+ D(h)=\prod_{b\in\mathcal B}(h-b).
+\]
+Here $0<C_p\le1$ and $\prod C_p$ converges. Expand the factors
+in parentheses over squarefree $e$ supported on these primes,
+with $\lambda(e)=\prod_{p\mid e}(p-r_p-1)^{-1}$ and
+$r(e)=\prod_{p\mid e}r_p$. For $e\le Y^{1/2}$ the Chinese remainder
+theorem gives
+\[
+ \frac1N\sum_{h\in\mathcal H\setminus\mathcal B}
+ U(h)\ind_{e\mid D(h)}
+ =\frac{r(e)}e+O\left(\frac{Q(r(e)+k)}{N}\right).
+\]
+Indeed, for each of $r(e)$ classes modulo $e$ the weights summed
+over the $Q$ residues are $Q$, and at most $k$ shifts were removed.
+The errors summed with weights $\lambda(e)$ are $Y^{-1+o(1)}d$,
+using $\prod_{p\le Y^{1/2}}(1+2k/p)=Y^{o(1)}$.
+
+For retained $h$ the integer $D(h)$ is nonzero. Its tail satisfies
+\[
+ \sum_{\substack{e\mid D(h)\\ e>Y^{1/2}}}\lambda(e)
+ \le Y^{-\eta/2}\prod_{p\mid D(h)}(1+2p^{-1+\eta})
+ \le Y^{-\eta/2+o(1)}.
+\]
+Indeed $D(h)$ has $O(1+k\log V)$ distinct prime divisors. Summing
+$n^{-1+\eta}$ over that many initial positive integers gives
+$O((1+k\log V)^\eta)=o(L)$ in both cases. Multiplication by $U(h)$
+costs at most $Q$. The corresponding tail of the means is bounded by
+$Y^{-\eta/2}\prod_p(1+2k/p^{2-\eta})=Y^{-\eta/2+o(1)}$.
+The full product of means, including the $C_p$, is one.
+This proves~\eqref{eq:ap4-average}.
+
+\subsection{The coprimality indicator}
+
+Write $\ell=\log(6Y^2)$ and define
+\[
+ B_d(t)=\frac{a_d\ell}{3N}\sum_{h\in\mathcal H}
+ \ind_{P_h(t)\ {\rm prime}},\qquad
+ G_d(t)=\ind_{(t-c,d)=1}.
+\]
+As every $P_h(t)$ exceeds $d$, we have $B_dG_d=B_d$ pointwise.
+Denote the mean over the integers of $I$ by $\Ex_I$, with
+$n_I=|I\cap\mathbb Z|$. We will use
+\begin{equation}\label{eq:ap4-weighted}
+ \Ex_I F_{\mathcal B}B_d
+ =\mathfrak S(\mathcal B) A_d\frac{J_{\mathcal B}}{n_I}
+ +O(L\epsilon).
+\end{equation}
+To see this, discard $h\in\mathcal B$ at cost $O(kL/N)$ and apply
+\eqref{eq:ap4-plain} with one more form to each remaining term.
+The auxiliary logarithm is $\ell+O(1/Y)$ throughout $I$.
+Thus~\eqref{eq:ap4-average} gives the displayed main term. Its error
+$O(Y^{-\eta/3})$, the change in logarithm and the discarded terms
+are all $O(\epsilon)$ in the indicated ranges.
+
+The one-form estimate gives $\Ex_I B_d=a_d+O(L\epsilon)$.
+For $h'\in\mathcal H$ take $\mathcal B=\{h'\}$ in
+\eqref{eq:ap4-weighted}. Now $g_p=0$ at every $p\mid d$, so
+$A_d=1$ and $\mathfrak S(\mathcal B)=3$.
+Averaging over $h'$ and multiplying by $a_d\ell/3$ gives
+$\Ex_I B_d^2=a_d+O(L^2\epsilon)$. Also
+$\Ex_I G_d=a_d+O(d/Y)$ by periodicity. The pointwise identity yields
+\[
+ \Ex_I|B_d-G_d|^2
+ =\Ex_I B_d^2-2\Ex_I B_d+\Ex_I G_d\ll L^2\epsilon .
+\]
+By Cauchy--Schwarz,~\eqref{eq:ap4-weighted} holds with $G_d$ in
+place of $B_d$ and error $O(L\sqrt\epsilon)$.
+
+Finally $\sum_{d\mid m}\mu(d)G_d(t)=\ind_{t\equiv c\bmod m}$
+by squarefreeness, and
+\[
+ \mathfrak S(\mathcal B)\sum_{d\mid m}\mu(d)A_d
+ =\mathfrak S(\mathcal B)\prod_{p\mid m}\frac{g_p}{p-r_p}
+ =\frac{\mathfrak S_{m,c}(\mathcal B)}{m}.
+\]
+The resulting absolute error is $O(Y\,2^{\omega(m)}L\sqrt\epsilon)$.
+In case 1 use $2^{\omega(m)}\le m\le\exp(L^{0.1})$, and in case 2
+use $2^{\omega(m)}=Y^{o(1)}$ since $\omega(m)!\le m$.
+These give~\eqref{eq:ap4-classes} and prove Theorem~\ref{thm:ap4}.

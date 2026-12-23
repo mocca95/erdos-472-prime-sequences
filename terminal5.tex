@@ -1,0 +1,87 @@
+\section{Fixing the terminal prime instead}
+\label{sec:terminal5}
+
+We can impose the exact first-success condition on each incoming
+step and still reach the same failure from many different histories.
+Here the common initial part of these histories is short.
+
+\begin{theorem}\label{thm:terminal5}
+Fix $K\ge1$ and $\epsilon>0$. There is $c=c(K,\epsilon)>0$
+such that, for all sufficiently large $X$, all but at most
+$\epsilon X/\log X$ primes $s\in[X,2X]$ have the following property.
+For every integer $1\le k\le K$ there are $\gg_K X/(\log X)^{k+1}$
+two-prime seeds $(p,q)$ that stop at $s$ after exactly $k$ steps.
+Their immediate predecessors of $s$ are distinct for each $k$.
+Each seed still works with the same steps and the same failure
+after prepending any subset of the primes through
+$c\log X\log\log X$ in increasing order.
+
+More precisely, for $0<c\le c_K'$ fixed sufficiently small and
+every fixed $A>0$, outside $O_{K,A,c}(X/(\log X)^A)$ primes $s$
+the simultaneous conclusion with all these prefixes is equivalent to
+\begin{equation}\label{eq:terminal5}
+ s+h-1\text{ is composite for every prime }h\le c\log X\log\log X .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Put $D=\log X$, $Y=cD\log D$.
+Condition~\eqref{eq:terminal5} is necessary by taking the full
+prefix at the final row. First exclude primes $s$ for which
+$s+h-1$ is prime for some prime $h\le Y$. Applying
+\eqref{eq:chain5-extra} and \eqref{eq:chain5-avg} to the single
+form $t$ on $[X,2X]$, with $G_h=t+h-1$, bounds their number by
+\[
+ \ll \frac X{D^2}\frac Y{\log Y}\ll cX/D .
+\]
+The constants are absolute for sufficiently large $X$ depending
+on $c$. Choose $c$ small enough to spend at most half the
+exceptional allowance.
+
+For a remaining $s$ prescribe $p=s-k(q-1)$ and take
+\[
+  \frac{s}{k+3/4}\le q\le\frac{s}{k+1/4}.
+\]
+Thus $Y<p<q$ and $p\gg_K X$ for large $X$.
+In variables $u=s,t=q$ use the $k+1$ required prime forms
+\[
+ q,\qquad s-j(q-1)\quad(1\le j\le k).
+\]
+Their linear parts are pairwise nonproportional. At bounded primes
+$q\equiv1$ passes the local tests. All forms are of size
+$\asymp_K X$ on the indicated region. To use
+Lemma~\ref{lem:chain5-count}, divide $[X,2X]$ into a fixed number
+of cells of length at most $X/(100(K+1))$ and use the union of
+the corresponding $q$ intervals as the rectangle base on each
+cell. For a cell $[a,b]$ even the opposite corners give
+\[
+ s-k(q-1)\ge\frac{a/4-k(b-a)}{k+1/4}+k\gg_K X .
+\]
+Each individual interval has length $s/(2(k+3/4)(k+1/4))$.
+With exponent $\max(A,3)$ and $B=1$, the lemma gives a set $E$
+of $O_{K,A}(X/D^{\max(A,3)})$ integers independent of $c$.
+For primes $s\notin E$ satisfying~\eqref{eq:terminal5} we have
+$\gg_K X\mathfrak S(s)/D^{k+1}$ choices for each $k$, with
+$\mathfrak S(s)\gg_K1$ for each list.
+
+The intended outputs are $x_i=s-(k-i)(q-1)$ for $1\le i\le k$.
+The winners are $p$, then $q$ repeatedly. At $q$ the only earlier
+competitors are prefix primes. At $x_i$ for $i<k$, the smaller
+competitors are $p$ and the prefix primes. Their extra tests
+are nonconstant in $q$ and lie strictly between successive
+listed values. At $s$ the prefix is already excluded, and the
+tests with $p,q,x_i$ for $i<k$ as partners are nonconstant
+and exceed $s$. None of these extra forms is identical to a
+required one. As in the proof of Theorem~\ref{thm:chain5-word},
+\eqref{eq:chain5-extra} and \eqref{eq:chain5-avg} bound the
+relative cost of all exclusions by
+$O_K((\log D)/D+Y/(D\log Y))$. This is small enough for all fixed $0<c\le c_K'$, proving
+sufficiency. For the first assertion take $c$ satisfying both
+this bound and the earlier exceptional allowance.
+The predecessor is $q$ for $k=1$ and $s-q+1$ for $k>1$,
+in either case injective in $q$.
+\end{proof}
+
+This permits a common prefix containing \emph{all} primes up to
+$Y$, with the rest of the history varying. It gives no such
+freedom once a particular seed and its trajectory are fixed.

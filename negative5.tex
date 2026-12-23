@@ -1,0 +1,186 @@
+\section{Prime tuples forced by recurrent instructions}
+\label{sec:negative5}
+
+Put $x_n=q_n-1$. A lag $d$ means that the step from row $n$
+uses $x_{n+1}=x_n+x_{n-d}$. A fixed instruction instead uses
+$x_{n+1}=x_n+c$ with $c=q_i-1$ for a fixed earlier index $i$.
+Call a word recurrent if every finite factor occurs arbitrarily
+far to the right. All results of this section apply even when
+the partner is chosen arbitrarily among successful ones.
+
+\begin{theorem}\label{thm:negative5}
+Suppose an infinite path has a recurrent tail of instructions.
+\begin{enumerate}
+\item If the only instructions are lags $1,2$, infinitely often
+three terms at positions $j,j+2,j+3$ are
+\[
+                 p,\qquad 2p-1,\qquad 3p-2 .
+\]
+If runs of lag $2$ have bounded length, the path also has the
+following divisibility property. For every sufficiently late
+path prime $p$ and every $a\ge1$, all sufficiently late terms
+are $1\bmod p^a$, with the threshold allowed to depend on $p,a$.
+\item With lags $1,2$ and any finite list of fixed instructions,
+either the same triple occurs infinitely often or there is
+an infinite list of pairwise distinct affine forms
+$A_j t+B_j$ with integer coefficients and $A_j>0$
+such that, for every $k$, the first $k$ forms occur as
+consecutive path primes for infinitely many positive integers $t$.
+\item If the only instructions are lags $1,3$, infinitely often
+two terms at positions $j,j+2$ are $p,2p-1$.
+\end{enumerate}
+\end{theorem}
+
+The forms in part 2 are one fixed list for all $k$. Their parameter
+can depend on $k$. The proof uses the finite-state return argument
+of \cite[Section on recurrence of the instructions]{Continuation}.
+We extend it to affine maps, and from a single rank drop to divisibility
+by arbitrarily high powers.
+
+\subsection{Divisibility and simultaneous prime values}
+
+More generally consider a recurrent word $w=w_0w_1\cdots$
+on a finite alphabet of integral affine maps on $\mathbb Z^s$.
+Suppose the first coordinate of the state $y_j$ is $q_{b+j}-1$,
+where $y_{j+1}=A_{w_j}y_j+c_{w_j}$. The usual window
+$(x_n,\ldots,x_{n-D})^{\mathsf T}$ works for lags at most $D$
+and fixed instructions. One may also store finitely many earlier
+values in registers, copy them, replace them with the current
+value, or use one as the partner. This permits unbounded lags.
+
+For a factor $v$ let $A(v)$ be the product of its linear parts,
+first letter acting first. Write $P_j=A(w_0\cdots w_{j-1})$ and
+$r=\min_v\operatorname{rank}_{\mathbb Q} A(v)$ over nonempty factors.
+\begin{proposition}\label{prop:negative5}
+In this setting $r\ge1$. For every sufficiently late path prime
+$p$ and every $a\ge1$, all $r$-rowed minors of $P_j$ are divisible
+by $p^a$ for all sufficiently large $j$. For $r=1$ the affine
+forms conclusion of Theorem~\ref{thm:negative5} holds. If also
+all maps are linear, the forms can be taken to be $A_jt+1$ and
+the divisibility property of part 1 holds.
+\end{proposition}
+
+\begin{proof}
+A rank-zero block would send every input to the same state and
+give the same prime at each recurrence. After the first occurrence
+of a minimum-rank factor every longer prefix has rational rank $r$.
+
+For clarity, work modulo $p=q_{b+n}$ with $n$ beyond this point.
+If $\operatorname{rank}_{\mathbb F_p} P_j$ never drops after
+$n$, then the images of the full state space by the affine
+prefix maps have constant size from $n$ onwards. Write $V$ for
+the image at $n$. At any positive offset $k$ where the first
+$n$ letters repeat, the map from time $n$ to $n+k$ sends $V$
+into $V$, hence permutes it. Consider the permutations arising
+for arbitrarily long prefix matches. This is a nonempty finite
+set closed under multiplication. Indeed, take a match at $k$
+of length $L\ge n$ for the first permutation and then a match
+at $\ell$ of length $k+L$ for the second. The match at $\ell+k$
+of length $L$ gives their composition, since the maps from $n$
+to $n+k$ are copied at offset $\ell$. Thus the identity occurs.
+This repeats $y_n$ modulo $p$, giving a later prime divisible by $p$.
+
+It follows that some prefix has all $r$-rowed minors divisible
+by $p$. Take $a$ disjoint copies of this prefix by recurrence.
+The Cauchy--Binet formula applied to the copies and intervening
+blocks gives divisibility by $p^a$ from then on. When $r=1$
+and the maps are linear this applies to every coordinate of
+$P_j y_0$, proving the assertion for the primes themselves.
+
+Finally suppose $r=1$. Fix a factor of rank one and the infinite
+continuation after one occurrence. At the end of any copy, the
+state lies on a fixed line $u+t v$, where $u$ is the image of
+zero under the affine block and $v$ is a primitive integer
+direction vector. Thus $t$ is integral. Orient $v$ so its first
+coordinate is positive, which is possible since the first
+coordinates are unbounded. Applying the fixed continuation
+gives integral affine forms in $t$ for the primes starting at the
+end of the block. Each finite initial list is realized at
+arbitrarily late copies by recurrence, and there $t$ tends to
+positive infinity. Consequently the slopes are positive and
+the forms are distinct. For linear maps $u=0$ and all the
+constant terms are one.
+\end{proof}
+
+\subsection{Returns between steps of maximum lag}
+
+The following test applies to any maximum lag $D$. Call all
+other instructions markers. There must be a marker, since lag
+$D$ alone is invertible modulo every prime on the window of
+$D+1$ coordinates, contradicting Proposition~\ref{prop:negative5}.
+At each marker retain the $D$ most recent coordinates just before
+the step. The marker ignores the discarded oldest coordinate.
+For a marker $e$ followed by $k$ copies of lag $D$, up to the
+next marker, let $C(e,k)$ be the $D$ by $D$ linear part from
+one retained window to the next.
+
+\begin{lemma}\label{lem:negative5}
+If the lengths $k$ are bounded, some occurring $C(e,k)$
+is singular over $\mathbb Q$. In that case $r\le D-1$.
+\end{lemma}
+
+\begin{proof}
+If all are nonsingular, choose a sufficiently late path prime
+$p$ exceeding all their absolute determinants. From the first
+marker to any later marker the map on retained windows has
+rank $D$ modulo $p$. Including that later marker still gives
+rank $D$ on full windows, since it copies the retained coordinates
+into the last $D$ positions. The initial steps before the first
+marker have invertible linear part. Thus the prefix ranks remain
+$D$ from the first marker onwards, contradicting
+Proposition~\ref{prop:negative5}, since the rational rank is
+at most $D$ there. For a singular transition the block starting
+at its marker and including the next marker factors through the
+singular map, proving $r\le D-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:negative5}]
+Take $D=2$ first. After a fixed instruction using a prime $s$,
+a run of lag $2$ is bounded in length in terms of $s$ alone.
+Indeed, modulo $s$, start the invertible lag-$2$ map at
+$(x_n,x_{n-1},s-1)$ just before that instruction. After one
+application this gives the true window, and it remains correct
+through the run. If the vector has period $h\le s^3$, take
+$1\le t\le h$ with $t+2\equiv0\bmod h$. The first coordinate at
+time $t$ equals the third coordinate at time $t+2$ on the periodic
+orbit, hence is $-1\bmod s$. A run of length at least $s^3$
+would imply $s\mid q_{n+t}$ with $q_{n+t}>s$.
+
+Hence unbounded runs of lag $2$ force an occurrence of
+$1,2,2,2$, and recurrence gives infinitely many. Starting
+with $x_n=x$, $x_{n-1}=y$ and $z=x+y$, the successive new
+values are
+\[
+                       z,\quad z+y,\quad 2z,\quad 3z .
+\]
+This gives the triple with $p=z+1$. For bounded runs,
+Lemma~\ref{lem:negative5} gives $r=1$, proving part 2.
+Without fixed instructions all markers are lag $1$. For $k=0,1,2$
+the successive pairs before the next marker are
+$(z,x),(z+y,z),(2z,z+y)$, with determinants $-1,-1,2$
+in $(x,y)$. Thus some $k\ge3$ is necessary, giving the same
+triple. The maps are linear, so Proposition~\ref{prop:negative5}
+gives the claimed divisibility.
+
+Now take lags $1,3$. Both must occur, as a single lag alone is
+invertible on its own window. If two successive lags $1$ occur,
+there is a factor $1,1,3$ at the end of such a run. From
+$x_n=x$, $x_{n-1}=y$ this gives $z,x+z,2z$ with $z=x+y$,
+as required. Otherwise the markers $1$ are isolated. Write
+$x_{n-2}=u$. A marker followed by five lags $3$ gives
+\[
+       z,\quad z+u,\quad z+u+y,\quad 2z+u,\quad
+       3z+u,\quad 4z+2u .
+\]
+Again the last term is twice the term two places earlier.
+If this factor is absent then every $k$ lies in $\{1,2,3,4\}$.
+Reading off the three most recent values from the display
+and the starting window gives determinants of absolute value
+one for all four transitions. This contradicts
+Lemma~\ref{lem:negative5}.
+\end{proof}
+
+The recurrence assumption concerns the instructions, not just
+the existence of the individual lags. The argument does not rule
+out a nonrecurrent path, nor does it force any particular finite
+set of instructions for an unrestricted path.

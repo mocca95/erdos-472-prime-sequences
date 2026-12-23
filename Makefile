@@ -69,3 +69,34 @@ output/pdf/third.pdf: third.tex tuples.tex polynomial.tex obstruction.tex dynami
 check-third: | tmp
 	$(PYTHON) lifetimes.py > tmp/lifetimes.txt
 	diff -u lifetimes.txt tmp/lifetimes.txt
+
+.PHONY: fourth check-fourth
+fourth: output/pdf/fourth.pdf
+output/pdf/fourth.pdf: fourth.tex ap4.tex positive4.tex complete4.tex barrier4.tex negative4.tex veto4.tex row4.tex
+	mkdir -p tmp/pdfs output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs fourth.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs fourth.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs fourth.tex
+	cp tmp/pdfs/fourth.pdf $@
+tmp/complete4: complete4.cpp | tmp
+	$(CXX) $(CXXFLAGS) $< -o $@
+check-fourth: tmp/complete4
+	tmp/complete4 > tmp/complete4.txt
+	diff -u complete4.txt tmp/complete4.txt
+	$(PYTHON) verify_complete4.py
+
+.PHONY: fifth check-fifth
+fifth: output/pdf/fifth.pdf
+output/pdf/fifth.pdf: fifth.tex chain5.tex repair5.tex negative5.tex access5.tex rough5.tex tres5.tex chen5.tex terminal5.tex
+	mkdir -p tmp/pdfs output/pdf
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs fifth.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs fifth.tex
+	pdflatex -halt-on-error -interaction=nonstopmode -output-directory=tmp/pdfs fifth.tex
+	cp tmp/pdfs/fifth.pdf $@
+check-fifth: | tmp
+	$(PYTHON) chain5.py > tmp/chain5.txt
+	diff -u chain5.txt tmp/chain5.txt
+	$(PYTHON) repair5.py > tmp/repair5.txt
+	diff -u repair5.txt tmp/repair5.txt
+	$(PYTHON) terminal5.py > tmp/terminal5.txt
+	diff -u terminal5.txt tmp/terminal5.txt

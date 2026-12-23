@@ -1,0 +1,246 @@
+\section{A smaller budget when the omissions depend on the row}
+\label{sec:row4}
+
+We can make the union of the forbidden sets considerably smaller
+on initial intervals if we require termination only under the
+second rule. The main ingredient is a bound for genuine prime
+partners in all prefixes of one history at once. The exceptional
+set of rows can depend on that history.
+
+\begin{lemma}\label{lem:prefix4}
+Let $X$ be large, $L=\log X$, $l=\log L$, and take any
+$H\subseteq [1,X]\cap\mathbb Z$. Write
+\[
+ V(Y)=H\cap[1,Y],\qquad
+ B(x,Y)=\#\{u\in V(Y):x+u-1\text{ is prime}\}.
+\]
+Outside $O(X/L^5)$ integers $\sqrt X<x\le X$, simultaneously for
+all $L^{1/4}\le Y\le X$,
+\begin{align}
+ B(x,Y)&\ll Y/(\log Y)^4 && (Y\le L^{200}), \label{eq:tiny4}\\
+ B(x,Y)&\ll \frac{\log l}{L}\left(|V(Y)|+Y/L^{10}\right)
+              && (Y>L^{200}). \label{eq:prefix4}
+\end{align}
+Constants are absolute.
+\end{lemma}
+
+\begin{proof}
+For the first bound use dyadic upper endpoints $Z$ from
+$L^{1/4}$ through $2L^{200}$. For any ten distinct shifts up
+to $Z$ the number of simultaneous successes is
+$O(X(l/L)^{10})$ by the elementary sieve of
+\cite[eq.~(13)]{Continuation}, since $2L^{200}=o(X)$. If the count
+through $Z$ exceeds $Z/(\log Z)^4$, it contributes
+$\gg (Z/(\log Z)^4)^{10}$ ordered tuples. Summing first over
+at most $Z^{10}$ tuples and then over $O(l)$ endpoints gives
+$O(X/L^6)$ exceptional rows for large $X$.
+
+For the other bound it suffices to treat a fixed $Y>L^{200}$
+with $O(X/L^8)$ exceptions. To pass to all $Y$, group the integer
+endpoints by the dyadic ranges of both $Y$ and
+$|V(Y)|+Y/L^{10}$ and take the largest endpoint in each group.
+This costs $O(L^2)$ choices and bounded factors. Endpoints just
+above the real cutoff with the same integer part as the cutoff
+can be included by starting the argument at $\lfloor L^{200}\rfloor$.
+Write $V=V(Y)$ and $m=\max(|V|,Y/L^{10})$.
+
+\paragraph{The small primes.}
+Put $w=l^8$, $Q=L^{100}$ and let $G(n)$ indicate avoidance of
+zero modulo all primes $w<p\le Q$. We claim that, except for
+$O(X/L^{10})$ integers $1\le x\le X$,
+\begin{equation}\label{eq:sieved4}
+ \sum_{u\in V} G(x+u-1)\ll m(\log l)/l .
+\end{equation}
+Use the $k$th moment with $k=\lceil l\rceil$. For a positive
+difference $a$ put $f(a)=\sum_{p\mid a,\ p>w}1/p$. Expansion
+over squarefree divisors gives
+\[
+ \sum_{a\le Y}e^{l^5 f(a)}
+ \le Y\prod_{w<p\le Y}\left(1+\frac{e^{l^5/p}-1}{p}\right)
+ \ll Y,
+\]
+since $l^5\sum_{p>w}p^{-2}=o(1)$. Among ordered $k$-tuples in
+$V$ count only those with distinct coordinates, using the falling
+factorial moment. For any one coordinate and a specified second
+index there are $O(Y e^{-l^5/k^2})$ choices for that second
+coordinate with $f(a)>1/k^2$ on the absolute difference. Thus
+the number of tuples having any such difference is at most
+\[
+ O\left(m^k k^2(Y/m)e^{-l^5/k^2}\right)
+ \ll m^k\exp(-l^3/2).
+\]
+At any count exceeding $C m(\log l)/l$ the falling factorial
+is at least half the ordinary power, since $m\ge L^{189}$.
+
+For every remaining tuple let $r_p$ be its number of distinct
+residues at $p$. Then
+\[
+ \prod_{w<p\le Q}(1-r_p/p)
+ \le \exp\left(-k\sum_{w<p\le Q}1/p+
+              \sum_{w<p\le Q}(k-r_p)/p\right)
+ \ll (C_0\log l/l)^k .
+\]
+Indeed the second sum is at most one by the pairwise tests and
+the first uses Mertens' estimate. The count divided by $X$ is at
+most this product plus $O(e^{-l^2})$. To see this, truncate
+inclusion and exclusion at the even integer $s=2\lceil l^2\rceil$
+over primes. The model gap is bounded by
+$(O(k\log l))^s/s!$ and the rounding error by
+$(2kQ)^{s+1}/X$. After division by half the $k$th power
+of the threshold, the exceptional fraction is
+$O((C_0/C)^k)+O(\exp(-l^2/2))$. Taking $C>e^{11}C_0$
+proves~\eqref{eq:sieved4}.
+
+Let $G^+$ be the even truncation at $s$ for a single integer.
+It majorizes $G$ pointwise and is nonnegative. The same two
+consecutive truncations show that
+$\sum_{n\le2X}(G^+(n)-G(n))\ll X e^{-l^2}$.
+By Markov's inequality we may therefore replace $G$ by $G^+$
+in~\eqref{eq:sieved4} after $O(X/L^{10})$ further exceptions.
+
+\paragraph{Sieving larger primes without a loss at each moment.}
+For $D=X^{1/20}$ let $d$ range over squarefree products of primes
+$Q<p\le X^{1/200}$ with $d\le D$. Put
+\[
+ A=\sum_d\frac1{\varphi(d)},\quad
+ f_p(n)=\frac{1-p\ind_{p\mid n}}{p-1},\quad
+ f_d=\prod_{p\mid d}f_p,\qquad
+ R(n)=\left(A^{-1}\sum_d f_d(n)\right)^2 .
+\]
+Here $f_1=1$. Then $R$ is one on primes exceeding $\sqrt X$.
+Its mean over complete periods is $1/A$ by orthogonality, and
+$A\gg L/l$. Indeed, before the restriction $d\le D$ the sum
+is $\asymp L/l$ by Mertens' estimate, and under the normalized
+weights the average of $\log d$ is at most $L/200+O(1)$.
+
+It remains to show that on translates by $V$ the function
+$F=G^+(R-1/A)$ has small sum. It is a divisor sum
+\[
+ F(n)=\sum_{d\le D^2 Q^s} a_d\ind_{d\mid n},
+ \qquad |a_d|\le C L^2\,3^{\omega(d)},
+\]
+supported on squarefree $d$. In fact the coefficient of
+$\ind_{e\mid n}$ before squaring in the definition of $R$
+is bounded by $e/\varphi(e)\ll L$ by expanding $f_d$ and
+summing $1/\varphi(d/e)$ over $e\mid d$. For the square there
+are $3^{\omega(d)}$ ordered decompositions of a squarefree
+least common multiple. The factors from $G^+$ have disjoint
+prime support and coefficients bounded by one.
+
+Writing $e(t)=\exp(2\pi i t)$, expand each divisor indicator
+in additive characters and collect reduced fractions. The
+coefficient at $a/q$, $(a,q)=1$, is
+\[
+ c_q=\sum_{q\mid d}a_d/d,\qquad
+ |c_q|\ll L^5\,3^{\omega(q)}/q,
+\]
+using $\prod_{p\le X}(1+3/p)\ll L^3$.
+All frequencies have $Q<q\le D^2Q^s\le X^{1/8}$, since
+$R-1/A$ has mean zero and the small prime factors are disjoint.
+For every $q$ we have
+\[
+ \sum_{a\bmod q}\left|\sum_{u\in V} e(au/q)\right|^2
+ =q\#\{u,v\in V:u\equiv v\bmod q\}\le (Y+q)m.
+\]
+Distinct reduced frequencies have circular spacing at least
+$X^{-1/4}$. Hence the mean square over $1\le x\le X$ of
+$\sum_{u\in V} F(x+u-1)$ is at most a constant times the sum
+of the squared Fourier coefficients of this sum. Indeed each
+off-diagonal average is $O(X^{-3/4})$ and there are at most
+$X^{1/4}$ frequencies, so Cauchy--Schwarz suffices. The resulting
+bound is
+\[
+ \ll m L^{10}\sum_{Q<q\le X^{1/8}}
+         9^{\omega(q)}(Y+q)/q^2
+ \ll m L^{19}(1+Y/Q),
+\]
+since $\sum_{q\le X}9^{\omega(q)}/q\ll L^9$ by the Euler product.
+As $m\ge Y/L^{10}$ and $Y\ge\lfloor L^{200}\rfloor$, this gives
+an error at most $m/L^2$ except on a fraction
+$O(L^{23}(1+Y/Q)/m)=O(L^{-67})$ of the rows by Chebyshev's
+inequality.
+Finally $B(x,Y)$ is bounded by the sum of $G^+ R$ at $x+u-1$,
+since these arguments exceed $\sqrt X$. Combine the error
+estimate with~\eqref{eq:sieved4} divided by $A$ to obtain
+\eqref{eq:prefix4}.
+\end{proof}
+
+\begin{theorem}\label{thm:row4}
+There are sets $F_x$ of primes below $x$, indexed by primes $x$,
+such that for every $\eta>0$ and all sufficiently large $Y$,
+\begin{equation}\label{eq:rowbudget4}
+ \#\bigg([1,Y]\cap\bigcup_x F_x\bigg)
+ \ll_\eta \frac{Y L_3(Y)L_6(Y)^{1+\eta}}{L_1(Y)^2 L_2(Y)},
+\end{equation}
+and every finite prime seed terminates when partners in $F_x$
+are unavailable at $x$. Nonempty $F_x$ occur only on a sequence
+$x_{j+1}>x_j^3$, with $F_{x_j}\subset(x_{j-1}^3,x_j)$ for $j>1$.
+Every forbidden partner $p$ satisfies $x+p-1$ prime.
+\end{theorem}
+
+\begin{proof}
+Suppose an infinite path uses the genuine minimum rule beyond
+some fixed initial segment. Let $H$ now be its entire history,
+$M(Y)=|H\cap[1,Y]|$, and $U$ a large threshold above the segment.
+Consider the successful earlier partners at $x$, meaning all
+$p\in H\cap[1,x)$ with $x+p-1$ prime.
+We claim that for any fixed $\eta>0$ we can find a row $x>U$
+where all these partners exceed $U$ and their count through $Y$
+satisfies the bound in~\eqref{eq:rowbudget4} for every large $Y$.
+By increasing $U$, the implicit constant can be taken to be one.
+
+If $M(Y)\le Y/(\log Y)^3$ for all sufficiently large $Y$, increase
+$U$ beyond that threshold. Some later row must use a partner
+above $U$, since otherwise the path would have bounded gaps.
+Minimality excludes smaller successful partners at this row, and
+the counting bound follows directly.
+
+Otherwise take arbitrarily large $X$ with $M(X)>X/L^3$,
+$L=\log X$, and $B=L^{1/4}>U$. Among the rows
+$\sqrt X<x\le X$ there are $\gg X/L^3$ whose winning partner
+exceeds $B$. Indeed four consecutive wins with partners at most
+$B$ require five primes at distinct partial sums of four positive
+gaps at most $B$. The same elementary sieve as in
+Lemma~\ref{lem:prefix4} bounds the number of such starts by
+$O(B^4 X(l/L)^5)=o(X/L^3)$ with $l=\log L$. Group successive
+rows in disjoint groups of four to obtain the claim.
+
+We can thus take such a row outside the exceptional set in
+Lemma~\ref{lem:prefix4} applied to $H\cap[1,X]$. Below $B$ there
+are no successful earlier partners. Through $L^{200}$ use
+\eqref{eq:tiny4}. For $L^{200}<Y\le X$, Theorem~\ref{thm:negative4}
+gives
+\[
+ M(Y)\ll_{H,\eta}
+ \frac{Y L_6(Y)^{1+\eta/2}}{L_1(Y)L_2(Y)}
+\]
+by applying~\eqref{eq:negative-growth} to the path after its fixed
+initial segment, as in Theorem~\ref{thm:veto4}.
+Since $(\log Y)\log l/L\ll L_3(Y)$, by separating at
+$\log Y=\sqrt L$, inequality~\eqref{eq:prefix4} gives
+\eqref{eq:rowbudget4} for this list. The spare factor
+$L_6(Y)^{\eta/2}$ absorbs all fixed constants by taking $U$ large
+enough. Above $X$ use eventual monotonicity of the bound.
+This proves the claim.
+
+Enumerate all finite nonempty prime seeds. At stage $j$ take $U$
+above the seed, above the cube of the last modified row, and above
+twice the endpoints of previously frozen finite paths. Run the
+current rule. If the seed already terminates, freeze it. Otherwise
+it follows the genuine rule past all previous modified rows.
+Use the claim with exponent parameter $1/j$ and threshold enlarged
+past that initial segment. Put $F_x$ equal to the entire selected
+list of successful earlier partners at $x$. This leaves the path to
+$x$ unchanged and stops it there. Freeze through $x$ and continue.
+All decisions persist. For the last list meeting $[1,Y]$, all earlier
+ones lie below $Y^{1/3}$, giving~\eqref{eq:rowbudget4} for the union
+once $1/j\le\eta$, with finitely many initial stages harmless.
+The construction need not decide algorithmically whether a path
+is infinite.
+\end{proof}
+
+The proof for the second rule at the end of Section~\ref{sec:veto4}
+applies here as well. In particular all the horizon estimates still
+hold. Even a total budget $o(Y/\log^2 Y)$ through $Y$ on the partner
+side, with no partner ever removed twice, can suffice to terminate
+every seed under this modified rule.

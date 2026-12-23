@@ -1,0 +1,470 @@
+\section{A polynomial range for positive translates}
+\label{sec:access5}
+
+Write $P(u)=6u+1$, $S=\{u\ge1:P(u)\text{ is prime}\}$ and
+$\tau=1/2000$. We work throughout with integer coordinates in $S$.
+At $x$ the least earlier $h<x$ with $x+h\in S$ wins.
+The complete seed through $M\in S$ is the increasing list of
+$S\cap[1,M]$.
+
+\paragraph{Hypothesis.}
+Let $I=[Y/4,Y/3]$, $L=\log Y$ and
+$1\le k\le L^{0.06}$. For distinct integer shifts $b_1,\ldots,b_k$
+assume the estimate
+\begin{equation}\label{eq:access5}
+ \sum_{t\in I\cap\mathbb Z}\prod_{i=1}^k\ind_{t+b_i\in S}
+ =
+ \prod_p\frac{1-\nu_p/p}{(1-1/p)^k}
+ \int_I\frac{dt}{\prod_{i=1}^k\log P(t+b_i)}
+ +O(Y\epsilon),
+\end{equation}
+where $\nu_p$ counts the roots modulo $p$ of
+$\prod_i P(t+b_i)$. Require $P(t+b_i)\ge Y$ throughout $I$.
+The estimate is to hold uniformly in two ranges.
+\begin{enumerate}
+\item For $P(t+b_i)\le Y^3$ use $\epsilon=Y^{-0.02}$.
+\item Allow one value to be as large as $Y^{3000}$, keeping all
+the other bounds $Y^3$, and use $\epsilon=\exp(-L^{0.3})$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:access5}
+Under~\eqref{eq:access5}, for every sufficiently large $M\in S$
+the complete seed through $M$ continues forever. Each appended step
+from $x$ has size at most $J(x)=\lfloor x^\tau\rfloor$.
+\end{theorem}
+
+The hypothesis asks for a power saving in the first range.
+Compared with \cite[Theorem 7]{Fourth}, all translates are now
+polynomially bounded. Compared with the polynomial reduction of
+the third note, there are no reflected forms, no prescribed
+residue classes and no tuples of order $L/\log L$.
+The argument below uses a moment of \emph{fixed} order to control
+long steps. It charges rows without an available partner of size
+at most $D$ for at most $O(D)$ possible skipped points at that
+scale. Our assumptions remain unproved, even for two forms.
+
+\subsection{Data from the short windows}
+
+Here are the parts of \cite[Lemmas 8--10]{Fourth} used below,
+including the range changes. For a scale $Y$ put
+\[
+ I^*_Y=[Y/8,2Y],\quad
+ T(Y)=\lfloor\exp(L^{0.005})\rfloor,\quad
+ K(Y)=\lfloor L^{1.01}\rfloor,\quad U(Y)=\exp(L^{0.03}).
+\]
+For $U=U(Y)$ set $b_U=\prod_{p\le U}(1-1/p)^{-1}$,
+$g(s)=\ind_{p\nmid P(s)\ (p\le U)}$ and
+$\lambda_s=b_U/\log P(s)$.
+For each fixed $H\subseteq S$ the construction of
+\cite[Lemma 10]{Fourth} gives lists $\mathcal D_Y(n)\subseteq[1,2K(Y)]$
+depending only on $H$ and $n$ modulo the product of the primes
+$5\le p\le L^{0.02}$. Use the weights of that note,
+\[
+ f_Y(n)=\frac{\ind_{n\in S}}{\lambda_n}
+ \prod_{d\in\mathcal D_Y(n)}
+ \frac{\ind_{n-d\notin S}}{1-\lambda_{n-d}g(n-d)}
+ \qquad(n\in I^*_Y).
+\]
+We record the consequences needed for any fixed $H$.
+\begin{enumerate}
+\item $\sum_{I^*_Y} f_Y^2\ll Y\exp(L^{0.012})$ and
+$0\le f_Y\le\exp(O(L^{0.04}))$.
+\item Call $n\in S\cap I^*_Y$ an anchor if for every
+$1\le d\le T(2Y)$ with $n-d\in S$ there is some $h\in H$,
+$1\le h\le d$, with $n-d+h\in S$.
+If
+\begin{equation}\label{eq:access5loss}
+ \sum_{I^*_D\setminus H} f_D\le D(\log D)^{-10}
+\end{equation}
+holds at both $D=N=K(Y)$ and
+$D=R=\lfloor\exp((\log N)^{50})\rfloor$, then the weight
+of all nonanchors at $Y$ is at most $Y L^{-300}$.
+\item For $x>2Y$ with $P(x+2Y)\le Y^{2100}$ we have
+\begin{equation}\label{eq:access5pair}
+ \sum_{n\in I^*_Y} f_Y(n)\ind_{x+n\in S}\gg Y L^{-2}.
+\end{equation}
+\end{enumerate}
+In item 3 the conditional expectation in the residue model of
+\cite[Lemma 8]{Fourth} equals $g(n)g(x+n)b_U/\log P(x+n)$.
+There are at most two excluded classes per prime, so Mertens'
+estimate gives the asserted lower bound.
+
+To check the ranges, \cite[Theorem 6]{Fourth} in case 2 gives the
+progression version of~\eqref{eq:access5} for the first range with
+$k\le L^{0.06}-1$, squarefree $m\le Y^{0.008}$ coprime to $6$
+and error $(Y/m)Y^{-0.002+o(1)}$. In the main term divide by $m$
+and at $p\mid m$ evaluate the avoidance condition in the prescribed
+class instead of averaging. For the second range the case 1 proof
+applies unchanged with $m\le\exp(L^{0.1})$ and error
+$O((Y/m)e^{-0.49L^{0.3}})$. Its sole additional shift is
+$Y^2+O(Y)$, and the original upper bound on the logarithms still
+holds. In the interval reduction of \cite[Lemma 8]{Fourth} the
+scale is at least $Y^{0.9}$ for every nontrivial use. All ordinary
+sites have size $O(Y)$ and the single larger value is at most
+$Y^{2100}$. These fit the new upper bounds. Thus the short-window
+proofs and the final weighted pair count of
+\cite[Theorem 7]{Fourth} apply in precisely the stated ranges.
+
+\subsection{A truncated divisor sum on the history}
+
+In the rest of this section take $a=1/1000$ and $r=8000$. Put
+\[
+ u_p(s)=\frac{1-p\ind_{p\mid P(s)}}{p-1},\qquad
+ u_d(s)=\prod_{p\mid d}u_p(s),\qquad
+ B_D(s)=\sum_{d\le D^a}u_d(s).
+\]
+Here and in sums involving $u_d$, denominators are squarefree and
+coprime to $6$, with $u_1=1$. The sum $B_D$ is signed.
+The identity
+$1+u_p(s)=\ind_{p\nmid P(s)}/(1-1/p)$ explains its normalization.
+
+\begin{lemma}\label{lem:access5center}
+Write $l=\log D$ and $I_D=[D/4,D/3]$. Suppose
+$\sum_{I_D^*\setminus H}f_D\le D l^{-250}$. Uniformly for
+positive integers $q$ with $\log q\le l^{210}$,
+\[
+ \sum_{h\in I_D\cap H} f_D(h) B_D(q+h)\gg D l^{-0.03}.
+\]
+\end{lemma}
+\begin{proof}
+In this proof $U=U(D)$ and $K=K(D)$. We first justify the
+weighted comparison on progressions that will be used to average
+the signed sum. For $m\le D^{2a}$ squarefree and coprime to $6$,
+the sum of $f_D$ in $I_D$ in any one residue class modulo $m$
+equals its model integral in that class up to
+$O((D/m)e^{-l^{0.05}})$. Use independent uniform residues at
+the primes through $z=D^{0.01}$, conditioned at $p\mid m$ on
+the prescribed class, and multiply the integral by $1/m$.
+Given all residues, each site surviving these primes succeeds
+independently with probability $b_z/\log P(s)<1/2$.
+In $f_D$ keep the original $g,\lambda$ at $U$.
+
+For detail, use the first transfer step of
+\cite[Lemma 8]{Fourth}. Split by the small classes through $l^{0.02}$,
+omitting incompatible choices. Truncate the product of inverse
+weights and the two Bonferroni bounds for the missing sites at
+orders within two of $l^{0.054}$. The inverse expansion has
+coefficient sum and summed variations at most $\exp(O(l^{0.04}))$
+and tail at most $\exp(-l^{0.053})$ since $K\lambda_s\ll l^{0.04}$.
+For each resulting prime tuple truncate the avoidance tests through
+$U$ at orders within two of $l^{0.065}$, resolving the conditions
+at primes dividing $m$ directly. There are $\exp(O(l^{0.095}))$
+terms, each of modulus at most $m\exp(O(l^{0.095}))<D^{0.008}$.
+The first progression estimate above applies on $I_D$.
+For partial summation it also applies with error
+$O((D/m)D^{-0.001})$ on subintervals, by the interval reduction
+above and trivial counting on lengths below $D^{0.9}$.
+Primes above $z$ have no collisions and contribute
+$1+O(l^2/z)$ in product. Conditional on the fixed classes and
+prime successes in the model, the remaining avoidance tests are
+independent across primes with total hit mean
+$O(l^{0.054}\log l)$, exactly as without $m$.
+The model probability for $j$ specified successes with
+$j\sim l^{0.054}$ is at most $(C\log l/l)^j$ even in the fixed
+classes. Indeed ignore the residue exclusions through $l^{220}$
+and at primes dividing $m$, paying normalizing factors
+$O(\log l)$ per site in total since at most $O(l)$ primes
+divide $m$. All remaining roots are distinct.
+Thus the two Bonferroni errors are bounded respectively by
+$(O(l^{0.054}\log l))^s/s!$ for $s\sim l^{0.065}$ and
+$\binom{2K}{j}(C\log l/l)^j$. These bounds absorb the coefficient
+cost and, for the first error, the $\exp(O(l^{0.054}\log l))$
+site choices. This proves the claimed progression comparison.
+
+Let $\psi(h)$ be either $u_d(q+h)$ or
+$|u_d(q+h)u_e(q+h)|$ with $d,e\le D^a$. Take $m=d$ or $[d,e]$
+respectively. Averaging the comparison over classes with these
+coefficients costs at most $O(D e^{-l^{0.05}}\Ex|\psi|)$,
+where expectations now use unconditioned uniform residues.
+At each $p\mid m$ the corresponding mean of the absolute local
+factor is at most $2/p$. Thus
+\[
+ \sum_{d\le D^a}\Ex |u_d|
+ +\sum_{d,e\le D^a}\Ex |u_du_e|
+ \ll\prod_{5\le p\le D^a}(1+6/p)\ll l^6.
+\]
+
+In the model we may replace $f_D(h)$ by $g(h)$ in these
+averages, with total error $o(D l^{-10})$ after integration
+and summation over the coefficients. Here is a justification
+that also handles the dependence of the lists on small residues.
+For each $U<p\le z$ replace the common residue test on the sites
+by independent removals with probability $1/p$, retaining the
+original residue for $\psi$. Fix all other residues and removals,
+and average over final successes. Relative to ignoring this prime,
+the weight is zero if the mandatory site is lost, and deleting a
+surviving missing site multiplies the weight by at most two.
+If the mandatory site was already lost both versions vanish.
+All the tested sites have distinct roots at $p$ since $p>2K$.
+When $p\nmid m$, the two means are therefore within relative
+$O(K/p)$ of one and within $O(K^2/p^2)$ of each other, by
+expanding the independent product through its linear term.
+
+At $p\mid m$ call the prime exceptional if it divides
+$\prod_{j=0}^{2K}(q+j)$. Otherwise the root for $P(q+h)$
+is different from every tested root. Under the local probability
+tilted by the absolute factor of $\psi$, each tested root
+then has mass at most $2/p$. The expected absolute difference
+from ignoring $p$ is $O(K/p)$ in either version under this tilt.
+This proves the same error bound for signed comparison in units
+of the absolute local mean. At an exceptional prime use the
+bound two on the common weight ratio. More explicitly, on
+averaging one prime the absolute-weight expression is at most
+$1+O(K/p)$ times its independent version at an ordinary divisor
+of $m$, and at most three times it at an exceptional divisor.
+The signed difference is bounded by the corresponding absolute
+expression for the independent version times $O(K/p)$ or
+$O(1)$, respectively. All comparisons are pointwise in the
+other residues. Telescoping first for $m$ with no exceptional
+divisor above $U$ costs
+$O((K^2+Kl)\Ex|\psi|/U)$, since the fully independent version
+has conditional mean $g(h)$ given the original residues.
+For all other $m$ bound both expressions absolutely, paying at
+most $O(3^{\omega(m)}\Ex|\psi|)$. The total of these latter
+bounds is
+\[
+ \ll \prod_{p\le D^a}(1+18/p)
+       \sum_{\substack{p>U\\p\mid\prod_{j=0}^{2K}(q+j)}}1/p
+ \ll l^{18} K(l^{210}+1)/U .
+\]
+These errors prove the replacement. The independent version
+has the asserted conditional mean because the independent
+removals reduce each final success probability to $\lambda_s$.
+
+Now $\Ex g\asymp l^{-0.03}$. For $p\ge5$, conditional on $g(h)=1$,
+the mean of $u_p(q+h)$ is zero above $U$, and through $U$ it equals
+$1/(p-1)$ if $p\mid q$ and $-1/(p-1)^2$ otherwise.
+The product of one plus these latter means is bounded below
+by a positive constant. Its expansion beyond $d>D^a$ has absolute
+sum $o(1)$ by multiplying each term by $(d/D^a)^{1/\log U}$
+and using $\prod_{p\le U}(1+O(1/p))\ll l^{O(1)}$.
+We obtain
+\[
+ \sum_{I_D} f_D(h)B_D(q+h)\gg D l^{-0.03},
+ \qquad \sum_{I_D} f_D(h)|B_D(q+h)|^2\ll D l^6.
+\]
+The omitted weight off $H$ costs $O(D l^{-122})$ in the first
+sum by Cauchy--Schwarz. This proves the lemma.
+\end{proof}
+
+\subsection{A moment estimate for the discarded denominators}
+
+For $z\ge D^a$ take independent uniform residues of $q$ at
+the primes through $z$, and set
+\[
+ G_z(s)=\prod_{5\le p\le z}(1+u_p(s)).
+\]
+The next bound uses no assumption on primes in tuples.
+
+\begin{lemma}\label{lem:access5tail}
+Suppose $\log z\le(\log D)^{210}$ and $|w_h|\le D^{o(1)}$
+on $1\le h\le D$. For real weights fixed independently of the random residues,
+\[
+ \Ex\left|\frac1D\sum_{h\le D}w_h
+        (G_z(q+h)-B_D(q+h))\right|^r
+ \le D^{-ar/2+o(1)} .
+\]
+\end{lemma}
+\begin{proof}
+Expand the even power. Each index $i\in[1,r]$ has a denominator
+$d_i>D^a$ supported on primes between $5$ and $z$.
+Fix all these denominators and write $A_p=\{i:p\mid d_i\}$
+for each prime in their union. At a given $p$ expand the product
+of $u_p$ and average over its single residue. In absolute value
+the result is bounded by the sum over $B_p\subseteq A_p$ of
+\begin{equation}\label{eq:access5local}
+ C_r p^{-|A_p\setminus B_p|-\ind_{B_p\ne\varnothing}}
+ \ind_{h_i\text{ all equal modulo }p\text{ for }i\in B_p}.
+\end{equation}
+Indeed the indices in $B_p$ supply the divisibility indicators.
+An empty or singleton group imposes no congruence among the $h_i$.
+When $|A_p|=1$ the original mean is zero, so discard that
+denominator tuple before the expansion.
+
+Mark some primes dividing each $d_i$ with weights
+$0\le c_{ip}\le\log p$ so that $\sum_{p\mid d_i}c_{ip}=a\log D$.
+For example, fill this total in increasing prime order, using a
+fraction of the last logarithm as needed. Fix all $B_p$.
+Reserve a factor $1/p$ per prime in~\eqref{eq:access5local}.
+If $|B_p|\le1$, the remaining exponent is $|A_p|-1$,
+which pays at least half the total marked weight at $p$,
+in the sense that the remaining factor is at most
+$\exp(-\sum_{i\in A_p} c_{ip}/2)$.
+For $|B_p|\ge2$ the remaining exponent pays all marked weights
+outside $B_p$.
+
+To count the congruences, choose an ordering of $1,\ldots,r$.
+When exposing $h_i$ in that order, every $p$ with $i\in B_p$
+and some earlier member of $B_p$ forces $h_i$ into one class
+modulo $p$. With $m_i$ the product of those primes, at most
+$D/m_i+1$ choices remain. Dividing by $D$, the cost is at most
+\[
+ 2/\min(D,m_i)\le
+ 2\exp\left(-\sum_{p\mid m_i} c_{ip}\right)
+\]
+since the sum is at most $a\log D$. A uniformly random ordering
+charges each member of each $B_p$ of size at least two with
+probability at least $1/2$. Fix an ordering charging at least
+half the combined marked weight in these groups. Thus after
+averaging over all $h_i\le D$, the product of the bounds in
+\eqref{eq:access5local} for these choices is at most
+\[
+ 2^r D^{-ar/2}\prod_{p\mid d_1\cdots d_r} C_r/p.
+\]
+This argument includes repeated $h_i$ and primes larger than $D$.
+For each prime the sets $A_p,B_p$ have at most $3^r$ choices.
+The remaining total factor is at most
+$\prod_{p\le z}(1+3^r C_r/p)=D^{o(1)}$
+by Mertens' estimate and the size of $\log z$.
+Bounding all the weights by their suprema gives the result.
+\end{proof}
+
+\subsection{The cost of long steps}
+
+\begin{lemma}\label{lem:access5far}
+Let $T(2Y)/2\le D\le J(2Y)$ be an integer and suppose
+$\sum_{I_D^*\setminus H}f_D\le D(\log D)^{-250}$.
+For all but $O(YD^{-3})$ integer rows $q\in[Y/16,2Y]$
+there is some $h\in H\cap I_D$ such that $q+h\in S$.
+Writing $\mathcal B$ for the rows without such a partner, for
+every integer $D\le d<2D$ one also has
+\[
+ \sum_{\substack{q\in\mathcal B\\q+d\in I^*_Y}} f_Y(q+d)
+ \ll YD^{-1.4}.
+\]
+\end{lemma}
+\begin{proof}
+Set $w_h=f_D(h)\ind_{h\in H\cap I_D}$, zero elsewhere.
+Put
+\[
+ V(q)=\frac{1}{D}\sum_{h\le D}w_h
+ \left(\frac{\log P(q+h)}3\ind_{q+h\in S}
+                   -B_D(q+h)\right).
+\]
+First evaluate the $r$-th moment in the residue model through
+$z=Y^{0.01}$. The real variable $q$ is integrated over the given
+interval with measure $dq/Y$. Use the same independent final
+tests as in the proof of Lemma~\ref{lem:access5center}, once for
+each distinct site. The conditional mean of the logarithmically
+weighted site is $G_z(q+h)$, since the factors at $2,3$ give
+three. Conditional on the residues, the contribution of the
+centered final tests to the moment is at most $D^{-r/2+o(1)}$.
+Indeed a singleton index gives zero, leaving $O_r(D^{r/2})$
+tuples, and the factors including weights are at most $D^{o(1)}$
+since $\log Y\le(\log D)^{210}$. Lemma~\ref{lem:access5tail}
+and $ar/2=4$ give the model bound $D^{-4+o(1)}$.
+
+The actual moment with measure $1/Y$ per integer differs by
+$O(Y^{-0.0019+o(1)})$. To verify this, expand the power, combining
+repeated prime indicators. In each term the divisor factors are
+of the form $\prod_i u_{d_i}(q+h_i)$ with $d_i\le D^a$ and
+\[
+ m=[d_i:i]\le D^{ar}\le(2Y)^{0.004}.
+\]
+Use modulus one for the empty product. Split by the residue
+of $q$ modulo $m$. In one class, before the divisor coefficients,
+the normalized difference from the model is
+$O(Y^{-0.0019+o(1)}/m)$ by the first progression estimate and
+partial summation. More explicitly, on subintervals of length
+at least $Y^{0.95}$ use the interval reduction above with pieces
+of length at most $Y/100$. All prime values are $\asymp Y$,
+$r$ is fixed, and $m$ is below the permitted level.
+On shorter intervals trivial counting in the class suffices.
+For an empty prime tuple use interval counting. The primes above
+$z$ cannot divide $m$ or any difference of distinct shifts and
+their factors have product $1+O_r(1/z)$. The logarithmic weights
+and their variations together cost $O_r((\log Y)^r)$.
+
+Summing the class errors against the divisor coefficients costs
+only $Y^{o(1)}$ in total, even summing over the $d_i$.
+Indeed for each $p\mid m$, every $|u_p|\le1$ and one such factor
+has average at most $2/p$ over the classes. The choices of
+support at $p$ thus give a total bounded by
+$\prod_{p\le D^a}(1+2^{r+1}/p)=Y^{o(1)}$.
+The normalized sums over the $h_i$ and the remaining coefficients
+also cost $Y^{o(1)}$. This proves the moment comparison.
+
+For a row without a partner, Lemma~\ref{lem:access5center} gives
+$|V(q)|\gg(\log D)^{-0.03}$. Since
+$Y^{-0.0019+o(1)}=o(D^{-3.5})$, Markov's inequality gives the
+unweighted assertion. For $D\ge \exp(L^{0.02})$, Cauchy--Schwarz
+and item 1 of the short-window estimates bound the weighted sum
+by $O(YD^{-1.5}\exp(L^{0.012}/2))\ll YD^{-1.4}$.
+
+For $D<\exp(L^{0.02})$, insert $f_Y(q+d)$ into the moment and
+restrict to $q+d\in I^*_Y$. Compare this time with the model
+through $U=U(Y)$. We give the details since the unweighted
+estimate followed by Cauchy--Schwarz can lose too much here.
+All the additional sites $q+h$ in the power are distinct from
+the sites in $f_Y(q+d)$, as $d-h\ge 2D/3>2K(Y)$, and
+$D^a<U$. In the model, given the residues, the independent final
+tests at these additional sites are independent of $f_Y(q+d)$.
+The conditional mean of the latter is $g(q+d)\le1$.
+The same model moment argument with $z=U$ therefore gives
+$D^{-4+o(1)}$.
+
+For the transfer, again split each expanded term into classes
+modulo $m=[d_i:i]\le D^{ar}$. The first step in the progression
+comparison of Lemma~\ref{lem:access5center} applies at scale $Y$
+with at most $r$ extra required sites. The proof is unchanged:
+after collapsing repetitions the number of prime sites increases
+by a fixed constant in each truncation, all shift differences
+are below $U$, and the initial modulus $m$ is at most
+$\exp(8L^{0.02})$. In bounding the last Bonferroni gap one can
+drop the additional required sites, retaining only the selected
+successes among the missing sites at distance at most $2K(Y)$.
+The error
+before the extra logarithmic weights is
+$O(e^{-L^{0.05}}/m)$ per class after normalization by $Y$.
+For primes above $U$ replace the common test by independent
+removals as in that proof. These primes do not divide $m$ and
+there are no collisions, so the relative error is
+$O_r(K(Y)^2/U)$ in total, by summing $O_r(K(Y)^2/p^2)$.
+After replacement the conditional expectation of $f_Y$ times
+the additional site indicators is at most one. Partial summation
+for the additional logarithms costs at most $O_r(L^r)$, and even
+counting all divisor tuples trivially costs at most $D^{ar}$.
+The normalized error in the weighted moment is consequently
+$O(\exp(-L^{0.028}))=o(D^{-4})$. This moment bound proves the
+weighted assertion for the remaining scales.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:access5}]
+Suppose the complete seed has reached $x\ge M$, all appended
+steps so far bounded by $J(q)$ from their respective origins $q$.
+Fix the set $H$ of all terms through $x$.
+For every sufficiently large integer $Y\le x/2$ we prove
+\begin{equation}\label{eq:access5final}
+ \sum_{I_Y^*\setminus H} f_Y\le Y(\log Y)^{-250}
+\end{equation}
+by strong induction on $Y$. The loss is zero if $2Y\le M$.
+Take $M$ so large that for $2Y>M$ the scales $N,R$ and all
+integers $D\in[T(2Y)/2,J(2Y)]$ are above the fixed lower
+threshold and strictly below $Y$. The short-window assertion
+then bounds the weight of all nonanchors by $Y L^{-300}$.
+
+If an anchor $n\in I_Y^*$ was skipped, some consecutive visited
+points $q,q+b$ satisfy $q<n<q+b$, $q\ge M$, $b\le J(q)$.
+We have $q\in[Y/16,2Y]$ since $b<q$.
+Write $d=n-q$. If $d\le T(2Y)$ the anchor supplies an earlier
+partner at most $d<b<q$, contradicting minimality.
+Otherwise take the unique power of two $D$ with $D\le d<2D$.
+It lies in the range of Lemma~\ref{lem:access5far}. Every
+$h\in H\cap I_D$ is strictly below $q$ and $b$, so the lemma's
+partner must be absent at $q$. For each of the $D$ possible
+values of $d$ the weighted assertion of that lemma applies.
+Thus the total weight of skipped anchors is
+\[
+ \ll \sum_{\substack{D\text{ a power of two}\\D>T(2Y)/2}}
+ YD^{-0.4}\ll Y/T(2Y)^{0.4}.
+\]
+Together with the nonanchor bound this proves~\eqref{eq:access5final}.
+
+Finally take $Y=\lfloor J(x)/2\rfloor$. For $M$ sufficiently
+large this is above the fixed threshold and
+$P(x+2Y)\le Y^{2100}$. By~\eqref{eq:access5pair}
+and~\eqref{eq:access5final} some $n\in I^*_Y\cap H$ has
+$x+n\in S$. As $n\le2Y\le J(x)<x$, the least successful
+partner exists and the new step satisfies the required bound.
+This closes the induction on the number of appended steps.
+\end{proof}

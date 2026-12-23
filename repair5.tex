@@ -1,0 +1,362 @@
+\section{One infinite history with increasingly rare interventions}
+\label{sec:repair5}
+
+Consider a modification permitted only when the strict rule stops
+at a prime $p$. One may use a prime $h<p$ absent from the history
+to append the prime $q=p+h-1$. The auxiliary $h$ is never entered
+into the history. All actual terms remain available forever.
+Call this an intervention. Finitely many interventions along an
+infinite sequence would already give an affirmative answer to
+Ulam's question, by taking a sufficiently long prefix as the seed.
+
+\begin{theorem}\label{thm:repair5}
+There is a single two-prime seed and a nondecreasing sequence of
+integers $K_b\to\infty$ with the following property.
+After a fixed initial run ending in failure, prescribe any integers
+$1\le k_b\le K_b$, one at the start of each new block.
+No future lengths need be known. There are continuum many infinite continuations
+under the modified rule making exactly $k_b$ ordinary steps between
+interventions $b$ and $b+1$. Every ordinary step has just one
+successful partner. All terms and auxiliary primes are $1\bmod 6$.
+If $p_b$ is the prime at which intervention $b$ occurs, its
+auxiliary partner can be required to satisfy
+\[
+  p_b/(\log p_b)^{A_b+1}\le h_b\le p_b/(\log p_b)^{A_b}
+\]
+for a fixed sequence of positive integers $A_b\to\infty$.
+\end{theorem}
+
+Taking $k_b=K_b$ gives a single infinite sequence in which the
+interventions have density zero in the index, and their successive
+index differences tend to infinity. Every gap, including an
+intervention, is a prime minus one and is smaller than the current
+term. The exceptional steps occur precisely at genuine failures.
+The theorem retains the full history across interventions.
+Even their relative sizes are summable with every fixed
+logarithmic weight, giving
+\[
+ \sum_b (\log p_b)^C \frac{h_b-1}{p_b}<\infty
+ \qquad(C>0).
+\]
+Indeed $p_{b+1}\ge 2p_b$ by the construction below,
+and eventually $A_b\ge C+2$.
+
+\begin{corollary}\label{cor:sep5}
+The continuations can be chosen with the following additional
+property. Write $\mathcal A$ for the set of actual terms, including
+the seed, and regard $q,x_1,\ldots,x_k$ below as one block.
+Consider \emph{any} prime trajectory from \emph{any} finite increasing seed,
+using only earlier partners, even without requiring minimality.
+If the terms appended in a finite prefix meet $B$ distinct blocks
+of $\mathcal A$, that whole prefix, including its seed, contains
+at least $B-1$ distinct terms outside $\mathcal A$.
+In particular no infinite such path is eventually contained
+in $\mathcal A$, even after arbitrary deletions from that set
+and finitely many additions.
+\end{corollary}
+
+\subsection{The local choice}
+
+Use one block starting from a terminal prime $p$. For a variable
+$q$ we require primality of
+\begin{equation}\label{eq:repair5forms}
+  q,\qquad h=q-p+1,\qquad x_j=p+j(q-1)\quad(1\le j\le k).
+\end{equation}
+Set $x_0=q$ for indexing the new terms only, and $p'=x_k$.
+The intended winners are $p$ from $q$, then $q$ from every
+$x_j$ with $1\le j<k$. We require failure at $p'$.
+The linear parts of the $k+2$ forms in~\eqref{eq:repair5forms}
+are pairwise nonproportional. This includes the form for $h$.
+
+Here is a version of Lemma~\ref{lem:chain5-count} with a small
+modulus. Fix $K\ge1$ and $A\ge1$, take $1\le k\le K$, let
+$X\le p<2X$, $L=\log X$, and restrict $q$ by
+\[
+  p+3X/L^{A+1/2}\le q\le p+4X/L^{A+1/2}.
+\]
+For large $X$ this gives the bounds on $h$ in the theorem with
+exponent $A$. For any fixed $C>0$, outside $O_{K,A,C}(X/L^C)$
+integers $p$, the following holds simultaneously for all
+$k\le K$, squarefree $W\le L$ containing every prime at most
+$K+3$, and classes $q\equiv v\bmod W$ on which all the forms
+are units modulo $W$. Write $d=k+2$, $T=X/(W L^{A+1/2})$, and
+put
+\[
+ \mathfrak S_W(p)=\prod_{\ell}
+ \frac{1-\nu_\ell/\ell}{(1-1/\ell)^d},
+\]
+where $\nu_\ell$ counts the roots of the product of the forms
+in the variable $q$ at $\ell\nmid W$ and is zero for $\ell\mid W$.
+The count of successful choices is
+\begin{equation}\label{eq:repair5count}
+ (1+o_{K,A}(1))\,T\mathfrak S_W(p)/L^d,\qquad
+ \mathfrak S_W(p)\gg_K 1 .
+\end{equation}
+
+We spell out the uniformity. Insert the progression indicator as
+part of the interval cutoff in~\eqref{eq:chain5-l1}. Its Fourier
+cost is $O(\log X)$ independently of $W$, by geometric summation
+on the progression in the cyclic group of prime order greater
+than $W$. The forms themselves are unchanged. For the moving
+interval, partition $[X,2X)$ into cells of length at most
+$X/L^B$ with $B$ a sufficiently large fixed integer in terms
+of $K,A$. On each cell use the intersection and union of the
+intervals. All values on either rectangle are positive, between
+$X/L^{A+1}$ and $O_K(X)$. The proof of~\eqref{eq:chain5-l1}
+uses only the upper bound and containment in $[1,N]$.
+For the model on the progression omit primes dividing $W$
+from the inclusion and exclusion, retaining their normalizing
+factors. The count of each class intersection uses length divided
+by $W$ and the other moduli, with the same rounding bound.
+All primes dividing $W$ are below the model cutoff. The normalized
+tail and prime-power bounds are unchanged, and the logarithms are
+$L+O_{K,A}(\log L)$. Since $\nu_\ell\le d$ for $\ell\nmid W$,
+the stated lower bound follows. The change in length is negligible
+for $B>A+3$. There are only $O(L^{B+2})$ cell and progression
+choices, so an arbitrarily large saving in~\eqref{eq:chain5-l1}
+and Markov's inequality give the asserted exceptional set.
+
+For a competing prime test at $x_j$, other than a required winner,
+the cost of also passing that test is
+\begin{equation}\label{eq:repair5extra}
+ \ll_{K,A} (T\mathfrak S_W(p)/L^d)\,(\log L)/L .
+\end{equation}
+Indeed, competitors have the form $x_j+s-1$ where $s\le p$
+is an earlier term, or $s$ is one of the new earlier terms.
+Write $t=q-1$. The required forms are $1+t,2-p+t,p+it$.
+At $q$ a competitor is $s+t$ with $s<p$. At a later row the
+possibilities are $p+s-1+jt$ with $s\le p$, $p+(j+1)t$
+at the terminal row, or $2p-1+(j+i)t$ for $1\le i<j$.
+None is identical in $t$ to a required form. Proportional forms
+with different bounded slopes cannot both have large prime
+values. In the remaining cases use~\eqref{eq:chain5-sieve}
+in the progression parameter, as in~\eqref{eq:chain5-extra}.
+The ratio of surviving densities saves $1-1/\ell$ except at
+primes dividing $W$, the new slope or the product of the
+nonzero two-form determinants before substitution. Their combined
+integer is of size $X^{O_K(1)}$, so their total correction is
+$O_K(\log L)$. The sieve length $T$ has $\log T\sim L$.
+This proves~\eqref{eq:repair5extra}. In particular it suffices to
+leave $o_{K,A}(L/\log L)$ possible older competitors at each row.
+
+For Corollary~\ref{cor:sep5} also impose the following tests.
+For every old term $s\le p$ and each new term $x_j$ including
+$x_0=q$, require
+\begin{align}
+ x_j-s+1&\text{ composite, except when }s=p,\ j=0,1,
+       \label{eq:repair5diff}\\
+ s-h+1&\text{ composite whenever }s>h.\label{eq:repair5aux}
+\end{align}
+In the variable $t$ the first forms are $2-s+t$ or $p-s+1+jt$,
+the second $s+p-1-t$. Apart from the two stated exceptions
+none is identical to a required form. The last has negative
+slope and cannot be a positive multiple of a required form.
+In applying~\eqref{eq:repair5extra} we may discard the choices
+where any of these tests has value between $1$ and $T^{1/10}$.
+This costs $O(T^{1/10}+1)$ per test by nonzero slope.
+For larger positive values the same sieve on the full interval
+applies since every sieving prime is smaller than the value,
+even if the form takes negative values elsewhere. All its
+coefficients before restriction have the same size bounds.
+Also discard the at most one choice per previous auxiliary
+partner for which $h$ repeats it.
+
+\subsection{Excluding old competitors by congruences}
+
+Index the blocks by integers $b$ starting at a sufficiently large
+$N_{e_0}$, where $N_e=2^{2^e}$. Epoch $e$ consists of
+$N_e\le b<N_{e+1}$. Write $P_b$ for the last term of block $b$,
+so in this block $p=P_{b-1}$, $P_b=p'$. Use lengths at most
+$K(e)$ in epoch $e$, where $K(e)$ starts at one, increases by
+at most one per epoch and will tend to infinity sufficiently
+slowly. All size conditions below for fixed $K(e)$ can be imposed
+by taking the epoch index sufficiently large in terms of $K(e)$.
+Set $m_e=10(K(e)+4)^3$.
+
+We specify congruences on a window consisting of epochs $e-1,e$.
+Write $K=K(e)$, $R=\lceil(\log N_e)^4\rceil$.
+The aim is the following. For any two blocks $a<b$ in this window
+apart from its first two blocks, if
+\begin{equation}\label{eq:repair5sep}
+ a-b\not\equiv 0,1,-1\pmod R,
+\end{equation}
+then every new term of block $b$ plus every new term of block $a$
+minus one is composite. We also enforce divisibility by small primes
+for the two tests~\eqref{eq:repair5diff}--\eqref{eq:repair5aux}
+across such blocks, taking $s$ in block $a$. We will apply this when $b$ is in epoch
+$e$; the constraints also work for the earlier blocks once active.
+An initially truncated window starts with its constraints already
+active.
+
+Choose $O(\log R)$ maps $\chi:\mathbb Z/R\mathbb Z\to\{1,2,3,4\}$
+so every ordered quadruple of distinct indices receives the
+ordered colours $1,2,3,4$ under some map. This follows by sampling
+independent uniform maps, since the total failure probability
+after $s$ trials is at most $R^4(1-4^{-4})^s$.
+In particular one map works on $(b-1,b,a-1,a)$ whenever
+\eqref{eq:repair5sep} holds.
+
+We can moreover forbid the consecutive colours $(4,2)$ on
+the cyclic index set. In each map change every $2$ immediately
+preceded by $4$ to $1$. A match on $(b-1,b,a-1,a)$ survives
+because its required $2$ is preceded by $1$.
+
+For endpoints $U,V$ of a block of length $k$, the new terms and
+the auxiliary partner are respectively
+\begin{align*}
+ X_{k,0}(U,V)&=1+(V-U)/k,& H_k(U,V)&=2-U+(V-U)/k,\\
+ X_{k,j}(U,V)&=U+j(V-U)/k & &(1\le j\le k).
+\end{align*}
+For each map, lengths $1\le k,l\le K$ and positions $0\le i\le k$,
+$0\le j\le l$, allocate three separate primes $\ell$ in
+$[(\log N_e)^2,2(\log N_e)^2]$. These ranges are disjoint between
+epochs, and the prime number theorem gives enough primes since
+only $O_K(\log R)$ are needed. Prescribe
+$P_t\equiv c_{\chi(t)}\pmod\ell$ on the window, with the
+four colours assigned residues satisfying one equation per prime.
+Writing $Z=X_{k,i}(c_1,c_2)$, $Z'=X_{l,j}(c_3,c_4)$, the equations are
+\[
+ Z+Z'-1=0,\qquad Z-Z'+1=0,\qquad Z'-H_k(c_1,c_2)+1=0 .
+\]
+Require also that the colours themselves and all $X_{s,f}(c_u,c_v)$,
+$H_s(c_u,c_v)$ for $(u,v)\ne(4,2)$ and $1\le s\le K$ be
+nonzero, for all their indices $f$. The excluded transition
+does not occur in the colour sequence.
+
+These requirements are consistent. Each equation defines an
+affine hyperplane. Each summand depends on at least one of its
+two variables. If the hyperplane involves three or four variables,
+none of the excluded equalities, involving at most two, contains
+it. If it involves only two variables, both positions are terminal
+and we have $c_2+c_4=1$ or $c_2=c_4-1$. On the first
+hyperplane none of the excluded expressions vanishes identically. For $X_{s,f}$ with $f>0$ the two
+coefficients sum to one and equal coefficients would give the
+value $1/2$ on this line. The two coefficients in $X_{s,0}$ are
+opposite, and those in $H_s$ are unequal for $\ell>s+2$.
+On the second hyperplane the coefficients of $X_{s,f}$ for $f>0$
+sum to one and those of $H_s$ sum to minus one, so only $X_{s,0}$
+could vanish identically. This happens precisely for $s=1$
+and $(u,v)=(4,2)$, a transition already excluded.
+Repeated colours give the expressions $1,c_u,2-c_u$.
+Thus only $O_K(\ell^2)$ of the $\ell^3$ solutions are excluded.
+
+The required endpoint congruences force a class for $q$ because
+$P_b=P_{b-1}+k(q-1)$ and the primes used exceed $K$.
+Their nonvanishing conditions make every form in
+\eqref{eq:repair5forms} a unit. The displayed hyperplane enforces
+the desired compositeness since the sums exceed $\ell$, and
+the positive differences under test that are at most $T^{1/10}$
+are discarded separately. Here $\ell<T^{1/10}$ for large epochs.
+
+There are two details about starting the congruences.
+For a new prime $\ell$ the entering endpoint $U$ is already
+given. Use two blocks to reach the prescribed endpoint $C\ne0$
+at the end of the second, choosing an intermediate endpoint $V$.
+Given the first length $k$, exclude zero for $V$, all zeroes
+of the expressions for $(U,V)$ and all zeroes for $(V,C)$
+for every possible second length $1\le l\le K(e)$. Each
+expression either has nonzero slope in $V$ or is a nonzero
+constant. Thus at most
+$1+(k+2)+\sum_{l\le K(e)}(l+2)<m_e$ choices are excluded.
+Both preliminary blocks are in the same epoch. This works also
+for any $\ell>m_e$
+introduced in epoch $e$ to prepare for the following one.
+Specifically, impose $q\equiv1$ at every prime through $m_e$
+in epoch $e$, with entering endpoint $1$ in each of these
+classes. For the primes $m_e<\ell\le m_{e+1}$ use the first
+two blocks of epoch $e$ to reach $C=1$, then keep the endpoint
+one through the epoch. These small primes are disjoint from all
+active window primes. In the initial epoch start with endpoint
+one through $m_{e_0+1}$ and with the prescribed entering colours
+for both initial windows. This uses only finitely many reduced
+residue conditions, independent of the later choices of lengths.
+In particular all terms and auxiliary primes are $1\bmod6$.
+
+At any one block there are just two windows to enforce, those
+ending at $e,e+1$ if the block lies in epoch $e$. The Chinese
+remainder theorem therefore prescribes one class modulo a
+squarefree $W$ with
+\[
+   \log W\ll_{K(e)} 1+(\log\log N_e)^2 .
+\]
+This bound uses $K(e+1)\le K(e)+1$. The two preliminary blocks
+of the next window do not interfere with the current one.
+
+\subsection{Keeping the history and choosing the lengths}
+
+Let $X$ be the dyadic lower endpoint for the current $p$.
+Since each completed block at least doubles the previous endpoint
+up to a bounded subtraction, we may arrange $L=\log X\gg b$
+by choosing the initial prime sufficiently large.
+Thus $W\le L$ for every sufficiently late epoch in terms of $K(e)$.
+The window ending at $e$ accounts for all earlier blocks except
+at most
+\[
+ N_{e-1}+2+3(b/R+1)
+\]
+of them, by~\eqref{eq:repair5sep} and the two preliminary blocks.
+This is $O(\sqrt b+b/(\log b)^4+1)$ since $b<N_e^2$.
+Each unaccounted block has at most $K(e)+1$ terms. Together
+with the very first prime, these leave
+$O_{K(e)}(1+\sqrt b+b/(\log b)^4)$ older terms to test at each
+new row. The same bound holds for the two difference tests.
+At most $K(e)+1$ further partner tests per row involve partners
+from the current block. The discarded small values and repeated
+auxiliaries together cost $O_{K(e)}(b(T^{1/10}+1))$ choices,
+negligible compared with~\eqref{eq:repair5count} since $b\ll L$. By~\eqref{eq:repair5extra} the combined cost
+is less than a quarter of the main term in~\eqref{eq:repair5count}
+for sufficiently large $b$ in terms of $K(e)$ and $A$.
+All the covered tests are composite by construction, except
+that the intended winners use only the current or immediately
+preceding block and were never included in the exclusions.
+Thus the block has exactly the desired steps and terminal failure.
+The auxiliary partner cannot have belonged to the history,
+as the entering row was terminal and $p+h-1=q$ is prime.
+
+Take $A=K(e)$. The number of remaining choices for $q$ at a
+nonexceptional $p$ is $\gg_{K(e)} X/L^{2K(e)+4}$.
+We can maintain the nonexceptional condition indefinitely.
+At level $K$ use~\eqref{eq:repair5count} with $A=K$ and
+$C=2K+10$ on each dyadic interval. The endpoint $p'=p+k(q-1)$
+is injective in $q$ and lies in $[X,(1+3K)2X]$.
+Even after excluding bad endpoints for both next levels $K,K+1$
+on every overlapping dyadic interval, at least two choices remain.
+All bounds are uniform over admissible congruences and lengths.
+
+Formally, for each fixed $K$ choose an epoch threshold sufficient
+for all estimates at that level, allowing level $K+1$ in the
+next window and in the exceptional sets just used. The lower
+bound $L\gg b$ makes this possible independently of all choices.
+Take $e_0$ past the first threshold, and raise the level by one
+only when the threshold for that next level is attained, doing
+so eventually for each level. The initial prime may be taken
+arbitrarily large in the finitely many prescribed classes and
+outside the exceptional set, by the prime number theorem in a
+fixed reduced progression. A singleton is terminal under the
+strict rule. Start from it, make the first intervention and
+take its $q$ as the second seed term. Fix this choice and the
+first block, of length one. Its end is terminal. Relabel the
+remaining blocks starting from one. The levels of these blocks
+give the sequences $K_b=A_b$ in the theorem. For each prescription
+there are at least two choices at every later stage, giving
+continuum many distinct infinite sequences. This proves
+Theorem~\ref{thm:repair5}.
+\hfill$\square$
+
+\begin{proof}[Proof of Corollary~\ref{cor:sep5}]
+Consider the first appended term in each visited block except
+the first visited one. Its immediate predecessor is either outside
+$\mathcal A$ or in an earlier block. In the first case charge
+that predecessor. In the second, the strict difference plus one
+must be an earlier prime. By~\eqref{eq:repair5diff} the only
+possibilities are $p\to q$ and $p\to x_1$. The latter requires
+the larger partner $q>p$, which is impossible. The former
+requires the auxiliary $h\notin\mathcal A$, so charge $h$.
+The predecessors charged this way are distinct, and the
+auxiliaries are distinct by construction. No auxiliary can
+be an immediate predecessor of a member of $\mathcal A$.
+Indeed a destination from $h$ is less than $2h<p$ since $\log p>2$,
+so would be an old term $s>h$ contradicting~\eqref{eq:repair5aux}.
+All charges are therefore distinct. Since each block is finite,
+the last assertion follows.
+\end{proof}

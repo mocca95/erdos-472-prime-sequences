@@ -1,0 +1,239 @@
+\section{An unconditional estimate with almost-prime destinations}
+\label{sec:rough5}
+
+Keep $P(u)=6u+1$, $S=\{u\ge1:P(u)\text{ is prime}\}$ and write
+$\Omega(n)$ for the number of prime factors counted with multiplicity.
+Here the starting points and the available partners can all be
+genuine primes. We relax the test at the destination.
+
+\begin{theorem}\label{thm:rough5}
+Let $Y$ be large, $L=\log Y$ and
+$\exp(L^{0.005})\le D\le Y^{0.099}$. Outside $O(YD^{-1.2})$
+integer rows $Y\le q\le 3Y$, there are
+$\gg D/(\log D\log Y)$ integers $h\in S\cap[D/4,D/3]$
+for which $P(q+h)$ is squarefree, has at most five prime factors
+and has no prime divisor below $Y^{0.055}$.
+\end{theorem}
+
+\begin{corollary}\label{cor:rough5}
+Start with the complete prime seed through $M\in S\cap[Y,2Y]$.
+At each step accept $x+h$ if $\Omega(P(x+h))\le5$, using
+the least successful earlier $h<x$. Except for $O(Y^{0.999})$
+choices of $M$, this rule appends at least $\lfloor Y^{0.11}\rfloor$
+terms within distance $Y^{0.116}$ of $M$. The guarantee persists
+if up to $\lfloor Y^{0.003}\rfloor$ partners are disallowed anew
+at each step.
+\end{corollary}
+
+\subsection{A lower sieve weight}
+
+Put $W=Y^{0.22}$, $z=W^{1/4}$, $y=Y^{0.219}$ and $\eta=1.35$.
+We use the dimension-one Rosser weights at primes at least $5$.
+Write $\Lambda^{\pm}(N;B,v)$ for the upper or lower divisor
+sum at level $B$ sieving primes below $v$. The sums bound the
+indicator of avoiding those primes from above and below respectively.
+Their coefficients are at most one in absolute value, supported
+on squarefree products below $B$ of the sieving primes.
+
+For each fixed $q$ consider independent divisibility events
+with probabilities $\rho(p)=\ind_{p\nmid q}/(p-1)$ at $p\ge5$.
+Use $\Ex_\rho$ for this expectation and write
+$V(v)=\prod_{5\le p<v}(1-\rho(p))$. Uniformly for $2\le u<v$,
+\[
+ V(u)/V(v)\le(1+O(1/\log u))\log v/\log u
+\]
+by Mertens' estimate. Thus the dimension-one estimates hold
+with a fixed constant even as $q$ varies. For some common $A>0$,
+\[
+ \Ex_\rho\Lambda^-(N;v^4,v)\ge (A\log 3/4-o(1))V(v),
+ \qquad
+ \Ex_\rho\Lambda^+(N;v^3,v)\le (A/3+o(1))V(v).
+\]
+These are the linear sieve at $s=4,3$, respectively. See
+\href{https://www.suzuyu1729.com/notes/NagoyaSeminar2022/RosserIwaniec.pdf\#page=97}{Suzuki,
+Lemmas 6.1 and 14.7, Propositions 9.4 and 11.8}
+with $\kappa=1$, $\beta=2$. In particular the weights do not
+depend on $q$.
+
+For $z\le p<y$ set $v_p=(W/p)^{1/3}\le z$ and define
+\[
+ F(N)=\Lambda^-(N;W,z)
+ -\frac1\eta\sum_{z\le p<y}
+ \left(1-\frac{\log p}{\log y}\right)
+ \ind_{p\mid N}\Lambda^+(N;W/p,v_p).
+\]
+This is a divisor sum $\sum_{d\mid N}\lambda_d$ supported on
+squarefree $d<W$ coprime to $6$, with $|\lambda_d|\le 2$,
+since a term in the second sum singles out the largest prime
+factor of $d$. For $N=P(q+h)$ in the theorem the weight is
+at most one. A positive weight requires all prime factors to
+be at least $z$. If also $N$ is squarefree with at least six
+factors, the sum of $1-\log p/\log y$ over its factors below
+$y$ is at least $6-\log N/\log y>\eta$ for large $Y$.
+The upper divisor sums would then force $F(N)\le0$.
+
+In the model, $p$ is independent of the sieve at $v_p$.
+Since $v_p\ge Y^{0.001/3}$, we have uniformly
+\[
+ \left(1-\frac{\log p}{\log y}\right)
+ \Ex_\rho\Lambda^+(N;W/p,v_p)
+ \le (A+o(1))V(z)\frac{\log z}{\log W}
+ = (A/4+o(1))V(z).
+\]
+Indeed bound the parenthesis by $\log(W/p)/\log W$
+and use the ratio estimate. As
+$\sum_{z\le p<y}\rho(p)\le\log 4+o(1)$ and
+$\eta\log3>\log4$, we obtain
+\begin{equation}\label{eq:rough5mean}
+ \Ex_\rho F\gg V(z)\gg1/L .
+\end{equation}
+
+\subsection{Centering and interpolating two moments}
+
+Use the functions $u_m$ from Section~\ref{sec:access5}.
+Set $a=0.49$ in this section and $I_D=[D/4,D/3]$.
+Expanding the divisibility conditions gives
+\[
+ F(P(s))=\sum_{m<W} b_m u_m(s),\qquad
+ b_m=\mu(m)\varphi(m)\sum_{\substack{d<W\\m\mid d}}
+                  \frac{\lambda_d}{d},\qquad
+ |b_m|\ll L ,
+\]
+with squarefree denominators coprime to $6$.
+Write $B(s)$ for the part with $m\le D^a$. We claim uniformly
+in $q\in[Y,3Y]$ that
+\begin{equation}\label{eq:rough5center}
+ \sum_{h\in S\cap I_D} B(q+h)\gg D/(L\log D).
+\end{equation}
+In a uniform class of $h\bmod m$ conditioned on
+$(P(h),m)=1$, the mean of $u_m(q+h)$ is multiplicative in
+$m$, with factors $c_p=1/(p-1)$ at $p\mid q$ and
+$c_p=-1/(p-1)^2$ elsewhere. These are precisely the means
+in the model of~\eqref{eq:rough5mean}. The tail beyond $D^a$
+in its expansion costs at most
+\[
+ O\left(L D^{-0.001a}\prod_{5\le p<W}
+                  (1+p^{0.001}|c_p|)\right)
+ \ll L D^{-0.001a}\exp(O(L^{0.001}))=o(1/L).
+\]
+Indeed $q$ has $O(L)$ prime divisors, and the sum of $n^{-0.999}$
+over the first $O(L)$ integers is $O(L^{0.001})$.
+
+To pass to genuine primes, let $E(6m)$ be the maximum error in
+counting primes in a reduced class modulo $6m$ over $P(I_D)$,
+with logarithmic-integral main term divided by $\varphi(6m)$.
+The \href{https://kskedlaya.org/18.785/bombieri.pdf\#page=1}{Bombieri--Vinogradov theorem}
+and partial summation give
+$\sum_{m\le D^a} E(6m)\ll_C D(\log D)^{-C}$ for every fixed $C$.
+Since $P(h)>m$ for all $m\le D^a$, each allowed class of $h$
+corresponds to one such reduced class. The sum of $|u_m(q+h)|$
+over allowed classes is bounded by the sum over all classes, namely
+$2^{\omega(m)}$, with $\omega(m)$ counting distinct prime divisors.
+Thus the error is at most
+$O(L\sum_{m\le D^a}2^{\omega(m)}E(6m))=o(D/(L\log D))$.
+In fact $E(6m)\ll D\,2^{\omega(m)}/m$ for these squarefree $m$,
+so Cauchy--Schwarz and $\sum_{m\le D^a}8^{\omega(m)}/m
+\ll(\log D)^8$ suffice with $C=1000$ since $L\le(\log D)^{200}$.
+The main term is the truncated model mean times
+$\tfrac12\int_{P(I_D)}dt/\log t\asymp D/\log D$,
+proving~\eqref{eq:rough5center}.
+
+In the uniform residue model for $q$ (without any conditioning), set
+\[
+ T(q)=\frac1D\sum_{h\in S\cap I_D}
+      \big(F(P(q+h))-B(q+h)\big).
+\]
+We have $\Ex |T|^6\le D^{-1.47+o(1)}$.
+Indeed the proof of Lemma~\ref{lem:access5tail} applies with
+$r=6$, $a=0.49$ and prime cutoff $W$. Every discarded
+denominator exceeds $D^a$, and the six coefficients $b_m$
+cost at most $O(L^6)=D^{o(1)}$.
+
+For the second moment we can do better by orthogonality.
+Put $Z(t)=\sum_{h\in S\cap I_D}e^{2\pi i h t}$.
+The Fourier expansion of $u_m(q+h)$ in $q$ is supported on the
+reduced fractions $j/m$, each coefficient having absolute value
+$1/\varphi(m)$. This follows immediately at $p$ by expanding
+$\ind_{p\mid P(q+h)}$ and then by the Chinese remainder theorem.
+Consequently
+\[
+ \Ex |T|^2=
+ D^{-2}\sum_{D^a<m<W}\frac{|b_m|^2}{\varphi(m)^2}
+ \sum_{\substack{1\le j\le m\\(j,m)=1}} |Z(j/m)|^2
+ \le D^{-0.98+o(1)}.
+\]
+Indeed for $M\le m<2M$ the fractions are $1/(4M^2)$-separated
+on the circle. Their summed squares are $O((M^2+D)D)$ by
+the additive large sieve. To see the bound directly, around
+each fraction take a disjoint interval of length $1/(4M^2)$.
+The square at its center is at most its average over the
+interval plus the integral there of $2|Z'||Z|$.
+Sum and use Cauchy--Schwarz and Parseval.
+Now $m/\varphi(m)\ll L$ and there are $O(L)$ dyadic ranges,
+so the bound follows from $M\ge D^a$.
+
+Cauchy--Schwarz gives $\Ex |T|^4\le D^{-1.225+o(1)}$.
+For the actual fourth moment on $[Y,3Y]$ the error is
+$O(Y^{-1}W^4 Y^{o(1)})=Y^{-0.12+o(1)}$.
+To see this, expand in divisibility indicators. For $F$ the
+sum of absolute coefficients is $O(W)$, and for $B$ it is
+$O(L\sum_{m\le D^a}2^{\omega(m)})=O(W)$ by the formula for $u_p$.
+Each product of four indicators specifies either inconsistent
+congruences or one class modulo their least common multiple,
+so the error in probability is $O(1/Y)$ by interval counting.
+Markov's inequality and~\eqref{eq:rough5center} give
+$\sum_{h\in S\cap I_D} F(P(q+h))\gg D/(L\log D)$ outside
+$O(YD^{-1.2})$ rows since $1.2\cdot0.099<0.12$.
+
+It remains to discard nonsquarefree values at positive weights.
+For any fixed small $c>0$, rows with at least $cD/L^2$ choices
+of $h\in I_D$ such that $p^2\mid P(q+h)$ for some $p>Y^{0.14}$
+number $O_c(Y L^2 Y^{-0.14})$, by summing $O(Y/p^2+1)$
+over primes through $O(\sqrt Y)$ and over $h$.
+For $z\le p\le Y^{0.14}$, one $p$ can serve at most one $h$
+in a row since $p^2>D$. Count ordered triples of distinct
+such $h$, choosing a prime witness for each. The number of
+rows with at least $cD/L^2$ such $h$ is
+\[
+ \ll_c \frac{D^3}{(D/L^2)^3}
+ \left(Y\left(\sum_{p\ge z}p^{-2}\right)^3+Y^{0.42}\right)
+\ll_c L^6(Y/z^3+Y^{0.42})
+\]
+by the Chinese remainder theorem at the three distinct squared
+primes. Both counts are $O_c(YD^{-1.2})$. Taking $c$ small
+enough proves Theorem~\ref{thm:rough5}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:rough5}]
+Use all powers of two $D$ between $Y^{0.005}$ and $Y^{0.099}$,
+from $D_0$ to $D_1$. For each row $q$ in the theorem let $b(q)$
+be the first such $D$ providing more than $Y^{0.003}$ partners
+of the indicated kind. Put $b(q)=\infty$ if none exists.
+Since the lower bound in the theorem exceeds $Y^{0.003}$,
+there are $O(YD_1^{-1.2})$ infinite rows. Further,
+\[
+ \sum_{D_0<b(q)<\infty} b(q)
+ \ll \sum_{\substack{D_0\le D<D_1\\D\text{ a power of two}}}
+                 YD^{-1.2}(2D)\ll YD_0^{-0.2}.
+\]
+Indeed a first success at $2D$ requires failure at $D$.
+Set $R=\lfloor Y^{0.116}\rfloor$. Except for
+$O(RYD_1^{-1.2}+YD_0^{-0.2})=O(Y^{0.999})$
+integers $M\in[Y,2Y]$, the interval $[M,M+R]$ contains no
+infinite row and the displayed sum restricted to it is at
+most $R/2$. This follows by counting each row in at most $R+1$
+intervals and applying Markov's inequality.
+
+For each remaining prime seed every row reached in the interval
+has a permitted partner of size at most $b(q)$ already in the
+seed. Thus the greedy step is no larger, even with the stated
+omissions. Since rows cannot repeat, the distance covered
+in at most $\lfloor Y^{0.11}\rfloor$ steps from these rows is
+at most $Y^{0.11}D_0+R/2<R$. Neither termination nor exit is
+possible before that many steps.
+\end{proof}
+
+In particular one may disallow every $h\le Y^{0.003}$ for
+which $P(q+h)$ is composite. Up to the first row without a
+successful prime destination at this distance, the resulting
+path agrees with the genuine path. The corollary gives no
+guarantee that such a row is avoided.

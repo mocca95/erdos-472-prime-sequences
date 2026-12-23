@@ -1,0 +1,37 @@
+\begin{corollary}\label{cor:tres5}
+For every sufficiently large $Y$ and every integer $Y\le q\le 3Y$,
+put $D=Y^{0.75}$. There are $\gg D/(\log Y)^2$ integers
+$h\in S\cap[D/4,D/3]$ for which $P(q+h)$ is squarefree with
+at most three prime factors. If destinations with at most three
+prime factors are accepted, always using the least successful
+earlier partner, every complete prime seed through
+$M\in S\cap[Y,2Y]$ appends at least $\lfloor Y^{0.25}\rfloor$
+terms within distance $Y/2$. This persists with
+$\lfloor Y^{0.74}\rfloor$ partners disallowed anew in each row.
+\end{corollary}
+\begin{proof}
+In the weight $F$ of Section~\ref{sec:rough5} take
+$W=Y^{0.373}$, $z=W^{1/4}$, $y=Y^{0.372}$ and $\eta=1.28$.
+The model lower bound~\eqref{eq:rough5mean} still holds since
+$\eta\log3>\log4$. A positive weight on a squarefree $N=P(q+h)$
+now forces at most three prime factors since
+$4-\log N/\log y>\eta$ for large $Y$.
+The divisor sum for $F$ has coefficients of absolute value
+at most two and $6W\ll D^{1/2}(\log D)^{-B}$ for each fixed $B$.
+Consequently Bombieri--Vinogradov applies to the whole sum.
+For $d$ coprime to $q$ in its support, $d\mid P(q+h)$ selects
+one reduced class for $P(h)$ modulo $6d$. For $(d,q)>1$ it is
+impossible since $P(h)>W$ is prime. Thus
+\[
+ \sum_{h\in S\cap[D/4,D/3]} F(P(q+h))
+ =\frac{\Ex_\rho F}{2}
+    \int_{P(D/4)}^{P(D/3)}\frac{dt}{\log t}
+   +O(D/(\log Y)^3)\gg D/(\log Y)^2.
+\]
+Removing positive weights at nonsquarefree values costs at most
+$O(D/z+\sqrt{Y})$ by counting multiples of $p^2$ for $p\ge z$.
+The remaining weights are at most one. All partners counted
+are in the seed and their number exceeds the omission budget.
+Hence every step under consideration has size at most $D/3$,
+giving the asserted distance and lifetime.
+\end{proof}

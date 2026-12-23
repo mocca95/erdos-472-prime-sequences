@@ -1,0 +1,261 @@
+\section{A growing horizon for almost every complete seed}
+\label{sec:complete4}
+
+Write $S=\{h\ge1:6h+1\text{ is prime}\}$ and
+$c=10^{-18}$. A complete seed through $M\in S$ is the list
+$S\cap[1,M]$ in normalized coordinates. The following result uses
+the minimum in the rule. In particular it controls how often a
+trajectory can reach an exceptional row.
+
+\begin{theorem}\label{thm:complete4}
+Let $I$ be an interval of $H$ consecutive integers with $\min I\ge H$,
+and let $r,k$ be nonnegative integers. Apart from at most
+\begin{equation}\label{eq:complete4-count}
+ C(r+1)^{1/(1-c)}H^{1-c^k}
+\end{equation}
+values of $M\in S\cap I$, the complete seed through $M$ makes at
+least $k$ strict steps, all with destinations in $I$. Here $C$ is an
+absolute constant independent of $k$.
+
+The same exceptional set works if at each step up to $r$ earlier
+terms are made unavailable as partners. These omissions can depend
+on the entire trajectory so far. The first $k$ steps use only
+partners below $H$.
+\end{theorem}
+
+\begin{proof}
+We use the shifted-prime difference theorem of
+\href{https://arxiv.org/pdf/2206.08001v3\#page=2}{Green, Theorem~1.1},
+with the exponent of
+\href{https://arxiv.org/pdf/2208.11123v4\#page=1}{Thorner and Zaman,
+Theorem~1.1}.
+If $D$ lies in an interval of $g$ consecutive integers and no
+positive difference of elements of $D$ lies in $S$, then
+\begin{equation}\label{eq:complete4-green}
+ |D|\ll g^{1-c}.
+\end{equation}
+Indeed a translate of $6D$ lies in $[1,6g]$ and has no difference
+$p-1$ with $p$ prime. More generally, if each $x\in D$ has at most
+$r$ larger neighbours $y\in D$ with $y-x\in S$, then
+$|D|\ll(r+1)g^{1-c}$. Colour in decreasing order with $r+1$
+colours, avoiding the colours of all such neighbours.
+
+Within $I$, any move $x\mapsto y$ uses a shift $y-x<H\le M$.
+Thus every shift in $S$ that can produce such a move is already
+strictly earlier in the seed. A destination outside $I$ is larger
+than all available destinations in $I$. We may therefore run the
+rule on $S\cap I$ alone, choosing the least $y>x$ with $y-x\in S$
+after the permitted omissions, and declaring failure when there is
+no such $y$ in $I$. This counts leaving $I$ as a failure even if
+the original trajectory continues.
+
+Let $B_j$ consist of the starts in $S\cap I$ from which some choices
+of omissions can force failure within the first $j$ attempts. Thus
+$B_0=\varnothing$ and $B_j\subseteq B_{j+1}$. Cut $I$ at $B_j$,
+leaving at most $|B_j|+1$ intervals of consecutive integers. In any
+one of these gaps $J$, a point $x\in B_{j+1}\cap J$ has at most $r$
+larger neighbours $y\in S\cap J$ with $y-x\in S$. Otherwise one
+such neighbour survives every choice of omissions. The minimum
+then lies in $J$, hence outside $B_j$, so failure in the next $j$
+attempts is impossible.
+
+Apply the coloured bound in each gap and sum by concavity. Writing
+$b_j=1+|B_j|$ gives
+\[
+ b_{j+1}\le b_j+C_0(r+1)\sum_J |J|^{1-c}
+ \le C_1(r+1)H^{1-c}b_j^c,
+\]
+since $b_j\le H+1$. Iteration from $b_0=1$ gives
+\[
+ b_k\le [C_1(r+1)]^{1+c+\cdots+c^{k-1}}H^{1-c^k}
+\]
+for $k\ge1$, proving~\eqref{eq:complete4-count}.
+\end{proof}
+
+The same proof bounds the number of starts from which one can
+reach a prescribed set $A\subseteq S\cap I$ in at most $k$ steps
+or fail within $k$ attempts. Start with $B_0=A$ and multiply
+\eqref{eq:complete4-count} by $(1+|A|)^{c^k}$. No distribution
+assumption on $A$ is needed.
+
+\begin{corollary}\label{cor:complete4}
+Let $L=\log X$, $0<a<1$, $0<b<a/(18\log 10)$ and
+$0<d<a-18b\log 10$. Put
+\[
+ H=\lfloor\exp(L^a)\rfloor,\qquad
+ k=\lfloor b\log L\rfloor,\qquad r=\lfloor\exp(L^d)\rfloor .
+\]
+Except for $O(X\exp(-L^d))$ values of $M\in S\cap[X,2X]$, all the
+first $k$ destinations lie in $(M,M+H)$, simultaneously under the
+omissions in Theorem~\ref{thm:complete4}. In particular this holds
+with $a=0.999$, $b=1/42$, $d=0.01$.
+The exceptional proportion among the complete seeds is smaller
+than every fixed negative power of $\log X$ for large $X$.
+\end{corollary}
+
+\begin{proof}
+Cover $[X,2X]\cap\mathbb Z$ by $O(X/H)$ intervals of $H$ integers
+starting at or above $X$. Since
+$c^k\log H\ge (1-o(1))L^{a-18b\log 10}$, the bound follows by
+summing~\eqref{eq:complete4-count}. The denominator is
+$\sim 3X/\log X$ by the prime number theorem modulo $6$.
+\end{proof}
+
+Thus even the common initial list $S\cap[1,H-1]$ followed by $M$
+suffices here, with arbitrary members of $S\cap[H,M)$ inserted.
+In particular one can keep the entire initial segment. The argument
+uses the presence of the small shifts through the current window.
+It gives no such supply at unbounded scales from one fixed seed.
+
+\subsection{Omitting many more partners at large scales}
+
+There is a stronger form of the same estimate. We give details
+because a factor equal to the total number of omissions in the
+colouring argument would lose the power saving.
+
+\begin{proposition}\label{prop:complete4-sparse}
+Put $\alpha=0.999999$.
+Theorem~\ref{thm:complete4} and Corollary~\ref{cor:complete4}
+remain true if at each step the unavailable shifts form any set
+$E$ satisfying
+\[
+ |E\cap[1,t]|\le r+t^\alpha\qquad(1\le t\le H).
+\]
+The set may change at each step. This also covers permanent
+deletions from the earlier terms of the seed. In fact the bound
+in~\eqref{eq:complete4-count} improves to
+\[
+ C(r+1)^{c/(\alpha(1-c))} H^{1-c^k}.
+\]
+\end{proposition}
+
+\begin{proof}
+We first strengthen~\eqref{eq:complete4-green}. Suppose that
+each $x\in D$ has at most $r+g^\alpha$ larger neighbours in
+$D$ with difference in $S$. We claim that
+\begin{equation}\label{eq:complete4-robust}
+ |D|\ll (r+1)^{c/\alpha}g^{1-c}.
+\end{equation}
+If $r>g^\alpha$, then $|D|\le g<r^{c/\alpha}g^{1-c}$.
+Henceforth suppose $r\le g^\alpha$.
+Set $N=6g$ and let $U\subseteq[1,N]$ be a translate of $6D$.
+We use the weight $\Psi$ in
+\href{https://arxiv.org/pdf/2206.08001v3\#page=82}{Green, Definition~15.1}.
+We specify the parameters for the needed estimates. In the notation
+of that paper, for some $T=N^\tau$ with
+$9\cdot10^{-14}\le\tau\le9\cdot10^{-8}$ one has
+\begin{align}
+ \sum_{n\le N}\Psi(n)&\ge N^{1-o(1)}T^{-2/10^6},\qquad
+ \sum_{n\le N}\Psi(n)\cos(2\pi n\theta)
+ \ge -N^{1+o(1)}T^{-1/60000}\quad(\theta\in\mathbb R),
+ \label{eq:complete4-psi}\\
+ |\Psi(n)|&\le N^{10^{-8}}\sqrt{N/n}\qquad(1\le n\le N).
+ \label{eq:complete4-point}
+\end{align}
+Here $N$ is sufficiently large, and $\Psi$ is real and supported
+on numbers $p-1$ for primes $p$. The first two bounds are
+Green's (15.3) and (15.2). For the last bound, (15.1), (15.6) and
+the pointwise estimate just after (15.7) bound the product excluding
+$w(n)$ by $N^{o(1)}T^{0.0201}$, including the prime weight at
+$n+1$. Equation (12.5) gives $w(n)\ll\sqrt{N/n}$.
+
+For clarity, the following choice of scale verifies the hypotheses
+of Green's Proposition~7.7 used in Section~15. Put
+$Q=N^{9\cdot10^{-14}}$, $R=Q^{10^6}$ and
+$M_0=7\cdot3^6\cdot2^{22993}$. Use
+\href{https://arxiv.org/pdf/2208.11123v4\#page=21}{Thorner and Zaman,
+Proposition~6.5}, with $B=323905$. At either scale
+$T\in\{Q,R\}$ one has $T^B\le N^{1/16}$. All zeros considered at
+scale $T$ have conductor at most $T$ and $|\Im\rho|\le T$.
+In this range
+\href{https://arxiv.org/pdf/2208.11123v4\#page=4}{their Theorem~2.6}
+gives $\sigma=1-\Re\rho\ge c_7/(2\log T)>1/(20\log T)$
+apart from at most one simple real zero of a primitive quadratic
+character, since $c_7=1/9.645908801$. We call a zero exceptional
+at scale $T$ if $\sigma<1/(20\log T)$.
+
+Restrict the sums below to Green's $\Xi_T(1/48)$.
+If at scale $Q$ all these zeros have
+$\sigma\ge1/(20\log R)$, take $T=Q$. Without an exceptional zero,
+Proposition~6.5 gives $\sum N^{-\sigma/16}\le1/(4M_0)$. With
+an exceptional zero the other terms sum to at most
+$\bigl(1-Q^{-B\sigma_*}\bigr)/(2M_0)$ by the second part of that
+proposition, where $\sigma_*=1-\rho_*$ for the exceptional zero.
+Its own contribution is at most $Q^{-B\sigma_*}/(2M_0)$ since
+\[
+ (1/16-9\cdot10^{-14}B)\sigma_*\log N
+ \ge \frac{1/16-9\cdot10^{-14}B}{20\cdot9\cdot10^{-8}}
+ >\log(2M_0).
+\]
+This proves Green's (7.6). Otherwise take $T=R$. The zero from
+scale $Q$ with $\sigma<1/(20\log R)$ is then the unique
+exceptional zero at scale $R$, real and simple with conductor
+at most $Q=R^{10^{-6}}$. The second part of Proposition~6.5
+gives Green's (7.7) directly. Green's (7.8) holds at either scale
+by his (5.1). Thus the weight estimates apply in both cases.
+
+Write $P=\sum_{n\le N}\Psi(n)$ and
+$V=N^{1+o(1)}T^{-1/60000}$ for the error in
+\eqref{eq:complete4-psi}. Multiplying the nonnegative polynomial
+$V+\sum_{n\le N}\Psi(n)\cos(2\pi n\theta)$ by
+$|\sum_{u\in U}\exp(2\pi i u\theta)|^2$ and averaging over
+$\theta=j/(2N)$, $0\le j<2N$, gives
+\[
+ \frac{P}{2N}|U|^2
+ \le V|U|+\sum_{\substack{u,v\in U\\u<v}}\Psi(v-u).
+\]
+The lower bound uses the term at zero. Orthogonality gives the
+right side with no wraparound. For each fixed $u$, at most
+$r+g^\alpha\le 2g^\alpha$ distinct positive differences contribute.
+By~\eqref{eq:complete4-point} the sum of their absolute weights is
+\[
+ \ll N^{1/2+10^{-8}}\sqrt{2g^\alpha}
+ \ll N^{1-4\cdot10^{-7}}.
+\]
+Now $V/P\le N^{-1.32\cdot10^{-18}+o(1)}$ and
+$N/P\le N^{2\cdot10^{-13}+o(1)}$. Thus $|D|=|U|\ll g^{1-c}$,
+which proves
+\eqref{eq:complete4-robust}, increasing the constant for bounded
+$N$. In a gap $J$ of length $g$, every move inside $J$ uses a
+shift at most $g$. Applying~\eqref{eq:complete4-robust} in each
+gap gives $b_{j+1}\ll(r+1)^{c/\alpha}H^{1-c}b_j^c$.
+Iteration as in Theorem~\ref{thm:complete4} gives the stated bound.
+\end{proof}
+
+\subsection{Allowing all residue classes}
+
+\begin{corollary}\label{cor:complete4-all}
+With $X,H,k,r,d,L$ as in Corollary~\ref{cor:complete4}, apart from
+$O(X\exp(-L^d))$ primes $P\in[X,2X]$, the following holds for
+every seed ending at $P$ that includes all primes $6h+1$ with
+$1\le h<H$. Arbitrary other primes below $P$ may be present.
+The first $k$ new primes all lie in $(P,P+6H)$, even under the
+omissions of Proposition~\ref{prop:complete4-sparse} among the
+required partners, counted by their indices $h=(q-1)/6$.
+\end{corollary}
+
+\begin{proof}
+Work directly in prime coordinates. Cover $[X,2X]$ by
+$O(X/H)$ blocks each of $6H$ consecutive integers exceeding $6H$,
+and take all primes in a block as possible destinations.
+At each step allow arbitrary additional prime partners smaller
+than the current prime, independently of previous choices.
+This only enlarges the set of starts that can fail.
+
+In the gap argument for Theorem~\ref{thm:complete4}, split each
+gap $J$ into its six residue classes. A class with $g$ slots
+has $g\le H$. Two of its prime occupants $x<y$ with
+$h=(y-x)/6\in S$ give a required partner $6h+1$ with $h<g$.
+For a start in $B_{j+1}\cap J$, every such larger neighbour in
+the class must be blocked by an omission, or the minimum would
+stay in $J$ even with the extra partners. In the coordinates
+numbering the slots of this class, apply
+\eqref{eq:complete4-robust}. Summing over the six classes costs
+only an absolute factor, giving $O((r+1)^{c/\alpha}|J|^{1-c})$
+with $\alpha=0.999999$.
+The same iteration and summation over blocks prove the result.
+\end{proof}
+
+In particular this applies to seeds containing all primes through
+$P$, or all odd primes through $P$. The initial list still grows
+with $X$, so this does not establish survival from $(3,5)$ alone.

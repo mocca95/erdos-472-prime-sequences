@@ -1,0 +1,187 @@
+\section{Two factors at a longer distance}
+\label{sec:chen5}
+
+\begin{theorem}\label{thm:chen5}
+For every sufficiently large $Y$ and every integer $Y\le q\le 3Y$,
+put $D=Y^{0.996}$ and $I=[D/4,D/3]$.
+There are $\gg D/(\log Y)^2$ integers $h\in S\cap I$
+for which $P(q+h)$ is squarefree with at most two prime factors.
+Consequently, if destinations with at most two prime factors are
+accepted, always using the least successful earlier partner,
+every complete prime seed through $M\in S\cap[Y,2Y]$
+appends at least $\lfloor Y^{0.004}\rfloor$ terms within
+distance $Y/2$. This persists with $\lfloor Y^{0.995}\rfloor$
+partners disallowed anew in each row.
+\end{theorem}
+
+\begin{proof}
+We use Chen's switching argument, as in
+\href{https://terrytao.wordpress.com/2015/01/29/254a-supplement-5-the-linear-sieve-and-chens-theorem-optional/}{Tao's notes on the linear sieve},
+with the intervals made explicit.
+Write $L=\log Y$, $a=0.4959$, $c=a/4$, $W=Y^a$, $z=Y^c$,
+$y=(20Y)^{1/3}$, $b=1/3$ and $H=|P(I)|=D/2$.
+Use the Rosser weights and function $V$ of
+Section~\ref{sec:rough5}, with the same probabilities
+$\rho(p)=\ind_{p\nmid q}/(p-1)$.
+For $N=P(q+h)$ use the divisor sum
+\[
+ F_0(N)=\Lambda^-(N;W,z)-
+ \tfrac12\sum_{z\le p<y}\ind_{p\mid N}
+                 \Lambda^+(N;W/p,(W/p)^{1/3}).
+\]
+We have $F_0(N)\le1$. Positive weight requires all prime factors
+to be at least $z$. If a squarefree $N$ of positive weight has
+at least three prime factors, at most one is below $y$.
+Since $N<y^3$, we must then have $N=p_1p_2p_3$ with
+$z\le p_1<y\le p_2\le p_3$. Its weight is at most $1/2$.
+Positive weights at nonsquarefree values cost
+$O(D/z+\sqrt{Y})$ by counting multiples of $p^2$ for $p\ge z$.
+
+Applying Bombieri--Vinogradov over $P(I)$ to the divisor
+expansion of $F_0$ gives, for every fixed $B$,
+\[
+ \sum_{h\in S\cap I}F_0(P(q+h))
+ =X\Ex_\rho F_0+O_B(DL^{-B}),\qquad
+ X=\frac12\int_{P(I)}\frac{dt}{\log t}
+   \sim\frac{H}{2\cdot0.996L}.
+\]
+Indeed $6W\ll D^{1/2}L^{-B'}$ for each fixed $B'$.
+If $(d,q)>1$ and $d\mid P(q+h)$, the prime $P(h)$ would have a
+factor at most $W<P(h)$. Otherwise the divisibility test selects
+one reduced class for $P(h)$ modulo $6d$. All coefficients are
+bounded by two since the singled-out prime is the largest prime factor of $d$.
+The same ratio estimate as before gives
+\[
+ \frac{4\Ex_\rho F_0}{A V(z)}
+ \ge \log3-\frac12\int_c^b\frac{a\,dt}{t(a-t)}-o(1)
+ =\log3-\frac12\log\frac{3b}{a-b}-o(1).
+\]
+Here $A$ is the constant in the linear sieve. The upper weight
+at $p$ has mean at most
+$(A+o(1))V(z)\log z/\log(W/p)$, independently of the test
+at $p$. Bounding $\rho(p)$ by $1/(p-1)$ and applying partial
+summation gives the integral.
+
+\paragraph{Switching to products.}
+Consider triples as above with product $N\in 6q+P(I)$ and
+$N\equiv1\bmod6$. The unwanted triples also require $N-6q$
+prime. We prove that their number is at most
+\begin{equation}\label{eq:chen5}
+ \frac{H}{2L} \frac{A V(z)}4
+ \left(C+o(1)\right),\qquad
+ C=\int_c^b\frac{\log(2-3u)}{u(1-u)}\,du .
+\end{equation}
+Set $J_0=6q+P(I)=[U,U+H]$ and
+$\Delta=Y^{-0.004}L^{-10}$. Cover $[z,y)$ by adjacent
+half-open boxes $[M,M(1+\Delta))$, starting at $z$ and extending
+the last box if necessary past $y$. For each box use
+\[
+ m=p_1\in[M,M(1+\Delta)),\qquad
+ n=p_2p_3,\quad y\le p_2\le p_3,\qquad
+ n\in [U/(M(1+\Delta)),(U+H)/M].
+\]
+Thus $mn$ lies in $J_0$ enlarged on each side by $O(Y\Delta)$.
+The boxes are used for an upper bound and the ordering condition
+on $p_2,p_3$ makes the coefficients on $n$ at most one.
+
+Let $\mathcal T$ be the resulting list of pairs $(m,n)$ with
+$mn\equiv1\bmod6$. We have
+\[
+ |\mathcal T|\le (C+o(1))H/(2L).
+\]
+For detail, fix $p_1,p_2$ with $u=\log p_1/L$,
+$v=\log p_2/L$. The possible $p_3$ lie in an interval of
+length $(H+O(Y\Delta))/(p_1p_2)$ near $U/(p_1p_2)$ in one
+reduced class modulo six. This upper interval can ignore
+$p_3\ge p_2$ once $v\le(1-u)/2+O(1/L)$ is imposed.
+The interval is at least the $0.96$ power of its scale for large
+$Y$, so the prime count is bounded by
+$(1+o(1))H/(2p_1p_2(1-u-v)L)$.
+Here and below we use the short-interval prime number theorem
+for reduced classes of modulus at most any fixed log power, with
+arbitrary logarithmic savings relative to interval length, by
+\href{https://arxiv.org/pdf/1405.6592\#page=1}{Timofeev's estimate
+as recorded by Koukoulopoulos, (1.1)} and partial summation.
+Summing reciprocals of $p_1,p_2$ gives the constant
+$\int_c^b du/u\int_b^{(1-u)/2}dv/(v(1-u-v))=C$.
+
+We need the bound
+\[
+ \sum_{\substack{d\le W\\(d,6q)=1}}
+ \left|\#\{(m,n)\in\mathcal T:mn\equiv6q\bmod d\}
+           -\frac{|\mathcal T|}{\varphi(d)}\right|
+ \ll_B D L^{-B}.
+\]
+Before imposing $mn\equiv1\bmod6$ in each box, apply character
+orthogonality to the single reduced class modulo $k=6d$.
+First compare its count to the number of pairs coprime to $k$
+divided by $\varphi(k)$. We give the error calculation.
+Write $k=r\ell$ for characters induced from conductor $r>1$,
+and in their two sums omit integers sharing a prime with $\ell$.
+For each box, since $\varphi(k)\ge\varphi(r)\varphi(\ell)$,
+the total absolute error is at most
+\[
+ \sum_{\ell\le6W}\frac1{\varphi(\ell)}
+ \sum_{1<r\le6W/\ell}\frac1{\varphi(r)}
+ \sum_{\chi\bmod r}^{*}
+ \left|\sum_{(m,\ell)=1}\chi(m)\right|
+ \left|\sum_{(n,\ell)=1}\chi(n)\right|,
+\]
+where the star denotes primitive characters and the two inner
+sums use the prime and product ranges of that box.
+
+For $1<r\le L^{B'}$ the prime sum on $m$ is
+$O_{B',K}(M\Delta L^{-K})$ for each fixed $K$
+by the short-interval estimate with saving $K+B'+2$
+in the exponent of $L$ to allow summation over classes, since $M\Delta\ge M^{0.96}$
+for large $Y$. Coprimality with $\ell$ removes $O(1)$ primes there.
+The other sum has length $O(D/M)$, so after summing
+conductors and boxes this part is $O_B(DL^{-B})$ for
+sufficiently large $K$ in terms of $B,B'$.
+
+For $R<r\le2R$ above this cutoff use Cauchy--Schwarz and
+the \href{https://kskedlaya.org/18.785/largesieve2.pdf\#page=1}{multiplicative large sieve}
+on the primitive sums separately.
+Writing $M'=M\Delta$, $N'=D/M$, this costs per box and fixed
+$\ell$, before the weight $1/\varphi(\ell)$,
+\[
+ \ll R^{-1}\sqrt{(M'+R^2)(N'+R^2)M'N'}
+ \ll M'N'\left(R^{-1}+(M')^{-1/2}+(N')^{-1/2}
+                        +\frac R{\sqrt{M'N'}}\right).
+\]
+Both lengths exceed $Y^{0.1}$ and $M'N'=Y^{0.992}L^{-10}$.
+Hence $R\le6W$ gives a power saving in the last term.
+There are $O(L/\Delta)$ boxes and $O(L)$ conductor bands,
+and $\sum_{\ell\le6W}1/\varphi(\ell)\ll L$. Choosing $B'$
+large proves the asserted logarithmic saving for nonprincipal
+characters. The same calculation at modulus six estimates
+$|\mathcal T|$ by half the unrestricted count. The coprimality
+condition on $d$ in the principal character term costs
+$O(L/z)$ per pair after summing with $1/\varphi(d)$, since each
+pair has at most three prime divisors, all at least $z$.
+Indeed $\sum_{d\le W,\ p\mid d}1/\varphi(d)\ll L/(p-1)$,
+and there are $O(DL)$ unrestricted pairs by counting integers
+in the boxes. The error at modulus six may also be summed with
+$1/\varphi(d)$ since it saves arbitrarily many powers of $L$.
+This proves the claimed average.
+
+Sieve $mn-6q$ from above at level $W$ and cutoff $W^{1/3}$,
+omitting primes of $6q$. The average just proved bounds the
+remainder. The upper main term is at most
+$|\mathcal T|(A/3+o(1))V(W^{1/3})$.
+Since $q\le3Y$ has only $O(1)$ prime factors above $z$,
+Mertens' estimate gives $V(W^{1/3})/V(z)=3/4+o(1)$.
+This proves~\eqref{eq:chen5}.
+
+Subtracting half this upper bound leaves a positive multiple of
+$D/L^2$, since
+\[
+ 2\log 3-\log(3b/(a-b))>0.380,\qquad C<0.377.
+\]
+For the second inequality bound $\log(1+t)$ by
+$t-t^2/2+t^3/3$ with $t=1-3u$. The resulting integrand has
+primitive $9(u^2+u)/2+(5/6)\log u+(20/3)\log(1-u)$.
+Finally all partners at most $D/3$ used in the count belong
+to the seed. Even after the given omissions each step is at
+most $D/3$, so the stated number of steps stays within $Y/2$.
+\end{proof}
