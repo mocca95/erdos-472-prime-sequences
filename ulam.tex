@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{135364}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,pdfauthor={Tony Montero Canete},pdftitle={Long but finite greedy prime sequences}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\PP}{\mathcal P}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parskip}{2pt}
+\title{\vspace{-9mm}\color{ink}\bfseries Long but finite greedy prime sequences\\[2mm]
+\large A limit law for Ulam's problem, Erd\H os \#472}
+\author{Tony Montero Canete}
+\date{23 December 2026 \quad $\cdot$ \quad Research note for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+Choose $m$ primes uniformly without replacement up to $X$, sort them, and
+apply Ulam's greedy rule. For $m$ bounded by any fixed power of $\log X$,
+the proportion of seeds with infinite continuation tends to zero.
+Yet when $m/\log X\to\infty$, the number of successful steps tends to
+infinity in probability. At the intermediate scale $m\sim\lambda\log X$
+we compute the limiting lifetime distribution via a Markov chain of prime
+residues. The proof counts smaller competing candidates as well as successful
+ones. A deterministic obstruction modulo three converts information on
+bounded initial segments into eventual termination for almost all seeds.
+We also derive sieve bounds for individual orbits. The existence of even one
+infinite orbit remains open.
+\end{abstract}
+
+\section{The question and the result}
+Given primes $q_1<\cdots<q_m$, define successively for $n\ge m$
+\[
+ q_{n+1}=\min\{q_n+q_i-1:1\le i<n,\ q_n+q_i-1\text{ prime}\}.
+\]
+Stop when the set is empty. The \emph{lifetime} $L$ counts successful
+extensions, with $L=\infty$ allowed. Ulam asks whether there is a finite
+nonempty seed of infinite lifetime, and in particular what happens for
+$(3,5)$ \cite[p.~94]{EG}. We follow the strict inequality in the book,
+with the stage indices as in \cite{FC}. In particular $(3,7)$ stops at once.
+The convention allowing $i=n$ would also test $13$.
+
+Write $\PP_X$ for the primes at most $X$ and choose a uniform $m$-element
+subset, where $m=m(X)\ge1$. All logarithms are natural.
+\begin{theorem}\label{main}
+Fix $B>0$ and suppose $m\le(\log X)^B$.
+\begin{enumerate}
+\item If $m/\log X\to0$, then $\Prb(L=0)\to1$.
+\item If $m/\log X\to\lambda\in(0,\infty)$, then for every fixed $k\ge1$,
+\begin{equation}\label{tail}
+ \lim_{X\to\infty}\Prb(L\ge k)
+ =\Ex\prod_{j=0}^{k-1}\big(1-e^{-\lambda S(R_j)}\big).
+\end{equation}
+The process and function below are independent of $X$. These limiting tails
+decay at least geometrically in $k$ for fixed $\lambda$.
+\item If $m/\log X\to\infty$, then for each fixed $k\ge1$,
+$\Prb(k\le L<\infty)\to1$.
+\end{enumerate}
+In fact $\Prb(L=\infty)=o(1)$ throughout the stated range of $m$.
+\end{theorem}
+The third assertion distinguishes diverging finite lifetimes from an
+infinite orbit. For example, take $m=\lfloor(\log X)^2\rfloor$.
+The law concerns the actual greedy sequence in the primes. Randomness is
+entirely in the initial subset.
+
+\subsection*{Residue process}
+For every prime $p$, start $R_{0,p}$ uniformly on $U_p=\FF_p^\times$.
+From $a\in U_p$ choose the next state uniformly on $U_p\setminus\{a-1\}$.
+Run these Markov chains independently across primes and let
+$R_j=(R_{j,p})_p$. Write
+\[
+ s_p(a)=\frac{p\,|U_p\setminus\{a-1\}|}{(p-1)^2},
+ \qquad S(a)=\prod_p s_p(a_p).
+\]
+In particular $s_2(1)=2$. For odd $p$ the factor is $p/(p-1)$ at $1$
+and $1-1/(p-1)^2$ elsewhere. Hence
+\begin{equation}\label{constant}
+ S(a)=c_*\prod_{p>2:\ a_p=1}\left(1+\frac1{p-2}\right),\qquad
+ c_*=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)>0.
+\end{equation}
+These factors have an elementary meaning. If $b$ is a uniform nonzero
+residue of a potential partner, the new value $a+b-1$ must be nonzero.
+The probability of that event divided by $1-1/p$ is $s_p(a)$, and
+conditioning on the event gives the transition above.
+
+\begin{lemma}\label{moment}
+For every integer $h\ge1$, both initially and conditionally on any past
+through time $j-1$ for $j\ge1$,
+\[
+ \Ex[S(R_j)^h\mid\text{past}]\le(C\log(2h+2))^h
+\]
+with an absolute constant $C$. The products are finite almost surely.
+\end{lemma}
+\begin{proof}
+For odd $p$ the conditional probability of residue $1$ is at most
+$1/(p-2)$, and the coordinates given the past are independent. In
+\eqref{constant}, bound the product through $2h+3$ by $C\log(2h+2)$
+using Mertens' product theorem and the convergence of $\sum_{n\ge2}n^{-2}$.
+For $p>2h+3$ the expected $h$th power of the extra factor is
+$1+O(h/(p-2)^2)$. Multiply and apply monotone convergence to the extra
+factors. This also supplies a uniform bound when the defining product for
+$S$ is cut off at any prime.
+\end{proof}
+By conditional Jensen, the expectation of the next survival factor in
+\eqref{tail} given the past is at most $1-e^{-C'\lambda}<1$.
+Iterating proves the asserted geometric bound once \eqref{tail} holds.
+
+\subsection*{A deterministic obstruction}
+If $3$ is absent and a current prime $q_n$ at some $n\ge m$ is $2$ modulo
+$3$, each subsequent partner must be $1$ modulo $3$. Indeed a partner
+$2$ modulo $3$ makes the candidate divisible by $3$ and larger than $3$
+(the case $q_n=2$ has no partner). The current residue therefore stays
+$2$ forever if the orbit survives. Only finitely many partners of residue
+$1$ are available, so the gaps would be bounded. This contradicts
+$\pi(x)=o(x)$. Thus this event forces termination.
+
+More generally, any infinite orbit either eventually consists of primes
+$1$ modulo $3$, or contains infinitely many twin-prime steps. Leaving
+residue $2$ requires the partner $3$, and staying in residue $2$ forever
+is impossible by the same finite-pool argument. In the first case one
+can keep just the primes of residue $1$ up to some stage in the final
+tail as a new seed. Every subsequent winning partner has residue $1$,
+so deletions preserve every minimum. In particular a positive answer
+would imply either an infinite orbit entirely in this progression or
+infinitely many twin primes.
+
+\section{Counting the greedy choices}
+We prove the distributional statement with a cutoff on partner size.
+Set $D=\log X$ and for now assume $m\to\infty$ and
+$m/D\to\lambda\in(0,\infty]$. Put
+\[
+ H=X/m,\qquad Y=XD/m,\qquad b=\min(T,\lambda)
+\]
+for a fixed $T>0$. Let $Q_0=q_m$ and $Q_i=q_{m+i}$ when defined.
+The event $E_k(T)$ requires $k$ successful transitions and that each
+winning partner be at most $TY$. Let $F$ be any indicator depending
+only on the residues of $Q_0,\ldots,Q_k$ modulo a fixed squarefree
+integer $M$. In the limit $F(R)$ denotes evaluation on the corresponding
+coordinates $R_{j,p}$ for $p\mid M$.
+\begin{proposition}\label{cut}
+For fixed $k\ge1$,
+\begin{equation}\label{cutformula}
+ \lim_{X\to\infty}\Ex[\ind_{E_k(T)} F]
+ =\Ex\left[F(R)\prod_{j=0}^{k-1}(1-e^{-b S(R_j)})\right].
+\end{equation}
+The indicator on the left is zero if any required term is undefined.
+\end{proposition}
+
+\subsection{Prime counts and sampling weights}
+We detail the analytic input. For a fixed collection $\Psi$ of $t$
+integer affine forms in $d$ variables with nonzero pairwise
+nonproportional linear parts, let
+\[
+ \beta_p(\Psi)=
+ (1-1/p)^{-t}\Prb_{v\in\FF_p^d}
+ [\psi(v)\ne0\text{ for all }\psi\in\Psi].
+\]
+On convex regions $K\subset[-X,X]^d$ of volume $\gg X^d/D^A$ for
+fixed $A$, with all forms positive, the number of lattice points giving
+primes in every form is
+\begin{equation}\label{count}
+ \frac{\operatorname{vol}(K)}{D^t}
+ \left(\prod_p\beta_p(\Psi)+o(1)\right)
+\end{equation}
+for the admissible systems used here. This is the fixed-coefficient case
+of Bienvenu \cite[Theorem 1.3]{B}, based on the finite-complexity
+prime forms theorem. To remove the von Mangoldt weights, the points
+with a form at most $X/D^{A+t+2}$ or a higher prime power contribute
+$O((X^d/D^{A+t+2}+X^{d-1/2}\log X)D^t)$ to the weighted count, by
+fixing all but one coordinate. The others have all logarithms
+$D+O(\log D)$. The same negligible-set estimate works unweighted.
+To impose congruences modulo $M$, insert the indicator into the joint
+average over $p\mid M$ with independent uniform inputs. Indeed split
+the variables into classes $v=Mw+c$. For classes passing the local tests
+the transformed factors at $p\mid M$ are $(1-1/p)^{-t}$, the volume is
+divided by $M^d$, and all other factors are unchanged. Form values equal
+to prime divisors of $M$ are negligible.
+
+Restrict $x=Q_0$ to $0\le u=(X-x)/H\le A_0$ for fixed $A_0>0$.
+With $P=\pi(X)$, $P_x=\pi(x)-1$ for prime $x$, the probability
+that the seed has maximum $x$ and contains $r$ specified distinct
+smaller primes is
+\begin{equation}\label{max}
+ \frac{\binom{P_x}{m-1}}{\binom Pm}
+ \frac{(m-1)_r}{(P_x)_r}
+ =(1+o(1)) e^{-u}\left(\frac{mD}{X}\right)^{r+1},
+\end{equation}
+uniformly for fixed $r$. Here $(a)_r$ is a falling factorial.
+The prime number theorem with its classical error term gives
+$(P-P_x)/P=u/m+o(1/m)$ uniformly, since $m\le D^B$.
+Expanding the binomial ratio gives \eqref{max}, using $m^2/P=o(1)$.
+Also $\Prb(u>A_0)\to e^{-A_0}$ by the corresponding ratio of
+binomial coefficients. We remove this restriction after taking limits.
+
+Use $r$ partner variables $z$ with $1<z<x$, $z\le TY$, and $x$ as above.
+If the variables themselves and $s$ further distinct candidates must
+all be prime and their forms satisfy \eqref{count}, the scale of their
+contribution after applying \eqref{max} is
+\begin{equation}\label{scale}
+ (mD/X)^{r+1} H Y^r D^{-(1+r+s)}= D^{r-s}.
+\end{equation}
+The remaining integral has density $e^{-u}$ in $u$ and Lebesgue measure
+in the partner variables divided by $Y$. Each such scaled variable
+ranges in the limit over $[0,b]$, since $x/Y=m/D-u/D$.
+For clarity, these applications of \eqref{count} use boxes or their
+intersections with order inequalities. In the scaled coordinates the
+limiting domains are bounded polytopes. Fixed inner and outer box sums
+approximate their volumes and the continuous weight $e^{-u}$ arbitrarily
+well. Every fixed positive-volume box inside the full ranges has
+unscaled volume $\gg X^{1+r}/D^{O_{r,B}(1)}$. To bound boundary cells from above, count primes on whole fixed outer
+boxes within $[0,A_0]\times[0,T]^r$, restricting partner values below
+by $2$ and using a fixed multiple of $X$ as ambient scale since
+$Y=O_{\lambda}(X)$. Distinctness diagonals cost $O(X^r)$ lattice points
+each, hence $O((mD)^{r+1}/X)$ after weighting. This justifies \eqref{scale} also as an upper bound
+with the order constraints dropped.
+
+\subsection{Which histories contribute?}
+Call a winner fresh if it is an original seed prime below $x$ that has
+not won previously. For an ordered choice of distinct fresh winners
+$y_1,\ldots,y_k$ the proposed terms are
+\[
+ Q_j=x+\sum_{i=1}^{j}(y_i-1)\quad(0\le j\le k).
+\]
+We require each $Q_j$ prime. The forms $x,y_i,Q_j$ (listing $Q_0=x$
+only once) have pairwise nonproportional linear parts. Throughout this
+argument all the underlying systems without imposed residue conditions
+are locally admissible, since setting every variable equal to $1$
+makes every form $1$.
+
+The following two errors are $o(1)$ for bounded $u$.
+\begin{enumerate}
+\item Suppose the first nonfresh choice comes at step $j\le k$ with
+all preceding winners at most $TY$. The new prime
+has form $Q_{j-1}+y_i-1$ with $i<j$, or $Q_{j-1}+Q_i-1$ with
+$0\le i<j-1$. The first has a doubled partner coefficient and
+coefficient $1$ at $x$. The second has coefficient $2$ at $x$ and
+coefficient $1$ at $y_{j-1}$, by strict history. Each adds a new
+nonparallel form. Dropping minimality and counting the prefix gives
+$r=j-1$, $s=j$ in \eqref{scale}.
+\item In a proposed fresh path a different listed winner $y_i$, even a
+future one, could beat $y_j$ at step $j$. Requiring
+$Q_{j-1}+y_i-1$ prime for $i\ne j$ again adds a nonparallel form.
+For $i>j$ its support skips $y_j$ but contains $y_i$.
+Now $r=k$, $s=k+1$. The total expected number of proposals spoiled
+this way is $O(1/D)$.
+\end{enumerate}
+No term at least $x$ can beat a fresh winner. Thus to within $o(1)$
+in the desired probability it suffices to sum over ordered proposals
+of $k$ fresh winners, imposing primality and excluding precisely the
+following events for each remaining seed prime $z<x$ and each $j$:
+\[
+ z<y_j\quad\text{and}\quad Q_{j-1}+z-1\text{ is prime}.
+\]
+Here and below the winners are bounded by $TY$. Uniqueness requires excluding both the displayed events and interference
+from other listed winners. Omitting the latter changes the expected count
+by at most the second error above.
+
+\subsection{Counting the competitors}
+Let $W$ count the displayed events for a proposal.
+For $\ell\ge0$, let $M_\ell$ be the expected sum of
+$F\binom W\ell$ over the prime proposals with $u\le A_0$, evaluating
+$F$ on each proposed path.
+Expand by ordered lists of $\ell$ distinct events, dividing by $\ell!$.
+If these use $h$ distinct additional partners, then $r=k+h$ and
+$s=k+\ell$. Indeed each extra candidate contains its own partner
+variable in addition to the prefix. For a common extra partner the
+prefix lengths are different. Thus all linear parts remain pairwise
+nonproportional. By \eqref{scale} the finitely many identification
+patterns with $h<\ell$ contribute $o(1)$ for fixed $k,\ell$.
+
+For $h=\ell$, assign the extra partners to rows
+$j_1,\ldots,j_\ell\in\{1,\ldots,k\}$. If $t_j=y_j/Y$, the allowed
+range of extra partner $a$ has scaled length $t_{j_a}$. The local
+factors in \eqref{count} are equally explicit. First condition all
+the variables to be units modulo $p$, which cancels their own
+normalizations. Traverse the path in order. Each new unit $y_j$ gives
+a factor $s_p(R_{j-1,p})$ and the transition specified above.
+Each extra unit attached to row $j$ gives the same factor with no
+change of state. The restriction $F$ is applied jointly at $p\mid M$.
+Multiplying over primes therefore gives
+\[
+ \Ex\left[F(R)\prod_{j=1}^k S(R_{j-1})
+                \prod_{a=1}^\ell S(R_{j_a-1})\right].
+\]
+One can first take a finite product over primes including all $p\mid M$ and
+then pass to the limit by Lemma~\ref{moment} and H\"older's inequality,
+which give bounded second moments for the integrands.
+
+Integrating $u$, summing the row assignments, and using
+\eqref{scale} gives
+\begin{equation}\label{momlim}
+ \lim_{X\to\infty} M_\ell =
+ (1-e^{-A_0})\int_{[0,b]^k}
+ \Ex\left[F(R)\prod_{j=1}^k S(R_{j-1})\,
+ \frac{(\sum_{j=1}^k t_j S(R_{j-1}))^\ell}{\ell!}\right]d\mathbf t .
+\end{equation}
+The same formula includes $\ell=0$. In particular no independence of
+primality tests in different rows was assumed.
+
+Bonferroni's inequalities applied separately to each proposal bound
+$\Ex[\ind_{u\le A_0}\ind_{E_k(T)} F]$, up to $o(1)$, by the alternating sums of
+$M_\ell$ with odd and even truncations. The series of limiting values is
+absolutely convergent. Indeed by expanding the power and using
+H\"older with Lemma~\ref{moment}, the right side of \eqref{momlim}
+is bounded by
+\[
+ b^k (kb)^\ell (C\log(2k+2\ell+2))^{k+\ell}/\ell!.
+\]
+Thus one can take $X\to\infty$ at fixed truncation and then let the
+truncation increase. Summation gives the exponential of
+$-\sum_j t_j S(R_{j-1})$. Integrating each coordinate uses
+$\int_0^b S e^{-tS}\,dt=1-e^{-bS}$. Finally let $A_0\to\infty$,
+using the maximum tail bound after \eqref{max}. This proves
+Proposition~\ref{cut}.
+
+\subsection{Proof of Theorem~\ref{main}}
+If $0<\lambda<\infty$, choose $T>\lambda$. All seed primes are below
+$TY$ eventually, but generated partners could exceed it. The estimate
+for the first nonfresh choice, with its preceding fresh partners all
+below $TY$, bounds the difference between $\{L\ge k\}$ and $E_k(T)$
+by $o(1)$ after removing the maximum restriction. Taking $F=1$ proves
+\eqref{tail}. Lemma~\ref{moment} and the geometric bound then give
+$\Prb(L=\infty)\to0$.
+
+If $m/D\to\infty$, the right side of \eqref{cutformula} tends to
+$\Ex F(R)$ as $T\to\infty$ by \eqref{constant}. With $F=1$ this shows
+$\Prb(L\ge k)\to1$. It also allows the removal of $E_k(T)$ in the
+residue law on $\{L\ge k\}$, by bounding the omitted probability
+by $1-\Prb(E_k(T))$. Now $\Prb(3\text{ in seed})=m/P=o(1)$.
+Without $3$, an infinite orbit requires all the first $k+1$ current
+primes to be $1$ modulo $3$, by the deterministic obstruction.
+The limiting probability of this event on $\{L\ge k\}$ is
+$2^{-(k+1)}$, since $R_{0,3}$ is uniform and from $1$ the transition
+is again uniform. Letting $k\to\infty$ proves the third assertion.
+
+For $m/D\to0$ and $m\to\infty$, restrict the maximum as before.
+Count potential first winners with $y<x$ using the forms
+$x,y,x+y-1$. The volume is at most $A_0 H X$ and the sampling
+weight is $O((mD/X)^2)$. Equation~\eqref{count} gives an upper bound
+$O_{A_0}(m/D)$ on the first-step probability in this range. Let
+$A_0\to\infty$. For bounded $m$, a union bound over all pairs of
+the seed gives $O_m(1/D)$ by the same three-form count on the full
+square. Subsequences cover the mixed case. Finally every sequence of
+ratios $m/D$ has a subsequence converging in $[0,\infty]$. Applying
+the three cases to subsequences proves the uniform conclusion.
+\hfill$\square$
+
+\subsection{Allowing the current term as a partner}
+\begin{corollary}\label{incl}
+Theorem~\ref{main} holds also with $i\le n$.
+\end{corollary}
+\begin{proof}
+Couple both rules using the same seed. A first discrepancy at step
+$j+1$ requires the strict process to reach $Q_j$ and $2Q_j-1$ to be
+prime, since the extra candidate is the largest.
+
+For $m/D\to\lambda\in(0,\infty]$ and $j\ge1$, the argument of
+Section~2.4 gives the limiting expectation of any fixed residue
+indicator on $\{L\ge j\}$ by \eqref{cutformula}, taking $T>\lambda$
+in the finite case and then $T\to\infty$ in the infinite case.
+This expectation is bounded by the unweighted probability under $R$.
+For $j=0$ the maximum is asymptotically uniform on the units modulo any
+fixed squarefree $M$. Indeed for $m\to\infty$ use \eqref{max} at $r=0$
+and the prime number theorem in fixed progressions with its classical
+error on the maximum interval, then let $A_0\to\infty$.
+For fixed $m$ the same conclusion follows from that theorem by weighting
+each prime $x$ by $\binom{P_x}{m-1}/\binom Pm$, or by partial summation.
+This maximum statement holds also when $m/D\to0$.
+
+For a fixed $w$, a prime $2Q_j-1>w$ requires
+$Q_j\ne 2^{-1}\pmod p$ for every prime $5\le p\le w$. Smaller values
+have negligible probability since $Q_0\to\infty$ in probability.
+Under $R$, the probability of hitting $2^{-1}$ at $p$ is at least
+$(1-1/(p-2))/(p-1)$ at every time. Indeed at the preceding time the
+unique blocking state $1+2^{-1}$ has probability at most $1/(p-2)$,
+and at time zero the law is uniform. The coordinates are independent,
+so the probability of avoiding all these residues tends to zero as
+$w\to\infty$ by divergence of the reciprocal prime sum.
+For $m/D\to0$, only $j=0$ needs consideration since the strict process
+usually stops at once.
+
+Thus through any fixed number of steps the probability of a discrepancy
+tends to zero. This transfers the fixed-horizon conclusions. For
+$m/D\to\infty$ the same modulo-three obstruction applies to the
+inclusive process once $Q_0>3$, so the bound $2^{-(k+1)}$ on the
+limiting upper probability of infinitude still holds for every $k$.
+The remaining cases follow from the tails as before.
+\end{proof}
+
+\input{bounds}
+
+\section{Finite verification and limitations}
+For the seed $(3,5)$ the two programs supplied with this note compute
+the following strict-history checkpoints. The maximum is over
+transitions $2\le n<N$, and $i$ is the largest winning index.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$N$&$q_N$&$i$&largest gap&first left index for that gap\\
+\midrule
+$10^6$&35\,009\,411&179&1\,428&922\,564\\
+$10^7$&437\,662\,243&325&3\,270&7\,956\,666\\
+$10^8$&5\,312\,713\,697&404&4\,098&63\,662\,653\\
+$10^9$&63\,015\,107\,567&537&5\,856&938\,160\,854\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last record occurs at $58\,854\,611\,093$ with partner $5857$.
+The scan in \texttt{scan.cpp} tests increasing candidates with a segmented
+odd sieve. After a successful test, the next candidate is larger, so no
+sieved interval has to be revisited. Each query is below $10^{12}$,
+and every odd composite is marked by a prime at most $10^6$.
+The independent \texttt{verify.c} enumerates primes $t$ above $5$
+in order on a wheel modulo $30$. It accepts precisely when $t-q_n+1$
+has stored rank strictly below $n$. It sieves complete blocks through
+at most $260000^2$ using divisors prepared by trial division.
+Both programs abort if a necessary lookup goes outside the retained
+prefix or range. The sum of winning indices is $15\,345\,777\,114$.
+The earlier check in \cite{Day} reached $10^7$ using the inclusive
+rule. Whenever a strict candidate exists, the extra inclusive candidate
+is larger and cannot win.
+
+The script \texttt{experiment.py} checks the local calculation by enumerating
+every assignment of unit residues to $x$, the winners and the extra
+partners for $p\in\{2,3,5,7\}$, $1\le k\le3$, $0\le\ell\le2$ and
+all row assignments. It checks the exact weight of every final residue
+with rational arithmetic in all $92$ cases. In a separate simulation, at
+$X=10^6$ with $m=14$, $11\,530$ of $20\,000$ sampled seeds survived
+three steps. With $m=191$ all $20\,000$ survived three steps, but only
+$1\,679$ had all four current residues equal to $1$ modulo $3$. These
+counts illustrate finite behavior. They give no estimate of an individual
+seed's infinite survival.
+
+These computations play no part in the asymptotic proofs.
+The report \cite{Syn} describes arbitrarily long finite lifetimes for
+the inclusive version. Theorems here concern different questions about
+the distribution of lifetimes and restrictions on individual histories.
+The seed $(3,5)$ contains $3$, and seeds entirely $1$ modulo $3$ can
+never reach the trap. A zero limiting proportion cannot exclude any
+given seed. To prove infinitude for one would require, at every reached
+stage, a prime among its own earlier shifts. The averaging in
+\eqref{momlim} gives no such pointwise lower bound.
+
+\paragraph{Provenance.}
+This research note and the programs were developed with OpenAI Codex
+(GPT-6), including the mathematical arguments, computational checks
+and internal AI review. No external mathematical verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{B} P.-Y. Bienvenu,
+\href{https://doi.org/10.4064/aa8600-10-2016}{A higher-dimensional
+Siegel--Walfisz theorem}, \emph{Acta Arith.} \textbf{179} (2017), 79--100.
+See also \href{https://arxiv.org/abs/1607.06625}{arXiv:1607.06625},
+Theorem 1.3.
+\bibitem{EG} P. Erd\H os and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=90}{Old
+and new problems and results in combinatorial number theory},
+Monographies de L'Enseignement Math\'ematique \textbf{28} (1980), p.~94.
+\bibitem{FC} T. Bloom, \href{https://www.erdosproblems.com/472}{Erd\H os
+problem 472}. See also Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/11aee8a777e9185b69223013700ab043598140f5/FormalConjectures/ErdosProblems/472.lean}{Formal Conjectures, problem 472}, strict and inclusive versions.
+\bibitem{Day} Erd\H os Problem a Day,
+\href{https://erdosproblemaday.com/report/472}{Working report on problem 472},
+28 July 2026.
+\bibitem{Syn} Syn,
+\href{https://maths.syn.gl/research-brief.html}{Technical research brief on
+Erd\H os problem 472}, 16 July 2026.
+\end{thebibliography}
+\end{document}

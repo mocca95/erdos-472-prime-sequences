@@ -1,0 +1,228 @@
+\section{How many seeds can continue, and how fast must a path grow?}
+\label{sec:bounds}
+
+Write $L_1(x)=\log x$ and $L_{j+1}(x)=\log L_j(x)$, using iterated
+logarithms only for sufficiently large arguments. All constants below
+are absolute unless a dependence is indicated. The estimates allow
+any choice of a prime candidate at each step, even allowing the current
+term as partner. They therefore apply to the strict greedy rule.
+
+\subsection{An elementary sieve estimate}
+
+\begin{lemma}\label{lem:472sieve}
+Let $X\ge 3$, $k\ge 2$ an integer, $z\ge 2k$, and
+$y=X^{1/(20k)}$. Consider $k$ integral affine forms in one variable.
+Suppose that, for primes $z<p\le y$ outside a set $E$ with
+$\sum_{p\in E}1/p\le 1$, their union of roots modulo $p$ has size $k$.
+The number of integers $1\le t\le X$ at which all the forms give
+primes greater than $y$ is at most
+\[
+ X\left(\frac{C k\log z}{\log X}\right)^k
+\]
+for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Use just the primes in the indicated range outside $E$. Write $B_p$
+for the union of roots, $\rho_p=k/p$, and put
+\[
+ f_p(t)=\frac{\rho_p-\mathbf 1_{B_p}(t)}{1-\rho_p},
+ \qquad g_p=\frac{\rho_p}{1-\rho_p}.
+\]
+The mean and second moment of $f_p$ modulo $p$ are $0$ and $g_p$,
+respectively, and $|f_p|\le 1$. For squarefree products $d$ of the
+chosen primes define $f_d,g_d$ by multiplication, with empty products
+equal to one. Set
+\[
+ D=X^{1/5},\qquad F(t)=\sum_{d\le D} f_d(t),\qquad
+ H=\sum_{d\le D}g_d .
+\]
+All sums over $d$ use the specified products only. At every counted
+integer $F(t)=H$. By the Chinese remainder theorem the average of
+$f_df_e$ over a period of length $\operatorname{lcm}(d,e)$ is
+$\mathbf 1_{d=e}g_d$. The incomplete period costs $O(de)$, so
+\[
+ \sum_{1\le t\le X} F(t)^2=XH+O(D^4).
+\]
+Since $H\ge 1$, the count is $O(X/H)$.
+
+Give each product $d$, now unrestricted in size, mass
+$g_d/P$ where $P=\prod_p(1+g_p)$. Under this probability measure
+\[
+ \mathbb E\log d=\sum_p\rho_p\log p
+ \le 2k\log y=\tfrac12\log D .
+\]
+Indeed, $\sum_{p\le y}(\log p)/p\le 2\log y$ follows by bounding
+$\log(\lfloor y\rfloor!)$ below by
+$\sum_{p\le y}\lfloor y/p\rfloor\log p$. Thus $H\ge P/2$ by
+Markov's inequality. For $y>z$, Mertens' estimate for the reciprocal
+sum over primes gives
+\[
+ H^{-1}\le 2\prod_p(1-\rho_p)
+ \le 2\exp\left(-k\sum_{z<p\le y}\frac1p+k\right)
+ \le \left(\frac{C_0\log z}{\log y}\right)^k .
+\]
+For $y\le z$ the same last bound holds trivially with $C_0\ge 1$.
+Substituting $\log y$ proves the lemma.
+\end{proof}
+
+\subsection{Uniformly in the prescribed initial history}
+
+\begin{theorem}\label{thm:472rarity}
+Fix any increasing $m-1$ primes at most $X$, where $m\ge 1$.
+Let $R_{m,k}(X)$ count choices of the last seed prime $q_m\le X$
+above this history admitting at least $k-1$ further steps. For
+$X\ge 3$ and every integer $k\ge 2$,
+\[
+ R_{m,k}(X)
+ \le \max\{2^k,X^{1/(20k)}\}
+ + X(m+k)^{k-1}
+ \left(\frac{C_1 k\log(100 k^3\log(3X))}{\log X}\right)^k .
+\]
+In particular there are absolute constants $c,b>0$ such that, for
+all sufficiently large $X$, if
+\[
+ k=\left\lfloor c\sqrt{L_1(X)/L_2(X)}\right\rfloor,\qquad
+ 1\le m\le k ,
+\]
+then $R_{m,k}(X)\le X\exp(-b\sqrt{L_1(X)/L_2(X)})$.
+\end{theorem}
+
+\begin{proof}
+Write $t=q_m-1$ and fix a word of $k-1$ partner indices. Starting
+at $q_m$, the $k$ terms are $a_i t+b_i$ with
+$1\le a_i\le 2^k$ and $1\le b_i\le 2^kX$. This follows by adding
+the shifted terms $q_j-1$ at each step. Discard
+$t\le\max\{2^k,X^{1/(20k)}\}$ once across all words.
+If $a_i b_j-a_j b_i=0$ for $i\ne j$, the two distinct prime values
+would satisfy $a_i q_j'=a_j q_i'$ where $q_i'=a_i t+b_i$ and
+$q_j'=a_j t+b_j$. This forces $q_i'\mid a_i$, which is impossible
+in the remaining range.
+
+Otherwise take $z=100 k^3\log(3X)$. Outside the prime divisors of
+\[
+ M=\prod_i a_i\prod_{i<j}|a_i b_j-a_j b_i|
+\]
+all roots are distinct and each form has one root. The coefficient
+bounds give $\log M\le 10 k^3\log(3X)$, so
+$\sum_{p\mid M,\,p>z}1/p\le \log M/(z\log z)\le 1$.
+Lemma~\ref{lem:472sieve} applies, and there are at most
+$(m+k)^{k-1}$ words. For the last assertion,
+$\log(100k^3\log(3X))\le 3L_2(X)$ for large $X$ and $c\le 1$.
+Choose $c$ with $6C_1c^2<1/2$. The word contribution is at most
+$X2^{-k}$ and the discarded range is smaller than this for large $X$.
+\end{proof}
+
+\subsection{A bound along every individual path}
+
+\begin{theorem}\label{thm:472growth}
+For any finite or infinite path from $m$ seed primes let
+$N(X)=\#\{i:q_i\le X\}$. Uniformly for fixed $m$,
+\[
+ N(X)\ll_m
+ \frac{X L_4(X)^2 L_5(X)}{L_1(X)L_2(X)} .
+\]
+Consequently, whenever the $n$th term exists and $n$ is sufficiently
+large in terms of $m$,
+\[
+ q_n\gg_m \frac{n L_1(n)L_2(n)}{L_4(n)^2 L_5(n)} .
+\]
+\end{theorem}
+
+\begin{proof}
+Abbreviate $L_j=L_j(X)$, set $r=\lfloor L_3\rfloor$ and $k=r+1$.
+We will choose a scale $T$ in $[L_1,L_1 L_2]$.
+For $m\le n\le N(X)-r$ look at $r$ consecutive gaps
+$h_i=q_{n+i}-q_{n+i-1}$, $1\le i\le r$. Each gap belongs to
+$\mathcal H=\{q_j-1:j\text{ on the path}\}$. Each individual gap
+appears in at most $r$ windows and the gaps telescope, so at most
+$X/T$ windows have $\sum_i h_i>rT$. Excluding also starts
+$q_n\le y=X^{1/(20k)}$ costs at most $y$.
+
+For a fixed remaining word let $s_0=0$ and $s_j=h_1+\cdots+h_j$.
+All $k$ translates $t+s_j$ must be prime at $t=q_n$. Collisions
+of their roots occur exactly at prime divisors of
+\[
+ \Delta=\prod_{0\le i<j\le r}(s_j-s_i),\qquad
+ 1\le\Delta\le(rT)^{\binom{k}{2}} .
+\]
+Call a word exceptional if at least $r^3$ distinct prime divisors of
+$\Delta$ lie in $(r^5,(\log T)^2]$. On every other word the
+reciprocal sum over prime divisors larger than $r^5$ is at most
+\[
+ \frac{r^3}{r^5}
+ +\frac{\binom{k}{2}\log(rT)}{(\log T)^2\log((\log T)^2)}
+ =o(1).
+\]
+Thus Lemma~\ref{lem:472sieve} with $z=r^5$ bounds the count of
+starts per such word by $X(C_2 r\log r/L_1)^k$.
+
+We bound exceptional words even in the full integer box
+$1\le h_i\le rT$. Set $B=r^3$, $R=(\log T)^2$.
+For any $B$ distinct primes in $(r^5,R]$ their product $d$ satisfies
+$d\le R^B\le T$ for large $X$, since
+$B\log R=O(r^4)=o(\log T)$. Modulo each such prime $p$, the condition
+$p\mid\Delta$ lies in the union of $\binom{k}{2}$ hyperplanes,
+each defined by a nonempty interval sum of the $h_i$. By the Chinese
+remainder theorem, the fraction of residue vectors modulo $d$ meeting
+all these conditions is at most $\prod_{p\mid d}\binom{k}{2}/p$.
+Each residue vector occurs at most $(2rT/d)^r$ times in the box.
+Summing over the prime sets gives at most
+\[
+ \frac{(2rT)^r}{B!}
+ \left(\binom{k}{2}\sum_{p\le R}\frac1p\right)^B
+ \le (rT)^r\exp(-c_2 r^3\log r)
+\]
+exceptional words, by Mertens' estimate
+$\sum_{p\le R}1/p=O(\log r)$ and $B!\ge(B/e)^B$.
+Here and below $c_2>0$ is absolute. For each of these words use
+the lemma with $z=100 k^3\log(3rT)$, which ensures
+$\log\Delta/(z\log z)\le 1$ and $\log z=O(r)$.
+Their total contribution is at most
+\[
+ X(C_3r^2/L_1)^{r+1}(rT)^r\exp(-c_2r^3\log r)
+ =o(X/T),
+\]
+since $\log(T/L_1)\le L_3$.
+
+Define $A(T)=\sum_{h\in\mathcal H}\exp(-h/T)$.
+The number of words from $\mathcal H$ of total length at most $rT$
+is at most $e^r A(T)^r$ by multiplying the weights of their letters.
+Including the at most $m+r$ boundary indices gives
+\begin{equation}\label{eq:472window}
+ N(X)\le m+r+y+O(X/T)
+ +X\frac{C_4 r\log r}{L_1}
+ \left(\frac{C_4 r\log r}{L_1}A(T)\right)^r .
+\end{equation}
+If the parenthesized quantity is at most $e^{-3}$, then the last
+term is $O(X/T)$ because $T/L_1\le L_2<e^{r+1}$.
+
+First the prime number theorem gives $A(T)\ll T/\log T$.
+For clarity, in this estimate and its refinement below it suffices
+to bound $N(u)\ll_m u/B_0(T)$ for $\sqrt T\le u\le T^2$
+with the relevant denominator $B_0(T)$. Partial summation gives
+\[
+ A(T)=\frac{e^{1/T}}{T}\int_0^\infty N(u)e^{-u/T}\,du
+ \ll_m T/B_0(T)
+\]
+by using $N(u)\le u$ outside that interval. Both denominators used
+here are $O((\log T)^2)$. Choose
+$T=c_3 L_1 L_2/(r\log r)$ with a sufficiently small fixed $c_3>0$.
+Since $\log T\sim L_2$, this makes the parenthesis in
+\eqref{eq:472window} at most $e^{-3}$, proving
+\[
+ N(X)\ll_m \frac{X L_3 L_4}{L_1 L_2}.
+\]
+
+Now apply this bound at the scale of the gaps themselves. For
+$L_1\le T\le L_1 L_2$ and $\sqrt T\le u\le T^2$ it gives
+$N(u)\ll_m u L_4 L_5/(L_2 L_3)$, by comparing the iterated
+logarithms of $u$ and $X$. Hence $A(T)\ll_m T L_4 L_5/(L_2 L_3)$.
+Taking $T=c_4 L_1 L_2/(L_4^2 L_5)$ with $c_4>0$ sufficiently small
+in terms of $m$ again makes the parenthesis at most $e^{-3}$.
+Both choices lie in the stated range for large $X$.
+This proves the counting bound. For the last assertion take
+$X=q_n$, use $q_n\ge n$, and note that
+$L_1(x)L_2(x)/(L_4(x)^2L_5(x))$ is eventually increasing, as follows
+by logarithmic differentiation.
+\end{proof}
